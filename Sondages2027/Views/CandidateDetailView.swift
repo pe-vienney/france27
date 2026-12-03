@@ -35,8 +35,7 @@ struct CandidateDetailView: View {
         // The name is already in the header card. The title stays set (VoiceOver, long-press back
         // menu) but isn't shown, and the bar is inline so no empty large-title space is left.
         .navigationTitle(candidate.shortName)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(removing: .title)
+        .hidingNavigationTitle()
     }
 
     private var header: some View {

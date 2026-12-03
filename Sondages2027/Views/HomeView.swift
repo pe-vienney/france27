@@ -52,6 +52,7 @@ struct HomeView: View {
             Group {
                 if isWide {
                     VStack(spacing: 20) {
+                        pageTitle
                         notices
                         chartCard(height: 420)
                         rankingCard
@@ -62,6 +63,7 @@ struct HomeView: View {
                     .frame(maxWidth: 1100)
                 } else {
                     VStack(spacing: 20) {
+                        pageTitle
                         notices
                         chartCard(height: 300)
                         rankingCard
@@ -80,6 +82,7 @@ struct HomeView: View {
         .background { AppBackground() }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
         .navigationTitle("Présidentielle 2027")
+        .hidingNavigationTitle()
         .refreshable { await store.refresh(force: true) }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -131,6 +134,17 @@ struct HomeView: View {
     }
 
     // MARK: - Sections
+
+    /// The page title, drawn in the content rather than by the navigation bar so it lines up with
+    /// the cards' contents, folded and unfolded (the system large title sits at the standard
+    /// screen margin).
+    private var pageTitle: some View {
+        Text("Présidentielle 2027")
+            .font(.largeTitle.bold())
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Card<EmptyView>.padding)
+            .accessibilityAddTraits(.isHeader)
+    }
 
     @ViewBuilder
     private var notices: some View {

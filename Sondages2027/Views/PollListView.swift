@@ -130,8 +130,7 @@ struct PollDetailView: View {
         }
         // The institute is in the page header; the title stays set for VoiceOver and the back menu.
         .navigationTitle(poll.pollster)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(removing: .title)
+        .hidingNavigationTitle()
     }
 
     /// One results card per line-up, side by side: swipe left or right to move between them. The

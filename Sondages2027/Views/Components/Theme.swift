@@ -183,3 +183,12 @@ extension View {
         } action: { action($0) }
     }
 }
+
+extension View {
+    /// Hides the navigation bar's title and its large-title space, for pages that draw their own
+    /// title in the content. The title stays set for VoiceOver and the back button's history menu.
+    func hidingNavigationTitle() -> some View {
+        navigationBarTitleDisplayMode(.inline)
+            .toolbar(removing: .title)
+    }
+}
