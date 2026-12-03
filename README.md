@@ -70,6 +70,14 @@ The script uses only the Python standard library. It parses the **first-round** 
 - **Full-width rows** (declarations, debates, withdrawals) become campaign `events`.
 - A candidate is only ranked after appearing in at least 3 polls within the 28-day window.
 
+### Safety checks
+
+Anyone can edit Wikipedia, and whatever the job publishes reaches every installed app within hours. So both the script and the app check the data:
+
+- **Links:** a poll's "Notice officielle" link is kept only if it points to the Commission des sondages or a known pollster's site (`TRUSTED_LINK_DOMAINS` in the script, `TrustedLinks` in the app), and always opens over https. Any other link is removed, so a vandalised page can't put a phishing link in the app. The "Source" link must point to wikipedia.org. If a new pollster appears, add its site to both lists.
+- **Numbers and dates:** the script skips a line-up with a score outside 0–100 % or a total outside 85–115 %, and a poll dated in the future or ending before it starts. It ignores sample sizes outside 100–50,000 (using 1,000 instead). Each skip is printed as a warning in the job's log.
+- **In the app:** `PollFeed.validate` applies the same limits to every download. If anything fails, the app ignores the whole file and keeps its last good data.
+
 If Wikipedia changes the table layout, the script prints warnings or fails ("no polls parsed", or a sharp drop in the number of polls) and leaves the last good file in place. In the scheduled job, that failure shows up as a failed run, and GitHub emails you.
 
 ### Data format

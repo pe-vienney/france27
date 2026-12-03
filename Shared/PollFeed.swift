@@ -41,14 +41,31 @@ enum PollFeed {
         return dataset
     }
 
-    /// Rejects files that decode but can't be right (e.g. a broken scrape that slipped through).
-    static func validate(_ dataset: PollDataset) throws {
+    /// Rejects files that decode but can't be right: a broken scrape, or numbers no real poll has
+    /// (the script drops those, so a published file that has them was tampered with). The app
+    /// then keeps its last good data. Same limits as `scripts/fetch_wikipedia_polls.py`.
+    static func validate(_ dataset: PollDataset, now: Date = .now) throws {
         let candidateIDs = Set(dataset.candidates.map(\.id))
         guard !dataset.polls.isEmpty, !candidateIDs.isEmpty,
-              dataset.polls.allSatisfy({ Set($0.results.keys).isSubset(of: candidateIDs) })
+              dataset.polls.allSatisfy({ isPlausible($0, candidateIDs: candidateIDs, now: now) })
         else {
             throw CocoaError(.fileReadCorruptFile)
         }
+    }
+
+    static let lineUpTotalRange: ClosedRange<Double> = 85...115
+    static let sampleSizeRange: ClosedRange<Int> = 100...50_000
+
+    private static func isPlausible(_ poll: Poll, candidateIDs: Set<String>, now: Date) -> Bool {
+        let total = poll.results.values.reduce(0, +)
+        // A day of slack: the script dates polls in Paris time, the phone may be behind it.
+        let latestPossibleEnd = now.addingTimeInterval(2 * 24 * 3600)
+        return Set(poll.results.keys).isSubset(of: candidateIDs)
+            && poll.results.values.allSatisfy { $0.isFinite && (0...100).contains($0) }
+            && lineUpTotalRange.contains(total)
+            && sampleSizeRange.contains(poll.sampleSize)
+            && poll.fieldworkStart <= poll.fieldworkEnd
+            && poll.fieldworkEnd <= latestPossibleEnd
     }
 
     // MARK: - Cache
