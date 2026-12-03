@@ -83,6 +83,24 @@ struct PollStoreRefreshTests {
         #expect(reported.isEmpty)
     }
 
+    /// A feed with the same polls but a new campaign event (and the same date) is still applied.
+    @Test func refreshAppliesNewCampaignEvents() async throws {
+        var root = try #require(try JSONSerialization.jsonObject(with: FeedFixture.bundledJSON()) as? [String: Any])
+        var events = root["events"] as? [[String: Any]] ?? []
+        events.insert(["date": FeedFixture.day(daysAgo: 0), "text": "Événement de test."], at: 0)
+        root["events"] = events
+        let feed = FileManager.default.temporaryDirectory.appendingPathComponent("feed-\(UUID().uuidString).json")
+        try JSONSerialization.data(withJSONObject: root).write(to: feed)
+        defer { try? FileManager.default.removeItem(at: feed) }
+
+        let store = PollStore(feedURL: feed)
+        store.cacheURL = nil
+        #expect(!store.events.contains { $0.text == "Événement de test." })
+        let newPolls = await store.refresh(force: true)
+        #expect(newPolls.isEmpty)
+        #expect(store.events.first?.text == "Événement de test.")
+    }
+
     @Test func unreachableFeedKeepsCurrentData() async throws {
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent("missing-\(UUID().uuidString).json")
         let store = PollStore(feedURL: missing)

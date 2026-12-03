@@ -6,48 +6,43 @@ struct CandidateDetailView: View {
     let candidate: Candidate
 
     var body: some View {
-        List {
-            Section {
-                header
-            }
+        CardPage {
+            // A plain page header, not a card, lined up with the cards' contents.
+            header
+                .padding(.horizontal, Card<EmptyView>.padding)
 
-            Section("Évolution") {
+            Card(title: "Évolution") {
                 chart
                     .frame(height: 240)
-                    .padding(.vertical, 8)
             }
 
-            Section("Sondages (\(candidatePolls.count))") {
-                ForEach(candidatePolls, id: \.poll.id) { entry in
-                    NavigationLink(value: entry.poll) {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(entry.poll.pollster).font(.subheadline.weight(.medium))
-                                Text(entry.poll.fieldworkEnd.shortDayMonthYearText)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Text(entry.value.percentText)
+            Card(title: "Sondages · \(candidatePolls.count)") {
+                LinkedTimeline(
+                    items: candidatePolls.map(\.poll),
+                    highlightsFirst: true,
+                    date: { $0.fieldworkEnd.shortDayMonthYearText },
+                    accessory: { poll in
+                        AnyView(
+                            Text(poll.results[candidate.id]?.percentText ?? "")
                                 .font(.body.monospacedDigit().weight(.semibold))
-                        }
+                        )
                     }
+                ) { poll in
+                    Text(poll.pollster).font(.subheadline.weight(.medium))
                 }
             }
         }
+        // The name is already in the header card. The title stays set (VoiceOver, long-press back
+        // menu) but isn't shown, and the bar is inline so no empty large-title space is left.
         .navigationTitle(candidate.shortName)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(removing: .title)
     }
 
     private var header: some View {
-        HStack(alignment: .center, spacing: 16) {
-            Circle()
-                .fill(candidate.color.gradient)
-                .frame(width: 52, height: 52)
-                .overlay {
-                    Text(initials).font(.headline).foregroundStyle(.white)
-                }
+        HStack(alignment: .top, spacing: 16) {  // the average stays at the top when the name wraps
             VStack(alignment: .leading, spacing: 2) {
-                Text(candidate.name).font(.title3.weight(.semibold))
+                Text(candidate.name).font(.title2.weight(.bold))
                 Text(candidate.party).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
@@ -58,15 +53,9 @@ struct CandidateDetailView: View {
                     if let change = standing.change {
                         ChangeLabel(change: change)
                     }
-                    if let rank {
-                        Text("\(rank)\(rank == 1 ? "er" : "e")")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
                 }
             }
         }
-        .padding(.vertical, 4)
     }
 
     private var chart: some View {
@@ -103,18 +92,6 @@ struct CandidateDetailView: View {
 
     private var standing: Standing? { store.standing(for: candidate.id) }
 
-    private var rank: Int? {
-        store.standings.firstIndex { $0.candidate.id == candidate.id }.map { $0 + 1 }
-    }
-
-    private var initials: String {
-        candidate.name
-            .split(separator: " ")
-            .compactMap(\.first)
-            .prefix(2)
-            .map(String.init)
-            .joined()
-    }
 
     private var candidatePolls: [(poll: Poll, value: Double)] {
         store.polls(including: candidate.id)
