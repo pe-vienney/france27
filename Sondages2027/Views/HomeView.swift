@@ -255,19 +255,22 @@ struct HomeView: View {
     private var sourceCard: some View {
         if let source = store.dataset.source {
             Card {
-                Link(destination: source.url) {
-                    Label {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Source : \(source.name)")
-                            Text([source.license, "mis à jour le \(store.dataset.updatedAt.shortDayMonthYearText)"]
-                                .compactMap { $0 }
-                                .joined(separator: " · "))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    } icon: {
-                        Image(systemName: "book.closed")
+                let label = Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Source : \(source.name)")
+                        Text([source.license, "mis à jour le \(store.dataset.updatedAt.shortDayMonthYearText)"]
+                            .compactMap { $0 }
+                            .joined(separator: " · "))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
+                } icon: {
+                    Image(systemName: "book.closed")
+                }
+                if let url = source.trustedURL {
+                    Link(destination: url) { label }
+                } else {
+                    label
                 }
                 Text("Chaque sondage renvoie à sa notice officielle déposée auprès de la Commission des sondages.")
                     .font(.caption)

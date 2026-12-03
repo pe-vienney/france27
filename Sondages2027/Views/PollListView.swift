@@ -140,7 +140,7 @@ struct PollDetailView: View {
                 if let scenario = shown.scenario {
                     LabeledContent("Hypothèse", value: scenario)
                 }
-                if let url = poll.sourceURL {
+                if let url = poll.trustedSourceURL {
                     Link(destination: url) {
                         Label("Notice officielle", systemImage: "doc.text")
                     }

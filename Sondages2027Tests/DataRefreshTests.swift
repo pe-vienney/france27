@@ -20,6 +20,34 @@ struct PollFeedTests {
         #expect(throws: (any Error).self) { try PollFeed.validate(dataset) }
     }
 
+    @Test func fixturePollIsPlausible() throws {
+        try PollFeed.validate(try PollDataset.decode(from: FeedFixture.addingPoll(to: FeedFixture.bundledJSON())))
+    }
+
+    /// Each change makes the new poll impossible, so the whole download must be refused.
+    @Test(arguments: [
+        "score above 100 %", "negative score", "line-up adds up to 200 %", "line-up adds up to 40 %",
+        "huge sample", "ends in the future", "starts after it ends",
+    ])
+    func rejectsImplausiblePolls(_ change: String) throws {
+        let json = try FeedFixture.addingPoll(to: FeedFixture.bundledJSON()) { poll in
+            var results = poll["results"] as! [String: Double]
+            switch change {
+            case "score above 100 %": results["marine-le-pen"] = 133
+            case "negative score": results["nathalie-arthaud"] = -1
+            case "line-up adds up to 200 %": results = results.mapValues { $0 * 2 }
+            case "line-up adds up to 40 %": results = results.filter { $0.value < 15 }.mapValues { $0 }
+            case "huge sample": poll["sampleSize"] = 10_000_000
+            case "ends in the future": poll["fieldworkEnd"] = FeedFixture.day(daysAgo: -30)
+            case "starts after it ends": poll["fieldworkStart"] = FeedFixture.day(daysAgo: -1)
+            default: Issue.record("Unknown change \(change)")
+            }
+            poll["results"] = results
+        }
+        let dataset = try PollDataset.decode(from: json)
+        #expect(throws: (any Error).self) { try PollFeed.validate(dataset) }
+    }
+
     @Test func detectsNewSurveysAndNewerData() throws {
         let bundled = try PollStore.loadBundledDataset()
         let withExtraPoll = try PollDataset.decode(from: FeedFixture.addingPoll(to: FeedFixture.bundledJSON()))
@@ -108,18 +136,30 @@ enum FeedFixture {
         return try Data(contentsOf: url)
     }
 
-    /// Adds one survey, newer than everything else, with Le Pen ahead.
-    static func addingPoll(to json: Data) throws -> Data {
+    /// Adds one survey, ending today (newer than everything else), with Le Pen ahead.
+    /// `modify` can alter the new poll, to make it implausible.
+    static func addingPoll(to json: Data, modify: (inout [String: Any]) -> Void = { _ in }) throws -> Data {
         var root = try #require(try JSONSerialization.jsonObject(with: json) as? [String: Any])
         var polls = try #require(root["polls"] as? [[String: Any]])
-        polls.insert([
+        var poll: [String: Any] = [
             "id": "\(newSurveyID)-h1", "surveyID": newSurveyID, "pollster": "TestInstitut",
-            "fieldworkStart": "2027-02-27", "fieldworkEnd": "2027-03-01", "sampleSize": 1500,
+            "fieldworkStart": day(daysAgo: 3), "fieldworkEnd": day(daysAgo: 0), "sampleSize": 1500,
             "scenarioIndex": 0, "isPrimaryScenario": true,
-            "results": ["marine-le-pen": 33.0, "jean-luc-melenchon": 18.0, "david-lisnard": 12.0, "raphael-glucksmann": 9.0],
-        ], at: 0)
+            "results": [
+                "marine-le-pen": 33.0, "jean-luc-melenchon": 18.0, "david-lisnard": 12.0, "edouard-philippe": 11.0,
+                "raphael-glucksmann": 9.0, "gabriel-attal": 7.0, "bruno-retailleau": 6.0, "nathalie-arthaud": 1.0,
+            ],
+        ]
+        modify(&poll)
+        polls.insert(poll, at: 0)
         root["polls"] = polls
-        root["updatedAt"] = "2027-03-02"
+        root["updatedAt"] = day(daysAgo: 0)
         return try JSONSerialization.data(withJSONObject: root)
+    }
+
+    /// "2026-12-03" for today, in the time zone the app decodes dates in.
+    static func day(daysAgo: Int) -> String {
+        Date.now.addingTimeInterval(Double(-daysAgo) * 24 * 3600)
+            .formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
     }
 }

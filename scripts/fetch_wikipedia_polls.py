@@ -285,11 +285,61 @@ def parse_dates(text: str, section_year: int | None) -> tuple[dt.date, dt.date] 
 
 
 # --------------------------------------------------------------------------------------
+# Sanity checks (anyone can edit Wikipedia, and whatever passes here reaches every app)
+# Keep in sync with `PollFeed.validate` and `TrustedLinks` in the app.
+# --------------------------------------------------------------------------------------
+
+# Poll links shown in the app may only point to these sites (or their subdomains).
+TRUSTED_LINK_DOMAINS = (
+    "commission-des-sondages.fr",
+    "cluster17.com", "elabe.fr", "harris-interactive.fr", "ifop.com", "ifopgroup.com", "ipsos.com",
+    "odoxa.fr", "opinion-way.com", "veriangroup.com", "yougov.com",
+)
+MAX_SHARE = 100.0               # no candidate can score above 100 %
+LINE_UP_TOTAL = (85.0, 115.0)   # a line-up's scores add up to about 100 % (rounding, "<1" = 0.5)
+SAMPLE_RANGE = (100, 50_000)    # outside this, the sample size is a typo or vandalism
+DEFAULT_SAMPLE = 1000
+
+
+def trusted_link(url: str | None) -> str | None:
+    """Returns the link over https if it points to a trusted site, otherwise None."""
+    if not url:
+        return None
+    parts = urllib.parse.urlsplit(url.strip())
+    host = (parts.hostname or "").lower()
+    if parts.scheme not in ("http", "https") or parts.username or parts.password or parts.port:
+        return None
+    if not any(host == d or host.endswith("." + d) for d in TRUSTED_LINK_DOMAINS):
+        return None
+    return urllib.parse.urlunsplit(("https", host, parts.path, parts.query, parts.fragment))
+
+
+def line_up_problem(results: dict[str, float]) -> str | None:
+    """Why a line-up's scores can't be real, or None if they look fine."""
+    if any(not 0 <= v <= MAX_SHARE for v in results.values()):
+        return "score hors de 0–100 %"
+    total = sum(results.values())
+    if not LINE_UP_TOTAL[0] <= total <= LINE_UP_TOTAL[1]:
+        return f"total de {total:g} %"
+    return None
+
+
+def dates_problem(start: dt.date, end: dt.date, today: dt.date) -> str | None:
+    """Why fieldwork dates can't be real, or None if they look fine."""
+    if start > end:
+        return "début après la fin"
+    if end > today + dt.timedelta(days=1):
+        return "date dans le futur"
+    return None
+
+
+# --------------------------------------------------------------------------------------
 # Tables → dataset
 # --------------------------------------------------------------------------------------
 
 class Builder:
-    def __init__(self) -> None:
+    def __init__(self, today: dt.date | None = None) -> None:
+        self.today = today or dt.date.today()
         self.candidates: dict[str, dict] = {}
         self.polls: list[dict] = []
         self.used_ids: set[str] = set()
@@ -455,9 +505,29 @@ class Builder:
             if meta["dates"] is None or not scenarios:
                 continue
             start, end = meta["dates"]
-            primary = max(range(len(scenarios)), key=lambda k: (len(scenarios[k]), -k))
-            survey_id = self.unique_id(f"{slugify(meta['pollster'])}-{end.isoformat()}")
+            label = f"[{section}] {meta['pollster']} {end.isoformat()}"
+            if problem := dates_problem(start, end, self.today):
+                self.warnings.append(f"{label} ignoré : {problem}")
+                continue
+            sample = meta["sample"]
+            if sample is not None and not SAMPLE_RANGE[0] <= sample <= SAMPLE_RANGE[1]:
+                self.warnings.append(f"{label} : échantillon de {sample} ignoré")
+                sample = None
+            url = trusted_link(meta["url"])
+            if meta["url"] and url is None:
+                self.warnings.append(f"{label} : lien non reconnu retiré ({meta['url']})")
+            # Line-ups keep their position, so dropping one doesn't renumber (and re-id) the others.
+            valid = []
             for k, results in enumerate(scenarios):
+                if problem := line_up_problem(results):
+                    self.warnings.append(f"{label} hypothèse {k + 1} ignorée : {problem}")
+                else:
+                    valid.append(k)
+            if not valid:
+                continue
+            primary = max(valid, key=lambda k: (len(scenarios[k]), -k))
+            survey_id = self.unique_id(f"{slugify(meta['pollster'])}-{end.isoformat()}")
+            for k in valid:
                 self.polls.append({
                     "id": f"{survey_id}-h{k + 1}",
                     "surveyID": survey_id,
@@ -465,12 +535,12 @@ class Builder:
                     "sponsor": None,
                     "fieldworkStart": start.isoformat(),
                     "fieldworkEnd": end.isoformat(),
-                    "sampleSize": meta["sample"] or 1000,
+                    "sampleSize": sample or DEFAULT_SAMPLE,
                     "scenario": f"Hypothèse {k + 1}" if len(scenarios) > 1 else None,
                     "scenarioIndex": k,
                     "isPrimaryScenario": k == primary,
-                    "sourceURL": meta["url"],
-                    "results": results,
+                    "sourceURL": url,
+                    "results": scenarios[k],
                 })
 
 
