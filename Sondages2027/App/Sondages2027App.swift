@@ -5,6 +5,7 @@ import WidgetKit
 struct Sondages2027App: App {
     @State private var store: PollStore
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
 
     init() {
         let store = PollStore()
@@ -22,6 +23,7 @@ struct Sondages2027App: App {
         WindowGroup {
             RootView()
                 .environment(store)
+                .preferredColorScheme(appearance.colorScheme)
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {

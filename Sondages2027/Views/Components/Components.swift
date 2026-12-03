@@ -3,7 +3,15 @@ import SwiftUI
 /// Rounded container used to group content on the home page.
 struct Card<Content: View>: View {
     var title: String?
+    /// Stretch to the height offered (e.g. to match the tallest card in a row) instead of hugging
+    /// the content.
+    var fillsHeight = false
     @ViewBuilder var content: Content
+
+    /// Inner padding on every side.
+    static var padding: CGFloat { 16 }
+    /// Outer corner radius.
+    static var cornerRadius: CGFloat { 20 }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -12,9 +20,9 @@ struct Card<Content: View>: View {
             }
             content
         }
-        .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+        .padding(Self.padding)
+        .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
+        .cardStyle(cornerRadius: Self.cornerRadius)
     }
 }
 
@@ -70,77 +78,234 @@ struct ChangeLabel: View {
     }
 }
 
-/// Vertical timeline: a dot per event on the left, joined by rounded line segments, the date and text on the right.
-/// Events are shown in the order given (newest first on the home page); the newest dot is
-/// highlighted.
+/// Vertical timeline: a dot per event on the left, joined by rounded line segments, the date and
+/// text on the right. Events are shown in the order given (newest first on the home page); the
+/// newest dot is highlighted.
+///
+/// Shows the first `collapsedCount` events. When there are more, the last row expands the
+/// timeline to all of them, and collapses it again.
 struct CampaignTimeline: View {
     let events: [CampaignEvent]
+    var collapsedCount: Int = .max
+
+    @State private var isExpanded = false
+
+    private var canExpand: Bool { events.count > collapsedCount }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(events.enumerated()), id: \.element.id) { index, event in
-                TimelineRow(isFirst: index == 0, isLast: index == events.count - 1) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(event.date.shortDayMonthYearText)
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(index == 0 ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-                        Text(event.text)
-                            .font(.subheadline)
-                            .fixedSize(horizontal: false, vertical: true)
+            // Every event is always laid out; `RevealStack` only shows the first rows' height when
+            // collapsed. Expanding reveals the rest from the top down and collapsing hides it
+            // again, with nothing fading.
+            RevealStack(visibleCount: canExpand ? collapsedCount : events.count, progress: isExpanded ? 1 : 0) {
+                ForEach(Array(events.enumerated()), id: \.element.id) { index, event in
+                    TimelineRow(marker: .dot(highlighted: index == 0), next: nextMarker(after: index)) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(event.date.shortDayMonthYearText)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(index == 0 ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                            Text(event.text)
+                                .font(.subheadline)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
+                    .accessibilityHidden(canExpand && !isExpanded && index >= collapsedCount)
                 }
+            }
+            // Hides the collapsed rows below the bottom edge only: the sides and top are left open
+            // so the newest dot's pulse isn't cut off.
+            .mask {
+                Rectangle()
+                    .padding(.horizontal, -Card<EmptyView>.padding)
+                    .padding(.top, -Card<EmptyView>.padding)
+            }
+
+            if canExpand {
+                Button {
+                    withAnimation(.snappy) { isExpanded.toggle() }
+                } label: {
+                    TimelineRow(marker: .toggle(expanded: isExpanded), next: nil) {
+                        Text(isExpanded ? "Réduire" : "Tout afficher (\(events.count))")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .contentTransition(.identity)
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                // No animation of its own: it sits under the timeline, whose height already
+                // animates frame by frame, so it tracks the revealing edge exactly instead of
+                // sliding separately over the events (and swaps its label and chevron at once).
+                .transaction { $0.animation = nil }
+            }
+        }
+    }
+
+    /// The marker the line after event `index` runs down to.
+    private func nextMarker(after index: Int) -> TimelineMarker? {
+        let isLastShown = isExpanded || !canExpand ? index == events.count - 1 : index == collapsedCount - 1
+        if isLastShown { return canExpand ? .toggle(expanded: isExpanded) : nil }
+        return .dot(highlighted: false)
+    }
+}
+
+/// Stacks rows vertically but is only as tall as its first `visibleCount` rows when `progress` is
+/// 0, and as all of them at 1. `progress` animates, so (clipped) it reveals or hides the rest.
+/// Heights are computed in the layout pass itself, so there is no measure-then-resize loop.
+private struct RevealStack: Layout {
+    var visibleCount: Int
+    var progress: CGFloat
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    private func heights(_ subviews: Subviews, width: CGFloat?) -> [CGFloat] {
+        subviews.map { $0.sizeThatFits(ProposedViewSize(width: width, height: nil)).height }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width
+        let rows = heights(subviews, width: width)
+        let collapsed = rows.prefix(visibleCount).reduce(0, +)
+        let full = rows.reduce(0, +)
+        let measuredWidth = width ?? subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+        return CGSize(width: measuredWidth, height: collapsed + (full - collapsed) * progress)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for subview in subviews {
+            let height = subview.sizeThatFits(ProposedViewSize(width: bounds.width, height: nil)).height
+            subview.place(at: CGPoint(x: bounds.minX, y: y), anchor: .topLeading,
+                          proposal: ProposedViewSize(width: bounds.width, height: height))
+            y += height
+        }
+    }
+}
+
+/// A ring that grows out of the newest event's dot and fades, over and over, like a "live" light.
+/// Turned off when the user has asked for reduced motion.
+private struct PulseRing: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        if !reduceMotion {
+            Circle()
+                .fill(.tint)
+                .phaseAnimator([false, true]) { ring, expanded in
+                    ring
+                        .scaleEffect(expanded ? 3 : 1)
+                        .opacity(expanded ? 0 : 0.5)
+                } animation: { expanded in
+                    // Grow and fade out slowly, then snap back instantly for the next pulse.
+                    expanded ? .easeOut(duration: 1.6) : nil
+                }
+                .allowsHitTesting(false)
+        }
+    }
+}
+
+/// A list of items on a timeline rail (like the campaign timeline) where each item opens a page:
+/// a dot per item joined by a line, the item's date on the first line, its content below and a
+/// chevron on the right. `highlightsFirst` makes the first dot the blue, pulsing "latest" one.
+struct LinkedTimeline<Item: Identifiable & Hashable, Content: View>: View {
+    let items: [Item]
+    var highlightsFirst = false
+    let date: (Item) -> String
+    /// Optional value shown just before the chevron, centred vertically with it.
+    var accessory: ((Item) -> AnyView)? = nil
+    @ViewBuilder let content: (Item) -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                let isLatest = highlightsFirst && index == 0
+                NavigationLink(value: item) {
+                    TimelineRow(
+                        marker: .dot(highlighted: isLatest),
+                        next: index < items.count - 1 ? .dot(highlighted: false) : nil
+                    ) {
+                        HStack(spacing: 8) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(date(item))
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(isLatest ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                                content(item)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            accessory?(item)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
             }
         }
     }
 }
 
-private struct TimelineRow<Content: View>: View {
-    let isFirst: Bool
-    let isLast: Bool
+/// What sits on a timeline row's rail.
+enum TimelineMarker {
+    case dot(highlighted: Bool)
+    /// The expand/collapse row: a chevron instead of a dot.
+    case toggle(expanded: Bool)
+
+    var size: CGFloat {
+        switch self {
+        case .dot: 6
+        case .toggle: 10
+        }
+    }
+}
+
+struct TimelineRow<Content: View>: View {
+    let marker: TimelineMarker
+    /// The row below, if any: the line runs down to its marker.
+    let next: TimelineMarker?
     @ViewBuilder var content: Content
 
-    /// Re-render when the text size changes so the dot follows the date line.
+    /// Re-render when the text size changes so the marker follows the first line.
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let railWidth: CGFloat = 10
-    /// Space between a dot and the line on each side.
+    /// Space between a marker and the line on each side.
     private let gap: CGFloat = 4
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(spacing: 0) {
-                Color.clear.frame(height: dotTop(size: dotSize))
-                dot
-                // One rounded segment from just below this dot to just above the next one: it
-                // overflows the row by the next row's dot offset (all rows share the same font).
+                Color.clear.frame(height: markerTop(marker))
+                markerView
+                // One rounded segment from just below this marker to just above the next one: it
+                // overflows the row by the next row's marker offset (all rows share the same font).
                 connector
                     .padding(.top, gap)
-                    .padding(.bottom, -(dotTop(size: Self.dotSize(isFirst: false)) - gap))
+                    .padding(.bottom, -((next.map(markerTop) ?? 0) - gap))
                     .frame(maxHeight: .infinity)
-                    .opacity(isLast ? 0 : 1)
+                    .opacity(next == nil ? 0 : 1)
             }
             .frame(width: railWidth)
 
             content
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.bottom, isLast ? 0 : 18)
+                .padding(.bottom, next == nil ? 0 : 18)
         }
         // Lets the rail stretch to the height of the text next to it.
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
     }
 
-    private var dotSize: CGFloat { Self.dotSize(isFirst: isFirst) }
-
-    /// The newest event's dot is slightly larger.
-    private static func dotSize(isFirst: Bool) -> CGFloat { isFirst ? 8 : 6 }
-
-    /// Top of a dot of the given size, so that its centre sits on the middle of the date's digits:
-    /// the caption font's baseline minus half its cap height, measured from the top of the line.
-    private func dotTop(size: CGFloat) -> CGFloat {
+    /// Top of a marker, so that its centre sits on the middle of the first line's digits: the
+    /// caption font's baseline minus half its cap height, measured from the top of the line.
+    private func markerTop(_ marker: TimelineMarker) -> CGFloat {
         let font = UIFont.preferredFont(forTextStyle: .caption1)
         let digitsCenter = font.ascender - font.capHeight / 2
-        return max(0, digitsCenter - size / 2)
+        return max(0, digitsCenter - marker.size / 2)
     }
 
     private var connector: some View {
@@ -149,9 +314,86 @@ private struct TimelineRow<Content: View>: View {
             .frame(width: 2)
     }
 
-    private var dot: some View {
-        Circle()
-            .fill(isFirst ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.tertiaryLabel)))
-            .frame(width: dotSize, height: dotSize)
+    @ViewBuilder
+    private var markerView: some View {
+        switch marker {
+        case .dot(let highlighted):
+            Circle()
+                .fill(highlighted ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.tertiaryLabel)))
+                .frame(width: marker.size, height: marker.size)
+                .background {
+                    if highlighted { PulseRing() }
+                }
+        case .toggle(let expanded):
+            Image(systemName: expanded ? "chevron.up" : "chevron.down")
+                .font(.system(size: 9, weight: .bold))
+                .foregroundStyle(.secondary)
+                .contentTransition(.identity)
+                .frame(width: marker.size, height: marker.size)
+        }
+    }
+}
+
+/// A scrolling page of cards on the app background. Every screen uses it, instead of grouped
+/// lists, so all screens share the home page's card style.
+struct CardPage<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var sidebarInset: CGFloat = 0
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 20) {
+                content
+            }
+            .padding(.vertical)
+            .padding(.horizontal, horizontalSizeClass == .regular ? AppLayout.wideMargin : AppLayout.compactMargin)
+            .frame(maxWidth: 700)
+            .frame(maxWidth: .infinity)
+            .balancingSidebar(sidebarInset, enabled: horizontalSizeClass == .regular)
+        }
+        .measuringSidebarInset { sidebarInset = $0 }
+        .background { AppBackground() }
+    }
+}
+
+/// Rows inside a card, separated by dividers, like a list section.
+struct RowStack<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Group(subviews: content) { rows in
+                ForEach(rows.indices, id: \.self) { index in
+                    if index > 0 { Divider() }
+                    rows[index]
+                        .padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+    }
+}
+
+/// "Label ······ value" row.
+struct DetailRow: View {
+    let label: String
+    let value: String
+
+    init(_ label: String, value: String) {
+        self.label = label
+        self.value = value
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 16) {
+            Text(label)
+            Spacer(minLength: 0)
+            Text(value)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.trailing)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

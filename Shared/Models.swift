@@ -47,9 +47,10 @@ struct Poll: Identifiable, Hashable, Codable, Sendable {
         return 1.96 * (0.25 / Double(sampleSize)).squareRoot() * 100
     }
 
-    /// Results sorted from highest to lowest.
+    /// Results sorted from highest to lowest; ties in a fixed order (by id), since dictionary order
+    /// changes from one launch to the next.
     var sortedResults: [(candidateID: String, value: Double)] {
-        results.map { ($0.key, $0.value) }.sorted { $0.1 > $1.1 }
+        results.map { ($0.key, $0.value) }.sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0 < $1.0 }
     }
 }
 

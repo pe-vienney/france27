@@ -31,11 +31,13 @@ enum TimeRange: String, CaseIterable, Identifiable {
 struct HomeView: View {
     @Environment(PollStore.self) private var store
 
-    @State private var range: TimeRange = .sixMonths
+    @State private var range: TimeRange = .threeMonths
     @AppStorage("chartFilters") private var filters = ChartFilters()
     @State private var showingFilters = false
     @State private var availableWidth: CGFloat = 0
+    @State private var sidebarInset: CGFloat = 0
     @AppStorage(NewPollNotifier.enabledKey) private var notifyNewPolls = false
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
     @State private var showingNotificationsDenied = false
     @Environment(\.openURL) private var openURL
 
@@ -55,7 +57,7 @@ struct HomeView: View {
                         rankingCard
                         pollsLink
                         eventsCard
-                        sourceCard
+                        pageFooter
                     }
                     .frame(maxWidth: 1100)
                 } else {
@@ -65,18 +67,34 @@ struct HomeView: View {
                         rankingCard
                         pollsLink
                         eventsCard
-                        sourceCard
+                        pageFooter
                     }
                 }
             }
-            .padding()
+            .padding(.vertical)
+            .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
             .frame(maxWidth: .infinity)
+            .balancingSidebar(sidebarInset, enabled: isWide)
         }
-        .background(Color(.systemGroupedBackground))
+        .measuringSidebarInset { sidebarInset = $0 }
+        .background { AppBackground() }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
         .navigationTitle("Présidentielle 2027")
         .refreshable { await store.refresh(force: true) }
         .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                // Filled when the chart is filtered, so it shows at a glance.
+                Button {
+                    showingFilters = true
+                } label: {
+                    Label(
+                        "Filtres",
+                        systemImage: filters.isFiltered
+                            ? "line.3.horizontal.decrease.circle.fill"
+                            : "line.3.horizontal.decrease"
+                    )
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     Task { await toggleNotifications() }
@@ -85,6 +103,17 @@ struct HomeView: View {
                         notifyNewPolls ? "Désactiver les alertes" : "M'alerter des nouveaux sondages",
                         systemImage: notifyNewPolls ? "bell.fill" : "bell"
                     )
+                }
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Picker("Apparence", selection: $appearance) {
+                        ForEach(Appearance.allCases) { option in
+                            Label(option.title, systemImage: option.systemImage).tag(option)
+                        }
+                    }
+                } label: {
+                    Label("Apparence", systemImage: appearance.systemImage)
                 }
             }
         }
@@ -132,22 +161,7 @@ struct HomeView: View {
     }
 
     private func chartCard(height: CGFloat) -> some View {
-        Card {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Évolution — 1er tour").font(.headline)
-                Spacer()
-                Button {
-                    showingFilters = true
-                } label: {
-                    Label("Filtres", systemImage: "line.3.horizontal.decrease")
-                        .font(.subheadline.weight(.medium))
-                }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
-                .tint(filters.isFiltered ? .accentColor : .secondary)
-            }
-
+        Card(title: "Évolution") {
             Picker("Période", selection: $range) {
                 ForEach(TimeRange.allCases) { Text($0.title).tag($0) }
             }
@@ -161,9 +175,11 @@ struct HomeView: View {
                         .lineLimit(2)
                     Spacer()
                     Button("Réinitialiser") {
-                        let showPolls = filters.showIndividualPolls
+                        // Clears institutes and candidates; keeps the display switches.
+                        let (showPolls, showMargin) = (filters.showIndividualPolls, filters.showMarginOfError)
                         filters = ChartFilters()
                         filters.showIndividualPolls = showPolls
+                        filters.showMarginOfError = showMargin
                     }
                     .font(.caption.weight(.medium))
                 }
@@ -180,9 +196,10 @@ struct HomeView: View {
                 TrendChart(
                     candidates: shownCandidates,
                     series: filteredSeries,
-                    polls: filters.showIndividualPolls ? filteredPolls : []
+                    polls: filters.showIndividualPolls ? filteredPolls : [],
+                    marginSampleSize: filters.showMarginOfError ? medianSampleSize : nil,
+                    plotHeight: height - 50  // the key below the divider adds roughly this back
                 )
-                .frame(height: height)
             }
         }
     }
@@ -205,9 +222,6 @@ struct HomeView: View {
                     }
                 }
             }
-            Text("Moyenne pondérée des sondages des 28 derniers jours (candidats testés dans au moins 3 sondages). Variation sur 30 jours.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
         }
     }
 
@@ -229,7 +243,7 @@ struct HomeView: View {
         NavigationLink(value: Route.polls) {
             Card {
                 HStack {
-                    Label("Tous les sondages", systemImage: "list.bullet.rectangle.portrait")
+                    Text("Tous les sondages")
                     Spacer()
                     Text("\(store.polls.count)")
                         .foregroundStyle(.secondary)
@@ -244,39 +258,41 @@ struct HomeView: View {
 
     @ViewBuilder
     private var eventsCard: some View {
-        if !recentEvents.isEmpty {
+        if !store.events.isEmpty {
             Card(title: "Campagne") {
-                CampaignTimeline(events: recentEvents)
+                // Collapsed: the latest events in the chart's period. Expanded: every event.
+                CampaignTimeline(events: store.events, collapsedCount: max(recentEvents.count, 1))
             }
         }
     }
 
-    @ViewBuilder
-    private var sourceCard: some View {
-        if let source = store.dataset.source {
-            Card {
-                let label = Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Source : \(source.name)")
-                        Text([source.license, "mis à jour le \(store.dataset.updatedAt.shortDayMonthYearText)"]
-                            .compactMap { $0 }
-                            .joined(separator: " · "))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                } icon: {
-                    Image(systemName: "book.closed")
-                }
+    /// Small print at the bottom of the page, outside the cards: where the data comes from and how
+    /// the average is calculated.
+    private var pageFooter: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let source = store.dataset.source {
+                let line = [
+                    "Source : \(source.name)",
+                    source.license,
+                    "mis à jour le \(store.dataset.updatedAt.shortDayMonthYearText)",
+                ]
+                .compactMap { $0 }
+                .joined(separator: " · ")
                 if let url = source.trustedURL {
-                    Link(destination: url) { label }
+                    Link(line, destination: url)
+                        .foregroundStyle(.secondary)
                 } else {
-                    label
+                    Text(line)
                 }
                 Text("Chaque sondage renvoie à sa notice officielle déposée auprès de la Commission des sondages.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
+            Text("Moyenne pondérée des sondages des 28 derniers jours (candidats testés dans au moins 3 sondages). Variation sur 30 jours.")
         }
+        .font(.caption2)
+        .foregroundStyle(.tertiary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Card<EmptyView>.padding)
+        .padding(.top, 4)
     }
 
     // MARK: - Filtering
@@ -302,6 +318,13 @@ struct HomeView: View {
     private var filteredSeries: [String: [AveragePoint]] {
         store.averageSeries(pollsters: filters.pollsters)
             .mapValues { $0.filter { $0.date >= lowerBound } }
+    }
+
+    /// Typical sample size of the polls in the chart's period and institutes, for the margin of
+    /// error band.
+    private var medianSampleSize: Int {
+        let sizes = filteredPolls.map(\.sampleSize).sorted()
+        return sizes.isEmpty ? 1000 : sizes[sizes.count / 2]
     }
 
     private var filteredPolls: [Poll] {

@@ -8,13 +8,14 @@ import Foundation
 enum PollFeed {
     static let remoteURL = URL(string: "https://raw.githubusercontent.com/pe-vienney/france27/main/Shared/polls.json")!
 
-    /// Best data available without the network: the cached download if it is newer than the
-    /// bundled file, otherwise the bundled file.
+    /// Best data available without the network: the cached download unless the bundled file is
+    /// newer. On a tie (same latest poll, same day) the download wins, since it may carry changes
+    /// that don't move those dates, such as new campaign events.
     static func loadLocal(bundle: Bundle = .main) -> PollDataset? {
         let bundled = try? PollDataset.loadBundled(bundle: bundle)
         let cached = loadCache()
         switch (bundled, cached) {
-        case let (bundled?, cached?): return cached.isNewer(than: bundled) ? cached : bundled
+        case let (bundled?, cached?): return bundled.isNewer(than: cached) ? bundled : cached
         case let (bundled?, nil): return bundled
         case let (nil, cached?): return cached
         case (nil, nil): return nil

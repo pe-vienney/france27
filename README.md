@@ -101,17 +101,20 @@ If Wikipedia changes the table layout, the script prints warnings or fails ("no 
 
 ## Chart filters
 
-The **Filtres** button on the home page's chart opens a panel where you can:
+The **Filtres** button at the top of the home page's toolbar (above the alerts bell and the light/dark menu) opens a panel where you can:
 
 - **Choose institutes:** the average lines are recalculated from those institutes' polls only (cached in `PollStore.averageSeries(pollsters:)`). The ranking below always uses every institute.
 - **Choose candidates:** by default the chart shows the top 7 of the average. You can add or remove anyone, including candidates no longer in the ranking.
 - **Show or hide each individual poll** as dots.
+- **Show or hide the margin of error:** a faint band around each line, the 95 % margin of error of a typical poll (median sample size of the polls in view).
+
+Drag across the chart to read every line's value on a date: a dot marks each line, and the key below the chart turns into the readout.
 
 Choices are saved (`@AppStorage("chartFilters")`), and a line under the chart summarises the active filters, with a reset button.
 
 ## App icon
 
-`Shared/AppIcon.icon` is a Liquid Glass icon in Apple's layered format. The background is a system-generated gradient from one blue, and the three bars (bleu, blanc, rouge) are separate glass layers with specular highlights and translucency. The system renders the default, dark, clear and tinted variants, and Xcode generates flat images for older iOS versions. Open it in **Icon Composer** (Xcode → Open Developer Tool) to adjust colours, glass or layers; the bar artwork is plain SVG in `AppIcon.icon/Assets/`.
+`Shared/AppIcon.icon` is a Liquid Glass icon in Apple's layered format. The background is a system-generated gradient from one blue-tinted dark grey (#22252B, the same as the cards in dark mode), and the three bars (bleu, blanc, rouge) are separate glass layers with specular highlights and translucency. The system renders the default, dark, clear and tinted variants, and Xcode generates flat images for older iOS versions. Open it in **Icon Composer** (Xcode → Open Developer Tool) to adjust colours, glass or layers; the bar artwork is plain SVG in `AppIcon.icon/Assets/`.
 
 ## Apple Watch
 

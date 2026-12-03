@@ -114,7 +114,7 @@ struct WatchPollView: View {
                                 GeometryReader { proxy in
                                     Capsule()
                                         .fill(row.candidate.color)
-                                        .frame(width: row.value > 0 ? max(3, proxy.size.width * row.value / maxValue) : 0)
+                                        .frame(width: row.value > 0 ? max(3, proxy.size.width * min(row.value / 50, 1)) : 0)  // 0–50 % track
                                 }
                             }
                     }
@@ -137,5 +137,4 @@ struct WatchPollView: View {
         }
     }
 
-    private var maxValue: Double { max(rows.first?.value ?? 1, 1) }
 }

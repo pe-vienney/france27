@@ -7,6 +7,7 @@ struct ChartFilters: Equatable, RawRepresentable {
     /// Candidates drawn on the chart. `nil` = automatic (the top of the current ranking).
     var candidateIDs: Set<Candidate.ID>?
     var showIndividualPolls = true
+    var showMarginOfError = true
 
     static let automaticCandidateCount = 7
 
@@ -20,6 +21,7 @@ struct ChartFilters: Equatable, RawRepresentable {
         lhs.pollsters == rhs.pollsters
             && lhs.candidateIDs == rhs.candidateIDs
             && lhs.showIndividualPolls == rhs.showIndividualPolls
+            && lhs.showMarginOfError == rhs.showMarginOfError
     }
 
     // Stored as JSON in a String so it works with @AppStorage. (A separate Codable struct avoids
@@ -28,6 +30,7 @@ struct ChartFilters: Equatable, RawRepresentable {
         var pollsters: [String]
         var candidateIDs: [String]?
         var showIndividualPolls: Bool
+        var showMarginOfError: Bool?
     }
 
     init?(rawValue: String) {
@@ -36,13 +39,15 @@ struct ChartFilters: Equatable, RawRepresentable {
         pollsters = Set(stored.pollsters)
         candidateIDs = stored.candidateIDs.map(Set.init)
         showIndividualPolls = stored.showIndividualPolls
+        showMarginOfError = stored.showMarginOfError ?? true
     }
 
     var rawValue: String {
         let stored = Stored(
             pollsters: pollsters.sorted(),
             candidateIDs: candidateIDs?.sorted(),
-            showIndividualPolls: showIndividualPolls
+            showIndividualPolls: showIndividualPolls,
+            showMarginOfError: showMarginOfError
         )
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
@@ -58,13 +63,17 @@ struct ChartFilterView: View {
     @Binding var filters: ChartFilters
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
+        CardPage {
+            Card {
+                RowStack {
                     Toggle("Afficher chaque sondage", isOn: $filters.showIndividualPolls)
+                    Toggle("Afficher la marge d'erreur", isOn: $filters.showMarginOfError)
                 }
+                footnote("La bande autour de chaque courbe est la marge d'erreur à 95 % d'un sondage de taille habituelle (médiane des sondages retenus).")
+            }
 
-                Section {
+            Card(title: "Instituts") {
+                RowStack {
                     checkRow(
                         title: "Tous les instituts",
                         detail: "\(store.polls.count) sondages",
@@ -81,56 +90,71 @@ struct ChartFilterView: View {
                             togglePollster(pollster.name)
                         }
                     }
-                } header: {
-                    Text("Instituts")
-                } footer: {
-                    Text("Les courbes de moyenne sont recalculées avec les seuls sondages des instituts choisis.")
                 }
+                footnote("Les courbes de moyenne sont recalculées avec les seuls sondages des instituts choisis.")
+            }
 
-                Section {
-                    HStack {
-                        Button("Top \(ChartFilters.automaticCandidateCount)") { filters.candidateIDs = nil }
-                        Button("Tous") { filters.candidateIDs = Set(rankedCandidates.map(\.id)) }
-                        Button("Aucun") { filters.candidateIDs = [] }
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+            Card(title: "Candidats") {
+                HStack {
+                    Button("Top \(ChartFilters.automaticCandidateCount)") { filters.candidateIDs = nil }
+                    Button("Tous") { filters.candidateIDs = Set(rankedCandidates.map(\.id)) }
+                    Button("Aucun") { filters.candidateIDs = [] }
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
 
+                RowStack {
                     ForEach(rankedCandidates) { candidate in
                         candidateRow(candidate)
                     }
-                } header: {
-                    Text("Candidats")
-                } footer: {
-                    Text("Par défaut, le graphique montre les \(ChartFilters.automaticCandidateCount) premiers de la moyenne.")
                 }
+                footnote("Par défaut, le graphique montre les \(ChartFilters.automaticCandidateCount) premiers de la moyenne.")
+            }
 
-                if !otherCandidates.isEmpty {
-                    Section("Autres candidats testés") {
+            if !otherCandidates.isEmpty {
+                Card(title: "Autres candidats testés") {
+                    RowStack {
                         ForEach(otherCandidates) { candidate in
                             candidateRow(candidate)
                         }
                     }
                 }
             }
-            .navigationTitle("Filtres")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Réinitialiser") {
-                        filters = ChartFilters()
-                    }
-                    .disabled(filters == ChartFilters())
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("OK") { dismiss() }
-                }
-            }
         }
+        // A custom header rather than a navigation bar: on the folded iPhone Duo the system bar is
+        // laid out around the side strip, which pulled the title off centre and the OK button in.
+        .safeAreaInset(edge: .top, spacing: 0) { header }
         .presentationDetents([.medium, .large])
     }
 
+    private var header: some View {
+        ZStack {
+            Text("Filtres")
+                .font(.headline)
+            HStack {
+                Button("Reset") {
+                    filters = ChartFilters()
+                }
+                .disabled(filters == ChartFilters())
+                Spacer()
+                Button("OK") { dismiss() }
+                    .fontWeight(.semibold)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+        }
+        .padding(.horizontal)
+        .padding(.top, 16)
+        .padding(.bottom, 8)
+    }
+
     // MARK: - Rows
+
+    private func footnote(_ text: String) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+    }
 
     private func checkRow(title: String, detail: String, isOn: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -148,6 +172,7 @@ struct ChartFilterView: View {
             }
             .contentShape(.rect)
         }
+        .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 
@@ -179,6 +204,7 @@ struct ChartFilterView: View {
             }
             .contentShape(.rect)
         }
+        .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 

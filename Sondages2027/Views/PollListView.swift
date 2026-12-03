@@ -5,13 +5,15 @@ struct PollListView: View {
     @State private var searchText = ""
 
     var body: some View {
-        List {
+        CardPage {
             ForEach(groupedByMonth, id: \.month) { group in
-                Section(group.month.formatted(.dateTime.month(.wide).year())) {
-                    ForEach(group.polls) { poll in
-                        NavigationLink(value: poll) {
-                            PollRow(poll: poll)
-                        }
+                Card(title: group.month.formatted(.dateTime.month(.wide).year()).localizedCapitalized) {
+                    LinkedTimeline(
+                        items: group.polls,
+                        highlightsFirst: group.month == groupedByMonth.first?.month && searchText.isEmpty,
+                        date: { $0.fieldworkEnd.shortDayMonthText }
+                    ) { poll in
+                        PollRow(poll: poll)
                     }
                 }
             }
@@ -49,35 +51,27 @@ struct PollRow: View {
     let poll: Poll
 
     var body: some View {
+        // The date is shown by the timeline above this content.
         VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(poll.pollster).font(.headline)
-                Spacer()
-                Text(poll.fieldworkEnd.shortDayMonthText)
-                    .font(.subheadline)
+            Text(poll.pollster).font(.headline)
+            if let sponsor = poll.sponsor {
+                Text("pour \(sponsor)")
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Text(subtitle)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text(topLine)
-                .font(.caption.monospacedDigit())
-                .lineLimit(1)
+            // As many of the top 4 as fit whole on one line: a name never gets cut off.
+            ViewThatFits(in: .horizontal) {
+                ForEach((1...4).reversed(), id: \.self) { count in
+                    Text(topLine(count))
+                        .font(.caption.monospacedDigit())
+                        .lineLimit(1)
+                }
+            }
         }
-        .padding(.vertical, 2)
     }
 
-    private var subtitle: String {
-        var parts: [String] = []
-        if let sponsor = poll.sponsor { parts.append("pour \(sponsor)") }
-        parts.append("\(poll.sampleSize.formatted()) personnes")
-        let scenarioCount = store.scenarios(of: poll).count
-        if scenarioCount > 1 { parts.append("\(scenarioCount) hypothèses") }
-        return parts.joined(separator: " · ")
-    }
-
-    private var topLine: String {
-        poll.sortedResults.prefix(4).map { entry in
+    private func topLine(_ count: Int) -> String {
+        poll.sortedResults.prefix(count).map { entry in
             let name = store.candidate(withID: entry.candidateID)?.shortName ?? entry.candidateID
             return "\(name) \(entry.value.formatted(.number.precision(.fractionLength(0...1))))"
         }
@@ -90,78 +84,133 @@ struct PollDetailView: View {
     let poll: Poll
     @State private var selectedScenarioID: Poll.ID?
 
+    init(poll: Poll) {
+        self.poll = poll
+        _selectedScenarioID = State(initialValue: poll.id)
+    }
+
     private var scenarios: [Poll] { store.scenarios(of: poll) }
     private var shown: Poll { scenarios.first { $0.id == selectedScenarioID } ?? poll }
 
     var body: some View {
-        List {
+        CardPage {
+            // A plain page header, not a card (like the candidate page): institute and fieldwork dates.
+            HStack(alignment: .top, spacing: 16) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(poll.pollster).font(.title2.weight(.bold))
+                    Text((poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year()))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+            .padding(.horizontal, Card<EmptyView>.padding)
+
             if scenarios.count > 1 {
-                Section {
-                    Picker("Hypothèse", selection: $selectedScenarioID) {
-                        ForEach(scenarios) { scenario in
-                            Text(scenario.scenario ?? "Hypothèse").tag(Optional(scenario.id))
-                        }
-                    }
-                } footer: {
-                    Text(shown.countsTowardAverage
-                         ? "Cette hypothèse (la plus large) est celle retenue dans la moyenne."
-                         : "Le sondeur a testé \(scenarios.count) configurations de candidats. Seule la plus large compte dans la moyenne.")
-                }
+                scenarioCarousel
+            } else {
+                resultsCard(for: poll, title: "Résultats")
             }
 
-            Section("Résultats — 1er tour") {
-                // A grid rather than a Swift Charts bar chart: names, bars and values stay aligned
-                // in their own columns whatever the name length or screen width.
-                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
-                    ForEach(rows, id: \.candidate.id) { row in
-                        GridRow {
-                            Text(row.candidate.shortName)
-                                .font(.subheadline)
-                                .lineLimit(1)
-                            ResultBar(fraction: row.value / maxValue, color: row.candidate.color)
-                            Text(row.value.percentText)
-                                .font(.subheadline.monospacedDigit().weight(.medium))
-                                .gridColumnAlignment(.trailing)
-                        }
-                        .accessibilityElement(children: .combine)
+            Card(title: "Méthodologie") {
+                // Institute, dates and line-up are in the page header.
+                RowStack {
+                    if let sponsor = poll.sponsor {
+                        DetailRow("Commanditaire", value: sponsor)
                     }
-                }
-                .padding(.vertical, 6)
-            }
-
-            Section("Méthodologie") {
-                LabeledContent("Institut", value: poll.pollster)
-                if let sponsor = poll.sponsor {
-                    LabeledContent("Commanditaire", value: sponsor)
-                }
-                LabeledContent("Terrain", value: (poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year()))
-                LabeledContent("Échantillon", value: "\(poll.sampleSize.formatted()) personnes")
-                LabeledContent("Marge d'erreur (≈)", value: "± \(poll.marginOfError.formatted(.number.precision(.fractionLength(1)))) pt")
-                if let scenario = shown.scenario {
-                    LabeledContent("Hypothèse", value: scenario)
-                }
-                if let url = poll.trustedSourceURL {
-                    Link(destination: url) {
-                        Label("Notice officielle", systemImage: "doc.text")
+                    DetailRow("Échantillon", value: "\(poll.sampleSize.formatted()) personnes")
+                    DetailRow("Marge d'erreur (≈)", value: "± \(poll.marginOfError.formatted(.number.precision(.fractionLength(1)))) pt")
+                    if let url = poll.trustedSourceURL {
+                        Link(destination: url) {
+                            Label("Notice officielle", systemImage: "doc.text")
+                        }
                     }
                 }
             }
         }
+        // The institute is in the page header; the title stays set for VoiceOver and the back menu.
         .navigationTitle(poll.pollster)
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { selectedScenarioID = selectedScenarioID ?? poll.id }
+        .toolbar(removing: .title)
     }
 
-    private var maxValue: Double { max(rows.first?.value ?? 1, 1) }
+    /// One results card per line-up, side by side: swipe left or right to move between them. The
+    /// cards snap into place, all take the height of the tallest, and the neighbours peek in at the
+    /// edges. Dots below show the position; `selectedScenarioID` follows the visible card.
+    private var scenarioCarousel: some View {
+        VStack(spacing: 10) {
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(scenarios) { scenario in
+                        resultsCard(for: scenario, title: scenario.scenario ?? "Hypothèse", fillsHeight: true)
+                            .containerRelativeFrame(.horizontal)
+                            .id(Optional(scenario.id))
+                    }
+                }
+                // Directly on the HStack, so each card is a snap target (on the wrapper below it
+                // wouldn't see the cards).
+                .scrollTargetLayout()
+                .fixedSize(horizontal: false, vertical: true)  // equal heights: the tallest card's
+            }
+            // Every swipe settles on a card, one card at a time even after a fast flick.
+            .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
+            .scrollPosition(id: $selectedScenarioID)
+            .scrollIndicators(.hidden)
+            .scrollClipDisabled()  // shadows and the neighbouring cards show past the edges
 
-    private var rows: [(candidate: Candidate, value: Double)] {
-        shown.sortedResults.compactMap { entry in
+            HStack(spacing: 6) {
+                ForEach(scenarios) { scenario in
+                    Circle()
+                        .fill(scenario.id == shown.id ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary))
+                        .frame(width: 6, height: 6)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(shown.scenario ?? "Hypothèse") sur \(scenarios.count)")
+        }
+    }
+
+    private func resultsCard(for scenario: Poll, title: String, fillsHeight: Bool = false) -> some View {
+        Card(title: title, fillsHeight: fillsHeight) {
+            // A grid rather than a Swift Charts bar chart: names, bars and values stay aligned
+            // in their own columns whatever the name length or screen width.
+            Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
+                ForEach(rows(of: scenario), id: \.candidate.id) { row in
+                    GridRow {
+                        Text(row.candidate.shortName)
+                            .font(.subheadline)
+                            .lineLimit(1)
+                        ResultBar(fraction: row.value / 50, color: row.candidate.color)
+                        Text(row.value.percentText)
+                            .font(.subheadline.monospacedDigit().weight(.medium))
+                            .gridColumnAlignment(.trailing)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            if scenarios.count > 1, scenario.countsTowardAverage {
+                // Only on the line-up used in the average: a footer pinned to the bottom of the
+                // card (cards in the carousel share a height), below an edge-to-edge divider.
+                Spacer(minLength: 0)
+                Divider()
+                    .padding(.horizontal, -Card<EmptyView>.padding)
+                Text("Cette hypothèse (la plus large) est celle retenue dans la moyenne.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func rows(of scenario: Poll) -> [(candidate: Candidate, value: Double)] {
+        scenario.sortedResults.compactMap { entry in
             store.candidate(withID: entry.candidateID).map { ($0, entry.value) }
         }
     }
 }
 
-/// Horizontal bar filling `fraction` of the available width.
+/// Horizontal bar on a fixed 0–50 % track (`fraction` is the score divided by 50), so every poll
+/// uses the same scale rather than stretching to its leader. Scores above 50 % fill the track.
 private struct ResultBar: View {
     let fraction: Double
     let color: Color
