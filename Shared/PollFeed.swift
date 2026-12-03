@@ -1,0 +1,89 @@
+import Foundation
+
+/// Where poll data comes from, for the iPhone app, the widget and the watch app alike.
+///
+/// 1. `polls.json` bundled at build time (always available, the offline fallback).
+/// 2. The latest download, cached on disk (each process keeps its own copy).
+/// 3. The published feed, refreshed every 3 hours by `.github/workflows/refresh-polls.yml`.
+enum PollFeed {
+    static let remoteURL = URL(string: "https://raw.githubusercontent.com/pe-vienney/france27/main/Shared/polls.json")!
+
+    /// Best data available without the network: the cached download if it is newer than the
+    /// bundled file, otherwise the bundled file.
+    static func loadLocal(bundle: Bundle = .main) -> PollDataset? {
+        let bundled = try? PollDataset.loadBundled(bundle: bundle)
+        let cached = loadCache()
+        switch (bundled, cached) {
+        case let (bundled?, cached?): return cached.isNewer(than: bundled) ? cached : bundled
+        case let (bundled?, nil): return bundled
+        case let (nil, cached?): return cached
+        case (nil, nil): return nil
+        }
+    }
+
+    /// Downloads the feed, checks it, and caches it (unless `cacheURL` is nil).
+    /// Throws if offline or if the file is unusable.
+    static func fetchRemote(
+        from url: URL = remoteURL,
+        cacheURL: URL? = cacheURL,
+        session: URLSession = .shared,
+        timeout: TimeInterval = 20
+    ) async throws -> PollDataset {
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: timeout)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        let (data, response) = try await session.data(for: request)
+        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+            throw URLError(.badServerResponse)
+        }
+        let dataset = try PollDataset.decode(from: data)
+        try validate(dataset)
+        if let cacheURL { try? save(data, to: cacheURL) }
+        return dataset
+    }
+
+    /// Rejects files that decode but can't be right (e.g. a broken scrape that slipped through).
+    static func validate(_ dataset: PollDataset) throws {
+        let candidateIDs = Set(dataset.candidates.map(\.id))
+        guard !dataset.polls.isEmpty, !candidateIDs.isEmpty,
+              dataset.polls.allSatisfy({ Set($0.results.keys).isSubset(of: candidateIDs) })
+        else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+    }
+
+    // MARK: - Cache
+
+    static var cacheURL: URL {
+        let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return directory.appendingPathComponent("PollFeed", isDirectory: true).appendingPathComponent("polls.json")
+    }
+
+    private static func loadCache() -> PollDataset? {
+        guard let data = try? Data(contentsOf: cacheURL) else { return nil }
+        return try? PollDataset.decode(from: data)
+    }
+
+    private static func save(_ data: Data, to url: URL) throws {
+        try FileManager.default.createDirectory(
+            at: url.deletingLastPathComponent(), withIntermediateDirectories: true
+        )
+        try data.write(to: url, options: .atomic)
+    }
+}
+
+extension PollDataset {
+    /// Compares by the most recent poll, then by when the file was generated.
+    func isNewer(than other: PollDataset) -> Bool {
+        let mine = latestFieldworkEnd ?? .distantPast
+        let theirs = other.latestFieldworkEnd ?? .distantPast
+        return mine != theirs ? mine > theirs : updatedAt > other.updatedAt
+    }
+
+    /// Polls (one per survey, the line-up used in the average) that `older` didn't have.
+    func newSurveys(since older: PollDataset) -> [Poll] {
+        let known = Set(older.polls.map(\.groupID))
+        return primaryPolls
+            .filter { !known.contains($0.groupID) }
+            .sorted { $0.fieldworkEnd > $1.fieldworkEnd }
+    }
+}

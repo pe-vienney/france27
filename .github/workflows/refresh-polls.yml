@@ -1,0 +1,44 @@
+# Every 3 hours: re-reads the Wikipedia list of polls and, if anything changed, commits the new
+# Shared/polls.json to main. The apps download that file from:
+# https://raw.githubusercontent.com/pe-vienney/france27/main/Shared/polls.json
+name: Refresh polls
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # minute 17 of every third hour (UTC), off the busy top of the hour
+  workflow_dispatch:          # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-polls
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Exits with an error (and the job fails, so GitHub emails you) if the page can't be parsed
+      # or the number of polls drops sharply; the last good file is then kept.
+      - name: Fetch polls from Wikipedia
+        run: python3 scripts/fetch_wikipedia_polls.py
+
+      - name: Commit if the polls changed
+        run: |
+          if git diff --quiet -- Shared/polls.json; then
+            echo "No new polls."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Shared/polls.json
+          git commit -m "Update polls from Wikipedia"
+          git push
