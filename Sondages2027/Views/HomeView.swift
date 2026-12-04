@@ -55,8 +55,8 @@ struct HomeView: View {
                         pageTitle
                         notices
                         chartCard(height: 420)
+                        pollsCard
                         rankingCard
-                        pollsLink
                         eventsCard
                         pageFooter
                     }
@@ -66,8 +66,8 @@ struct HomeView: View {
                         pageTitle
                         notices
                         chartCard(height: 300)
+                        pollsCard
                         rankingCard
-                        pollsLink
                         eventsCard
                         pageFooter
                     }
@@ -247,9 +247,19 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
-    private var pollsLink: some View {
-        NavigationLink(value: Route.polls) {
-            Card {
+    /// The 3 latest polls on a timeline (each opens its page), then a row to the full list.
+    private var pollsCard: some View {
+        Card(title: "Derniers sondages") {
+            LinkedTimeline(
+                items: Array(store.polls.prefix(3)),
+                highlightsFirst: true,
+                date: { $0.fieldworkEnd.shortDayMonthText }
+            ) { poll in
+                PollRow(poll: poll)
+            }
+            Divider()
+                .padding(.horizontal, -Card<EmptyView>.padding)
+            NavigationLink(value: Route.polls) {
                 HStack {
                     Text("Tous les sondages")
                     Spacer()
@@ -259,9 +269,10 @@ struct HomeView: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
+                .contentShape(.rect)
             }
+            .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
     }
 
     @ViewBuilder
