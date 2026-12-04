@@ -4,6 +4,7 @@ import SwiftUI
 /// Polling-average lines per candidate, with optional dots for each individual poll and an
 /// optional margin-of-error band. Drag across the chart to inspect values on a given date.
 struct TrendChart: View {
+    @Environment(\.colorScheme) private var colorScheme
     let candidates: [Candidate]
     let series: [String: [AveragePoint]]
     let polls: [Poll]
@@ -72,6 +73,7 @@ struct TrendChart: View {
                     .foregroundStyle(by: .value("Candidat", candidate.shortName))
                     .interpolationMethod(.monotone)
                     .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                    .shadow(color: Glow.color(candidate.color, scheme: colorScheme), radius: Glow.radius)
                 }
             }
 
@@ -87,6 +89,7 @@ struct TrendChart: View {
                     )
                     .foregroundStyle(by: .value("Candidat", entry.candidate.shortName))
                     .symbolSize(40)
+                    .shadow(color: Glow.color(entry.candidate.color, scheme: colorScheme), radius: Glow.radius)
                 }
             }
         }
@@ -114,6 +117,7 @@ struct TrendChart: View {
                     Circle()
                         .fill(candidate.color)
                         .frame(width: 6, height: 6)  // same size as the timeline dots
+                        .glow(candidate.color)
                     Text(candidate.shortName)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -175,6 +179,7 @@ private struct SnapshotReadout: View {
                         Circle()
                             .fill(entry.candidate.color)
                             .frame(width: 6, height: 6)
+                            .glow(entry.candidate.color)
                         Text(entry.candidate.shortName)
                             .lineLimit(1)
                         Spacer(minLength: 4)

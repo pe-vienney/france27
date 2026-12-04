@@ -237,3 +237,30 @@ private struct RefreshWheelBehindContent: UIViewRepresentable {
         }
     }
 }
+
+/// The soft glow drawn around chart lines, bars and coloured dots: a faint shadow in the mark's own
+/// colour, a little stronger in dark mode where it shows best.
+enum Glow {
+    static let radius: CGFloat = 3
+
+    static func color(_ color: Color, scheme: ColorScheme) -> Color {
+        color.opacity(scheme == .dark ? 0.55 : 0.35)
+    }
+}
+
+extension View {
+    /// Adds the app's subtle glow (see `Glow`) in `color` around this view.
+    func glow(_ color: Color, radius: CGFloat = Glow.radius) -> some View {
+        modifier(GlowModifier(color: color, radius: radius))
+    }
+}
+
+private struct GlowModifier: ViewModifier {
+    let color: Color
+    let radius: CGFloat
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.shadow(color: Glow.color(color, scheme: colorScheme), radius: radius)
+    }
+}

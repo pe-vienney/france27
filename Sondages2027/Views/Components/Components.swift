@@ -37,6 +37,7 @@ struct StandingRow: View {
             Circle()
                 .fill(standing.candidate.color)
                 .frame(width: 6, height: 6)  // same size as the timeline dots
+                .glow(standing.candidate.color)
             VStack(alignment: .leading, spacing: 2) {
                 Text(standing.candidate.name)
                     .font(.body.weight(.medium))
@@ -328,6 +329,7 @@ struct TimelineRow<Content: View>: View {
             Circle()
                 .fill(highlighted ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.tertiaryLabel)))
                 .frame(width: marker.size, height: marker.size)
+                .glow(highlighted ? Color.accentColor : .clear)
                 .background {
                     if highlighted { PulseRing() }
                 }

@@ -185,6 +185,7 @@ struct ChartFilterView: View {
                 Circle()
                     .fill(candidate.color)
                     .frame(width: 10, height: 10)
+                    .glow(candidate.color)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(candidate.name)
                         .foregroundStyle(Color.primary)
