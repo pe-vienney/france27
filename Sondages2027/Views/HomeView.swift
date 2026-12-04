@@ -56,7 +56,7 @@ struct HomeView: View {
         ScrollView {
             Group {
                 if isWide {
-                    VStack(spacing: 20) {
+                    VStack(spacing: AppLayout.cardSpacing) {
                         pageTitle
                         notices
                         chartCard(height: 420)
@@ -67,7 +67,7 @@ struct HomeView: View {
                     }
                     .frame(maxWidth: 1100)
                 } else {
-                    VStack(spacing: 20) {
+                    VStack(spacing: AppLayout.cardSpacing) {
                         pageTitle
                         notices
                         chartCard(height: 300)
@@ -230,6 +230,7 @@ struct HomeView: View {
                             .overlay(alignment: .top) { Divider() }
                     }
                 }
+                .padding(.bottom, -rankingRowPadding)
             } else {
                 VStack(spacing: 0) {
                     ForEach(Array(store.standings.enumerated()), id: \.element.id) { index, standing in
@@ -237,9 +238,14 @@ struct HomeView: View {
                         rankingRow(standing)
                     }
                 }
+                // The last row's own padding would add to the card's: the card's padding alone
+                // ends it, like on the sides.
+                .padding(.bottom, -rankingRowPadding)
             }
         }
     }
+
+    private let rankingRowPadding: CGFloat = 10
 
     private func rankingRow(_ standing: Standing) -> some View {
         NavigationLink(value: Route.candidate(standing.candidate.id)) {
@@ -249,7 +255,7 @@ struct HomeView: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
-            .padding(.vertical, 10)
+            .padding(.vertical, rankingRowPadding)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

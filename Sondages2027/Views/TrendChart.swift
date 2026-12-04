@@ -25,12 +25,11 @@ struct TrendChart: View {
             // Edge to edge: cancels the card's padding (see `Card`).
             Divider()
                 .padding(.horizontal, -Card<EmptyView>.padding)
-            // While dragging across the chart, the key becomes the readout for that date: it sits
-            // below the chart, so it never covers the lines, and the chart doesn't move.
-            if let snapshot {
-                SnapshotReadout(snapshot: snapshot)
-            } else {
-                legend
+            // The key is the readout for the latest date; while dragging across the chart it reads
+            // out the date under the finger instead, in the same layout, so nothing jumps. It sits
+            // below the chart, so it never covers the lines.
+            if let snapshot = snapshot ?? latestSnapshot {
+                SnapshotReadout(snapshot: snapshot, isSelection: selectedDate != nil)
             }
         }
     }
@@ -106,23 +105,6 @@ struct TrendChart: View {
         .chartXSelection(value: $selectedDate)
     }
 
-    /// The key, drawn here rather than by Swift Charts so it can sit below the divider.
-    private var legend: some View {
-        FlowLayout(spacing: 12, lineSpacing: 6) {
-            ForEach(candidates) { candidate in
-                HStack(spacing: 5) {
-                    Circle()
-                        .fill(candidate.color)
-                        .frame(width: 6, height: 6)  // same size as the timeline dots
-                    Text(candidate.shortName)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-
     private var yUpperBound: Double {
         let maxValue = drawnSeries.values.flatMap { $0 }.map(\.value).max() ?? 40
         let top = maxValue + (marginSampleSize.map { Self.marginOfError(at: maxValue, sampleSize: $0) } ?? 0)
@@ -142,7 +124,13 @@ struct TrendChart: View {
 
     /// Average values for each candidate at the point closest to the selected date.
     private var snapshot: Snapshot? {
-        guard let selectedDate else { return nil }
+        selectedDate.flatMap(snapshot(near:))
+    }
+
+    /// The latest averages: the key when nothing is selected.
+    private var latestSnapshot: Snapshot? { snapshot(near: .distantFuture) }
+
+    private func snapshot(near selectedDate: Date) -> Snapshot? {
         var date: Date?
         let values = candidates.compactMap { candidate -> (candidate: Candidate, value: Double)? in
             guard let point = drawnSeries[candidate.id]?.min(by: {
@@ -156,15 +144,18 @@ struct TrendChart: View {
     }
 }
 
-/// Values of every candidate on the chart on the selected date, highest first, in two columns.
+/// Values of every candidate on the chart on one date, highest first, in two columns: the key
+/// (latest date) or the readout for the date selected on the chart.
 private struct SnapshotReadout: View {
     let snapshot: TrendChart.Snapshot
+    /// A date picked on the chart: its date is highlighted.
+    var isSelection = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(snapshot.date.shortDayMonthYearText)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.tint)
+                .foregroundStyle(isSelection ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             LazyVGrid(
                 columns: [GridItem(.flexible(), spacing: 20), GridItem(.flexible(), spacing: 20)],
                 alignment: .leading,
@@ -187,49 +178,5 @@ private struct SnapshotReadout: View {
             }
         }
         .accessibilityElement(children: .combine)
-    }
-}
-
-/// Lays its subviews out left to right, wrapping onto new lines as needed.
-struct FlowLayout: Layout {
-    var spacing: CGFloat = 8
-    var lineSpacing: CGFloat = 8
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let rows = rows(for: subviews, width: proposal.width ?? .infinity)
-        let width = rows.map(\.width).max() ?? 0
-        let height = rows.map(\.height).reduce(0, +) + lineSpacing * CGFloat(max(rows.count - 1, 0))
-        return CGSize(width: proposal.width ?? width, height: height)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var y = bounds.minY
-        for row in rows(for: subviews, width: bounds.width) {
-            var x = bounds.minX
-            for index in row.indices {
-                let size = subviews[index].sizeThatFits(.unspecified)
-                subviews[index].place(at: CGPoint(x: x, y: y + (row.height - size.height) / 2), proposal: .unspecified)
-                x += size.width + spacing
-            }
-            y += row.height + lineSpacing
-        }
-    }
-
-    private struct Row { var indices: [Int] = []; var width: CGFloat = 0; var height: CGFloat = 0 }
-
-    private func rows(for subviews: Subviews, width maxWidth: CGFloat) -> [Row] {
-        var rows: [Row] = [Row()]
-        for index in subviews.indices {
-            let size = subviews[index].sizeThatFits(.unspecified)
-            let needed = rows[rows.count - 1].indices.isEmpty ? size.width : rows[rows.count - 1].width + spacing + size.width
-            if needed > maxWidth, !rows[rows.count - 1].indices.isEmpty {
-                rows.append(Row(indices: [index], width: size.width, height: size.height))
-            } else {
-                rows[rows.count - 1].indices.append(index)
-                rows[rows.count - 1].width = needed
-                rows[rows.count - 1].height = max(rows[rows.count - 1].height, size.height)
-            }
-        }
-        return rows
     }
 }

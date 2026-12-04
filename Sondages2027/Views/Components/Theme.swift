@@ -165,6 +165,8 @@ struct AppBackground: View {
 enum AppLayout {
     static let compactMargin: CGFloat = 16
     static let wideMargin: CGFloat = 80
+    /// Space between cards (and the title and footer around them) on every page.
+    static let cardSpacing: CGFloat = 12
 }
 
 extension View {

@@ -287,12 +287,15 @@ struct TimelineRow<Content: View>: View {
                 markerView
                 // One rounded segment from just below this marker to just above the next one: it
                 // overflows the row by the next row's marker offset (all rows share the same font).
-                connector
-                    .padding(.top, gap)
-                    .padding(.bottom, -((next.map(markerTop) ?? 0) - gap))
-                    .frame(maxHeight: .infinity)
-                    .opacity(next == nil ? 0 : 1)
+                // None on the last row, so the rail doesn't make it taller than its text.
+                if let next {
+                    connector
+                        .padding(.top, gap)
+                        .padding(.bottom, -(markerTop(next) - gap))
+                        .frame(maxHeight: .infinity)
+                }
             }
+            .frame(maxHeight: .infinity, alignment: .top)
             .frame(width: railWidth)
 
             content
@@ -317,7 +320,7 @@ struct TimelineRow<Content: View>: View {
 
     private var connector: some View {
         Capsule()
-            .fill(.quaternary)
+            .fill(.quaternary.opacity(0.6))
             .frame(width: 1)
     }
 
@@ -360,7 +363,7 @@ struct CardPage<Content: View>: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 20) {
+            LazyVStack(alignment: .leading, spacing: AppLayout.cardSpacing) {
                 if let title { PageTitle(title) }
                 content
             }
@@ -428,7 +431,12 @@ private struct PageTitleModifier: ViewModifier {
 
 /// Rows inside a card, separated by dividers, like a list section.
 struct RowStack<Content: View>: View {
+    /// Last thing in its card: drops the last row's bottom padding so the card's own padding alone
+    /// ends it, the same as on the sides.
+    var endsCard = false
     @ViewBuilder var content: Content
+
+    private let rowPadding: CGFloat = 10
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -436,11 +444,12 @@ struct RowStack<Content: View>: View {
                 ForEach(rows.indices, id: \.self) { index in
                     if index > 0 { Divider() }
                     rows[index]
-                        .padding(.vertical, 10)
+                        .padding(.vertical, rowPadding)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
         }
+        .padding(.bottom, endsCard ? -rowPadding : 0)
     }
 }
 

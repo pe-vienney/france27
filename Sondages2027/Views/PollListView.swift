@@ -141,16 +141,14 @@ struct PollDetailView: View {
 
             Card(title: "Méthodologie") {
                 // Institute, dates and line-up are in the page header.
-                RowStack {
+                RowStack(endsCard: true) {
                     if let sponsor = poll.sponsor {
                         DetailRow("Commanditaire", value: sponsor)
                     }
                     DetailRow("Échantillon", value: "\(poll.sampleSize.formatted()) personnes")
                     DetailRow("Marge d'erreur (≈)", value: "± \(poll.marginOfError.formatted(.number.precision(.fractionLength(1)))) pt")
                     if let url = poll.trustedSourceURL {
-                        Link(destination: url) {
-                            Label("Notice officielle", systemImage: "doc.text")
-                        }
+                        Link("Notice officielle", destination: url)
                     }
                 }
             }
