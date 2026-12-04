@@ -26,23 +26,24 @@ struct PollListView: View {
             }
         }
         .searchable(text: $searchText, prompt: "Institut ou commanditaire")
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Menu {
-                    Picker("Institut", selection: $pollster) {
-                        Text("Tous les instituts").tag(String?.none)
-                        ForEach(store.pollsters, id: \.name) { entry in
-                            Text("\(entry.name) (\(entry.count))").tag(Optional(entry.name))
-                        }
-                    }
-                } label: {
-                    // Filled while filtering, like the home chart's filters button.
-                    Label(
-                        pollster ?? "Institut",
-                        systemImage: pollster == nil ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill"
-                    )
+        .modifier(FilterNextToSearch { pollsterMenu })
+    }
+
+    /// Institute filter: "Tous les instituts" or one institute, with its number of polls.
+    private var pollsterMenu: some View {
+        Menu {
+            Picker("Institut", selection: $pollster) {
+                Text("Tous les instituts").tag(String?.none)
+                ForEach(store.pollsters, id: \.name) { entry in
+                    Text("\(entry.name) (\(entry.count))").tag(Optional(entry.name))
                 }
             }
+        } label: {
+            // Filled while filtering, like the home chart's filters button.
+            Label(
+                pollster ?? "Institut",
+                systemImage: pollster == nil ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill"
+            )
         }
     }
 
@@ -272,4 +273,23 @@ private struct ResultBar: View {
         PollListView()
     }
     .environment(PollStore())
+}
+
+/// Puts the filter button in the bottom bar right next to the search button (iOS 26 places search
+/// there). Older systems keep it in the top bar.
+private struct FilterNextToSearch<Filter: View>: ViewModifier {
+    @ViewBuilder let filter: () -> Filter
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.toolbar {
+                ToolbarItem(placement: .bottomBar) { filter() }
+                DefaultToolbarItem(kind: .search, placement: .bottomBar)
+            }
+        } else {
+            content.toolbar {
+                ToolbarItem(placement: .primaryAction) { filter() }
+            }
+        }
+    }
 }
