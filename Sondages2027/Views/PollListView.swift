@@ -148,9 +148,7 @@ struct PollDetailView: View {
                     DetailRow("Échantillon", value: "\(poll.sampleSize.formatted()) personnes")
                     DetailRow("Marge d'erreur (≈)", value: "± \(poll.marginOfError.formatted(.number.precision(.fractionLength(1)))) pt")
                     if let url = poll.trustedSourceURL {
-                        Link(destination: url) {
-                            Label("Notice officielle", systemImage: "doc.text")
-                        }
+                        Link("Notice officielle", destination: url)
                     }
                 }
             }

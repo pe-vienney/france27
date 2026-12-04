@@ -320,7 +320,7 @@ struct TimelineRow<Content: View>: View {
 
     private var connector: some View {
         Capsule()
-            .fill(.quaternary)
+            .fill(.quaternary.opacity(0.6))
             .frame(width: 1)
     }
 
