@@ -121,7 +121,7 @@ struct CampaignTimeline: View {
                     withAnimation(.snappy) { isExpanded.toggle() }
                 } label: {
                     TimelineRow(marker: .toggle(expanded: isExpanded), next: nil) {
-                        Text(isExpanded ? "Réduire" : "Tout afficher (\(events.count))")
+                        Text(isExpanded ? "Réduire" : "Tout afficher · \(events.count)")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                             .contentTransition(.identity)
