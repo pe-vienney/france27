@@ -56,21 +56,17 @@ struct StandingRow: View {
     }
 }
 
-/// "▲ +1,2 pt" style change indicator.
+/// "+1,2 pt" change indicator, green up, red down.
 struct ChangeLabel: View {
     let change: Double
 
     private var rounded: Double { (change * 10).rounded() / 10 }
 
     var body: some View {
-        Label(rounded == 0 ? "=" : rounded.signedPointsText, systemImage: symbol)
-            .labelStyle(.titleAndIcon)
+        // Just the signed number ("+0.7 pt", "-1.5 pt"), coloured; no arrow.
+        Text(rounded == 0 ? "=" : rounded.signedPointsText)
             .font(.caption.monospacedDigit())
             .foregroundStyle(color)
-    }
-
-    private var symbol: String {
-        rounded > 0 ? "arrow.up.right" : rounded < 0 ? "arrow.down.right" : "arrow.right"
     }
 
     private var color: Color {
