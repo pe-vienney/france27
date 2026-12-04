@@ -94,17 +94,18 @@ struct PollDetailView: View {
     var body: some View {
         CardPage {
             // A plain page header, not a card (like the candidate page): institute and fieldwork dates.
-            HStack(alignment: .top, spacing: 16) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(poll.pollster).font(.title2.weight(.bold))
-                        .accessibilityAddTraits(.isHeader)
-                    Text((poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year()))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+            PageHeader {
+                HStack(alignment: .top, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(poll.pollster).font(.title2.weight(.bold))
+                            .accessibilityAddTraits(.isHeader)
+                        Text((poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year()))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
                 }
-                Spacer()
             }
-            .padding(.horizontal, Card<EmptyView>.padding)
 
             if scenarios.count > 1 {
                 scenarioCarousel

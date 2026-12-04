@@ -378,11 +378,25 @@ struct PageTitle: View {
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Text(text)
-            .font(.largeTitle.bold())
-            .frame(maxWidth: .infinity, alignment: .leading)
+        PageHeader {
+            Text(text)
+                .font(.largeTitle.bold())
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+}
+
+/// The top of a page, above its first card: lined up with the cards' contents and always at least
+/// the same height (a large title, or a title with a line under it), so the first card starts at
+/// the same height on every page. Scales with the text size; grows if a long title wraps.
+struct PageHeader<Content: View>: View {
+    @ViewBuilder var content: Content
+    @ScaledMetric(relativeTo: .largeTitle) private var minHeight: CGFloat = 52
+
+    var body: some View {
+        content
+            .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .topLeading)
             .padding(.horizontal, Card<EmptyView>.padding)
-            .accessibilityAddTraits(.isHeader)
     }
 }
 

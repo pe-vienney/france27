@@ -8,8 +8,7 @@ struct CandidateDetailView: View {
     var body: some View {
         CardPage {
             // A plain page header, not a card, lined up with the cards' contents.
-            header
-                .padding(.horizontal, Card<EmptyView>.padding)
+            PageHeader { header }
 
             Card(title: "Évolution") {
                 chart
