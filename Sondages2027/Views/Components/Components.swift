@@ -209,6 +209,8 @@ private struct PulseRing: View {
 struct LinkedTimeline<Item: Identifiable & Hashable, Content: View>: View {
     let items: [Item]
     var highlightsFirst = false
+    /// The line carries on below the last item (the list continues elsewhere, e.g. a preview).
+    var continuesBelow = false
     let date: (Item) -> String
     /// Optional value shown just before the chevron, centred vertically with it.
     var accessory: ((Item) -> AnyView)? = nil
@@ -221,7 +223,7 @@ struct LinkedTimeline<Item: Identifiable & Hashable, Content: View>: View {
                 NavigationLink(value: item) {
                     TimelineRow(
                         marker: .dot(highlighted: isLatest),
-                        next: index < items.count - 1 ? .dot(highlighted: false) : nil
+                        next: index < items.count - 1 || continuesBelow ? .dot(highlighted: false) : nil
                     ) {
                         HStack(spacing: 8) {
                             VStack(alignment: .leading, spacing: 2) {

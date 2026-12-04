@@ -253,6 +253,7 @@ struct HomeView: View {
             LinkedTimeline(
                 items: Array(store.polls.prefix(3)),
                 highlightsFirst: true,
+                continuesBelow: store.polls.count > 3,
                 date: { $0.fieldworkEnd.shortDayMonthText }
             ) { poll in
                 PollRow(poll: poll)
