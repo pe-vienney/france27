@@ -170,7 +170,7 @@ enum AppLayout {
 extension View {
     /// When `enabled`, pads the leading edge by however much wider the trailing safe area is (the
     /// iPhone Duo's toolbar sidebar), so content looks centred on the whole screen rather than in
-    /// the space left of the sidebar. Apply to a scroll view's content; `inset` comes from
+    /// the space left of the sidebar. Apply to the scroll view itself; `inset` comes from
     /// `measuringSidebarInset` on the scroll view itself (measured outside, so no layout loop).
     func balancingSidebar(_ inset: CGFloat, enabled: Bool) -> some View {
         padding(.leading, enabled ? inset : 0)

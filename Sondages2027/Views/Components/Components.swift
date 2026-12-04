@@ -359,8 +359,9 @@ struct CardPage<Content: View>: View {
             .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
-            .balancingSidebar(sidebarInset, enabled: isWide)
         }
+        // Outside the scroll view, so the scroll area (and its refresh wheel) is centred too.
+        .balancingSidebar(sidebarInset, enabled: isWide)
         .measuringSidebarInset { sidebarInset = $0 }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .background { AppBackground() }

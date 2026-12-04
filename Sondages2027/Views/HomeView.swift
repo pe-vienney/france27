@@ -76,8 +76,10 @@ struct HomeView: View {
             .padding(.vertical)
             .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
             .frame(maxWidth: .infinity)
-            .balancingSidebar(sidebarInset, enabled: isWide)
         }
+        // Balances the toolbar sidebar outside the scroll view, so the scroll area itself (and
+        // with it the content and the pull-to-refresh wheel) is centred on the screen.
+        .balancingSidebar(sidebarInset, enabled: isWide)
         .measuringSidebarInset { sidebarInset = $0 }
         .background { AppBackground() }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
