@@ -48,8 +48,8 @@ struct HomeView: View {
     /// display. The width check also gives landscape iPhones the dashboard.
     private var isWide: Bool { horizontalSizeClass == .regular || availableWidth >= 700 }
 
-    /// Unfolded iPhone Duo (or iPad) held upright: the alerts and appearance buttons go to the top
-    /// left, leaving filters alone on the right. Elsewhere all three stay together.
+    /// Unfolded iPhone Duo (or iPad) held upright: the filters, alerts and appearance buttons go
+    /// together to the top left. Elsewhere they stay where the system puts them.
     private var settingsOnLeading: Bool { horizontalSizeClass == .regular && availableHeight > availableWidth }
 
     var body: some View {
@@ -95,7 +95,7 @@ struct HomeView: View {
         .hidingNavigationTitle()
         .refreshable { await store.refresh(force: true) }
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: settingsOnLeading ? .topBarLeading : .primaryAction) {
                 // Filled when the chart is filtered, so it shows at a glance.
                 Button {
                     showingFilters = true
