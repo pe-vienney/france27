@@ -107,12 +107,12 @@ struct WatchPollView: View {
                             Text(row.value.percentText)
                                 .font(.footnote.monospacedDigit().weight(.semibold))
                         }
-                        Capsule()
+                        RoundedRectangle(cornerRadius: 1.5, style: .continuous)
                             .fill(.quaternary)
                             .frame(height: 4)
                             .overlay(alignment: .leading) {
                                 GeometryReader { proxy in
-                                    Capsule()
+                                    RoundedRectangle(cornerRadius: 1.5, style: .continuous)
                                         .fill(row.candidate.color)
                                         .frame(width: row.value > 0 ? max(3, proxy.size.width * min(row.value / 50, 1)) : 0)  // 0–50 % track
                                 }

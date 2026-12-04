@@ -10,11 +10,13 @@ struct Card<Content: View>: View {
 
     /// Inner padding on every side.
     static var padding: CGFloat { 16 }
+    /// Space between the title and each piece of content.
+    static var spacing: CGFloat { 12 }
     /// Outer corner radius.
     static var cornerRadius: CGFloat { 20 }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Self.spacing) {
             if let title {
                 Text(title).font(.headline)
             }
@@ -34,7 +36,7 @@ struct StandingRow: View {
         HStack(spacing: 12) {
             Circle()
                 .fill(standing.candidate.color)
-                .frame(width: 10, height: 10)
+                .frame(width: 6, height: 6)  // same size as the timeline dots
             VStack(alignment: .leading, spacing: 2) {
                 Text(standing.candidate.name)
                     .font(.body.weight(.medium))
@@ -56,21 +58,17 @@ struct StandingRow: View {
     }
 }
 
-/// "▲ +1,2 pt" style change indicator.
+/// "+1,2 pt" change indicator, green up, red down.
 struct ChangeLabel: View {
     let change: Double
 
     private var rounded: Double { (change * 10).rounded() / 10 }
 
     var body: some View {
-        Label(rounded == 0 ? "=" : rounded.signedPointsText, systemImage: symbol)
-            .labelStyle(.titleAndIcon)
+        // Just the signed number ("+0.7 pt", "-1.5 pt"), coloured; no arrow.
+        Text(rounded == 0 ? "=" : rounded.signedPointsText)
             .font(.caption.monospacedDigit())
             .foregroundStyle(color)
-    }
-
-    private var symbol: String {
-        rounded > 0 ? "arrow.up.right" : rounded < 0 ? "arrow.down.right" : "arrow.right"
     }
 
     private var color: Color {
@@ -125,7 +123,7 @@ struct CampaignTimeline: View {
                     withAnimation(.snappy) { isExpanded.toggle() }
                 } label: {
                     TimelineRow(marker: .toggle(expanded: isExpanded), next: nil) {
-                        Text(isExpanded ? "Réduire" : "Tout afficher (\(events.count))")
+                        Text(isExpanded ? "Réduire" : "Tout afficher · \(events.count)")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                             .contentTransition(.identity)
@@ -213,6 +211,8 @@ private struct PulseRing: View {
 struct LinkedTimeline<Item: Identifiable & Hashable, Content: View>: View {
     let items: [Item]
     var highlightsFirst = false
+    /// The line carries on below the last item (the list continues elsewhere, e.g. a preview).
+    var continuesBelow = false
     let date: (Item) -> String
     /// Optional value shown just before the chevron, centred vertically with it.
     var accessory: ((Item) -> AnyView)? = nil
@@ -225,7 +225,7 @@ struct LinkedTimeline<Item: Identifiable & Hashable, Content: View>: View {
                 NavigationLink(value: item) {
                     TimelineRow(
                         marker: .dot(highlighted: isLatest),
-                        next: index < items.count - 1 ? .dot(highlighted: false) : nil
+                        next: index < items.count - 1 ? .dot(highlighted: false) : (continuesBelow ? .continuation : nil)
                     ) {
                         HStack(spacing: 8) {
                             VStack(alignment: .leading, spacing: 2) {
@@ -254,11 +254,15 @@ enum TimelineMarker {
     case dot(highlighted: Bool)
     /// The expand/collapse row: a chevron instead of a dot.
     case toggle(expanded: Bool)
+    /// No marker: the line runs on through the card's spacing to the next element (e.g. the
+    /// divider above a "see all" row), showing the list continues.
+    case continuation
 
     var size: CGFloat {
         switch self {
         case .dot: 6
         case .toggle: 10
+        case .continuation: 0
         }
     }
 }
@@ -303,6 +307,9 @@ struct TimelineRow<Content: View>: View {
     /// Top of a marker, so that its centre sits on the middle of the first line's digits: the
     /// caption font's baseline minus half its cap height, measured from the top of the line.
     private func markerTop(_ marker: TimelineMarker) -> CGFloat {
+        // The line overflows the row by `markerTop - gap`: for a continuation, exactly the card's
+        // spacing, so it reaches the next element's edge.
+        if case .continuation = marker { return gap + Card<EmptyView>.spacing }
         let font = UIFont.preferredFont(forTextStyle: .caption1)
         let digitsCenter = font.ascender - font.capHeight / 2
         return max(0, digitsCenter - marker.size / 2)
@@ -311,7 +318,7 @@ struct TimelineRow<Content: View>: View {
     private var connector: some View {
         Capsule()
             .fill(.quaternary)
-            .frame(width: 2)
+            .frame(width: 1)
     }
 
     @ViewBuilder
@@ -324,6 +331,8 @@ struct TimelineRow<Content: View>: View {
                 .background {
                     if highlighted { PulseRing() }
                 }
+        case .continuation:
+            EmptyView()
         case .toggle(let expanded):
             Image(systemName: expanded ? "chevron.up" : "chevron.down")
                 .font(.system(size: 9, weight: .bold))
@@ -337,24 +346,83 @@ struct TimelineRow<Content: View>: View {
 /// A scrolling page of cards on the app background. Every screen uses it, instead of grouped
 /// lists, so all screens share the home page's card style.
 struct CardPage<Content: View>: View {
+    /// Optional page title, drawn at the top of the content (see `PageTitle`).
+    var title: String?
     @ViewBuilder var content: Content
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var sidebarInset: CGFloat = 0
+    @State private var width: CGFloat = 0
+
+    /// Same rule as the home page: regular width (unfolded Duo, iPad) or wider than 700 pt
+    /// (landscape), so margins, titles and cards line up across pages in every mode.
+    private var isWide: Bool { horizontalSizeClass == .regular || width >= 700 }
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 20) {
+                if let title { PageTitle(title) }
                 content
             }
             .padding(.vertical)
-            .padding(.horizontal, horizontalSizeClass == .regular ? AppLayout.wideMargin : AppLayout.compactMargin)
+            .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
-            .balancingSidebar(sidebarInset, enabled: horizontalSizeClass == .regular)
         }
+        // The scroll area is inset by the sidebar balancing below; without this, content that
+        // reaches past the margins (the poll carousel's neighbouring cards) would be cut at that
+        // inset instead of running to the screen edge.
+        .scrollClipDisabled()
+        // Outside the scroll view, so the scroll area (and its refresh wheel) is centred too.
+        .balancingSidebar(sidebarInset, enabled: isWide)
         .measuringSidebarInset { sidebarInset = $0 }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .background { AppBackground() }
+        .modifier(PageTitleModifier(title: title))
+    }
+}
+
+/// A page's large title, drawn in the content instead of by the navigation bar so it lines up
+/// with the cards' contents in every mode (the system large title sits at the standard screen
+/// margin, which doesn't match the cards' margins and padding).
+struct PageTitle: View {
+    let text: String
+
+    init(_ text: String) { self.text = text }
+
+    var body: some View {
+        PageHeader {
+            Text(text)
+                .font(.largeTitle.bold())
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+}
+
+/// The top of a page, above its first card: lined up with the cards' contents and always at least
+/// the same height (a large title, or a title with a line under it), so the first card starts at
+/// the same height on every page. Scales with the text size; grows if a long title wraps.
+struct PageHeader<Content: View>: View {
+    @ViewBuilder var content: Content
+    @ScaledMetric(relativeTo: .largeTitle) private var minHeight: CGFloat = 52
+
+    var body: some View {
+        content
+            .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .topLeading)
+            .padding(.horizontal, Card<EmptyView>.padding)
+    }
+}
+
+/// Pages with an in-content title get a title-less bar (see `hidingNavigationTitle`).
+private struct PageTitleModifier: ViewModifier {
+    let title: String?
+
+    func body(content: Content) -> some View {
+        if title != nil {
+            content.hidingNavigationTitle()
+        } else {
+            content
+        }
     }
 }
 

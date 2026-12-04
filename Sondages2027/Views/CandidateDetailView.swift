@@ -8,8 +8,7 @@ struct CandidateDetailView: View {
     var body: some View {
         CardPage {
             // A plain page header, not a card, lined up with the cards' contents.
-            header
-                .padding(.horizontal, Card<EmptyView>.padding)
+            PageHeader { header }
 
             Card(title: "Évolution") {
                 chart
@@ -32,17 +31,14 @@ struct CandidateDetailView: View {
                 }
             }
         }
-        // The name is already in the header card. The title stays set (VoiceOver, long-press back
-        // menu) but isn't shown, and the bar is inline so no empty large-title space is left.
-        .navigationTitle(candidate.shortName)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(removing: .title)
+        .hidingNavigationTitle()
     }
 
     private var header: some View {
         HStack(alignment: .top, spacing: 16) {  // the average stays at the top when the name wraps
             VStack(alignment: .leading, spacing: 2) {
                 Text(candidate.name).font(.title2.weight(.bold))
+                    .accessibilityAddTraits(.isHeader)
                 Text(candidate.party).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
@@ -68,7 +64,7 @@ struct CandidateDetailView: View {
                 .foregroundStyle(candidate.color.opacity(0.35))
                 .symbolSize(20)
             }
-            ForEach(store.averageSeries[candidate.id] ?? []) { point in
+            ForEach(PollAverager.smoothed(store.averageSeries[candidate.id] ?? [])) { point in
                 LineMark(
                     x: .value("Date", point.date),
                     y: .value("Moyenne", point.value)

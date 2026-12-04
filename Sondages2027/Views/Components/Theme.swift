@@ -170,16 +170,70 @@ enum AppLayout {
 extension View {
     /// When `enabled`, pads the leading edge by however much wider the trailing safe area is (the
     /// iPhone Duo's toolbar sidebar), so content looks centred on the whole screen rather than in
-    /// the space left of the sidebar. Apply to a scroll view's content; `inset` comes from
+    /// the space left of the sidebar. Apply to the scroll view itself; `inset` comes from
     /// `measuringSidebarInset` on the scroll view itself (measured outside, so no layout loop).
     func balancingSidebar(_ inset: CGFloat, enabled: Bool) -> some View {
         padding(.leading, enabled ? inset : 0)
     }
 
-    /// Reports how much wider the trailing safe area is than the leading one.
+    /// Reports how much wider the trailing safe area is than the leading one, capped at 100 pt (a
+    /// toolbar sidebar is about 70 pt): an unexpectedly large inset must never squeeze the page.
     func measuringSidebarInset(_ action: @escaping (CGFloat) -> Void) -> some View {
         onGeometryChange(for: CGFloat.self) {
-            max(0, $0.safeAreaInsets.trailing - $0.safeAreaInsets.leading)
+            min(100, max(0, $0.safeAreaInsets.trailing - $0.safeAreaInsets.leading))
         } action: { action($0) }
+    }
+}
+
+extension View {
+    /// For pages that draw their own title in the content: an inline bar with no title. No
+    /// `navigationTitle` is set at all, because iOS can bring a set title back into the bar while
+    /// scrolling, over the page's own title. The in-content title is VoiceOver's header.
+    func hidingNavigationTitle() -> some View {
+        navigationBarTitleDisplayMode(.inline)
+            .toolbar(removing: .title)
+    }
+}
+
+extension View {
+    /// Keeps the scroll view's pull-to-refresh wheel behind the page content, so the title and
+    /// cards always pass over it (e.g. as the page springs back after a pull) instead of the
+    /// wheel being drawn on top of them. Apply to content inside the refreshable scroll view.
+    func refreshWheelBehindContent() -> some View {
+        background(RefreshWheelBehindContent())
+    }
+}
+
+/// An invisible view that finds its enclosing scroll view's refresh control and moves its layer
+/// behind the scroll view's other subviews. SwiftUI doesn't expose the control, hence UIKit.
+private struct RefreshWheelBehindContent: UIViewRepresentable {
+    func makeUIView(context: Context) -> Finder { Finder() }
+    func updateUIView(_ view: Finder, context: Context) { view.apply() }
+
+    final class Finder: UIView {
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            isUserInteractionEnabled = false
+            isHidden = true
+        }
+
+        required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            // The refresh control is attached after the first layout pass.
+            DispatchQueue.main.async { [weak self] in self?.apply() }
+        }
+
+        func apply() {
+            var view = superview
+            while let current = view {
+                if let scrollView = current as? UIScrollView, let control = scrollView.refreshControl {
+                    control.layer.zPosition = -1
+                    return
+                }
+                view = current.superview
+            }
+        }
     }
 }

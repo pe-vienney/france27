@@ -35,6 +35,7 @@ struct HomeView: View {
     @AppStorage("chartFilters") private var filters = ChartFilters()
     @State private var showingFilters = false
     @State private var availableWidth: CGFloat = 0
+    @State private var availableHeight: CGFloat = 0
     @State private var sidebarInset: CGFloat = 0
     @AppStorage(NewPollNotifier.enabledKey) private var notifyNewPolls = false
     @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
@@ -47,25 +48,31 @@ struct HomeView: View {
     /// display. The width check also gives landscape iPhones the dashboard.
     private var isWide: Bool { horizontalSizeClass == .regular || availableWidth >= 700 }
 
+    /// Unfolded iPhone Duo (or iPad) held upright: the filters, alerts and appearance buttons go
+    /// together to the top left. Elsewhere they stay where the system puts them.
+    private var settingsOnLeading: Bool { horizontalSizeClass == .regular && availableHeight > availableWidth }
+
     var body: some View {
         ScrollView {
             Group {
                 if isWide {
                     VStack(spacing: 20) {
+                        pageTitle
                         notices
                         chartCard(height: 420)
+                        pollsCard
                         rankingCard
-                        pollsLink
                         eventsCard
                         pageFooter
                     }
                     .frame(maxWidth: 1100)
                 } else {
                     VStack(spacing: 20) {
+                        pageTitle
                         notices
                         chartCard(height: 300)
+                        pollsCard
                         rankingCard
-                        pollsLink
                         eventsCard
                         pageFooter
                     }
@@ -74,15 +81,21 @@ struct HomeView: View {
             .padding(.vertical)
             .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
             .frame(maxWidth: .infinity)
-            .balancingSidebar(sidebarInset, enabled: isWide)
+            .refreshWheelBehindContent()
         }
+        // Balances the toolbar sidebar outside the scroll view, so the scroll area itself (and
+        // with it the content and the pull-to-refresh wheel) is centred on the screen.
+        .balancingSidebar(sidebarInset, enabled: isWide)
         .measuringSidebarInset { sidebarInset = $0 }
         .background { AppBackground() }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
-        .navigationTitle("Présidentielle 2027")
+        .onGeometryChange(for: CGSize.self) { $0.size } action: {
+            availableWidth = $0.width
+            availableHeight = $0.height
+        }
+        .hidingNavigationTitle()
         .refreshable { await store.refresh(force: true) }
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: settingsOnLeading ? .topBarLeading : .primaryAction) {
                 // Filled when the chart is filtered, so it shows at a glance.
                 Button {
                     showingFilters = true
@@ -95,7 +108,7 @@ struct HomeView: View {
                     )
                 }
             }
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: settingsOnLeading ? .topBarLeading : .primaryAction) {
                 Button {
                     Task { await toggleNotifications() }
                 } label: {
@@ -105,7 +118,7 @@ struct HomeView: View {
                     )
                 }
             }
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: settingsOnLeading ? .topBarLeading : .primaryAction) {
                 Menu {
                     Picker("Apparence", selection: $appearance) {
                         ForEach(Appearance.allCases) { option in
@@ -131,6 +144,9 @@ struct HomeView: View {
     }
 
     // MARK: - Sections
+
+    /// See `PageTitle`: lines up with the cards' contents, folded and unfolded.
+    private var pageTitle: some View { PageTitle("Présidentielle 2027") }
 
     @ViewBuilder
     private var notices: some View {
@@ -239,9 +255,20 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
-    private var pollsLink: some View {
-        NavigationLink(value: Route.polls) {
-            Card {
+    /// The 3 latest polls on a timeline (each opens its page), then a row to the full list.
+    private var pollsCard: some View {
+        Card(title: "Derniers sondages") {
+            LinkedTimeline(
+                items: Array(store.polls.prefix(3)),
+                highlightsFirst: true,
+                continuesBelow: store.polls.count > 3,
+                date: { $0.fieldworkEnd.shortDayMonthText }
+            ) { poll in
+                PollRow(poll: poll)
+            }
+            Divider()
+                .padding(.horizontal, -Card<EmptyView>.padding)
+            NavigationLink(value: Route.polls) {
                 HStack {
                     Text("Tous les sondages")
                     Spacer()
@@ -251,9 +278,10 @@ struct HomeView: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
+                .contentShape(.rect)
             }
+            .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
     }
 
     @ViewBuilder

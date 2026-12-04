@@ -3,14 +3,16 @@ import SwiftUI
 struct PollListView: View {
     @Environment(PollStore.self) private var store
     @State private var searchText = ""
+    /// Institute to show, nil for all.
+    @State private var pollster: String?
 
     var body: some View {
-        CardPage {
+        CardPage(title: "Sondages") {
             ForEach(groupedByMonth, id: \.month) { group in
                 Card(title: group.month.formatted(.dateTime.month(.wide).year()).localizedCapitalized) {
                     LinkedTimeline(
                         items: group.polls,
-                        highlightsFirst: group.month == groupedByMonth.first?.month && searchText.isEmpty,
+                        highlightsFirst: group.month == groupedByMonth.first?.month && searchText.isEmpty && pollster == nil,
                         date: { $0.fieldworkEnd.shortDayMonthText }
                     ) { poll in
                         PollRow(poll: poll)
@@ -24,14 +26,33 @@ struct PollListView: View {
             }
         }
         .searchable(text: $searchText, prompt: "Institut ou commanditaire")
-        .navigationTitle("Sondages")
+        .modifier(FilterNextToSearch { pollsterMenu })
+    }
+
+    /// Institute filter: "Tous les instituts" or one institute, with its number of polls.
+    private var pollsterMenu: some View {
+        Menu {
+            Picker("Institut", selection: $pollster) {
+                Text("Tous les instituts").tag(String?.none)
+                ForEach(store.pollsters, id: \.name) { entry in
+                    Text("\(entry.name) (\(entry.count))").tag(Optional(entry.name))
+                }
+            }
+        } label: {
+            // Filled while filtering, like the home chart's filters button.
+            Label(
+                pollster ?? "Institut",
+                systemImage: pollster == nil ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill"
+            )
+        }
     }
 
     private var filteredPolls: [Poll] {
-        guard !searchText.isEmpty else { return store.polls }
-        return store.polls.filter {
-            $0.pollster.localizedStandardContains(searchText)
-                || ($0.sponsor?.localizedStandardContains(searchText) ?? false)
+        store.polls.filter { poll in
+            (pollster == nil || poll.pollster == pollster)
+                && (searchText.isEmpty
+                    || poll.pollster.localizedStandardContains(searchText)
+                    || (poll.sponsor?.localizedStandardContains(searchText) ?? false))
         }
     }
 
@@ -62,7 +83,7 @@ struct PollRow: View {
             // As many of the top 4 as fit whole on one line: a name never gets cut off.
             ViewThatFits(in: .horizontal) {
                 ForEach((1...4).reversed(), id: \.self) { count in
-                    Text(topLine(count))
+                    topLine(count)
                         .font(.caption.monospacedDigit())
                         .lineLimit(1)
                 }
@@ -70,12 +91,16 @@ struct PollRow: View {
         }
     }
 
-    private func topLine(_ count: Int) -> String {
-        poll.sortedResults.prefix(count).map { entry in
+    /// The first `count` results; the top two (the would-be second round) in bold.
+    private func topLine(_ count: Int) -> Text {
+        let entries = poll.sortedResults.prefix(count).enumerated().map { index, entry -> Text in
             let name = store.candidate(withID: entry.candidateID)?.shortName ?? entry.candidateID
-            return "\(name) \(entry.value.formatted(.number.precision(.fractionLength(0...1))))"
+            let text = Text("\(name) \(entry.value.formatted(.number.precision(.fractionLength(0...1))))")
+            return index < 2 ? text.bold() : text.foregroundStyle(.secondary)
         }
-        .joined(separator: " · ")
+        return entries.dropFirst().reduce(entries.first ?? Text("")) { line, entry in
+            Text("\(line)\(Text(" · ").foregroundStyle(.secondary))\(entry)")
+        }
     }
 }
 
@@ -95,16 +120,18 @@ struct PollDetailView: View {
     var body: some View {
         CardPage {
             // A plain page header, not a card (like the candidate page): institute and fieldwork dates.
-            HStack(alignment: .top, spacing: 16) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(poll.pollster).font(.title2.weight(.bold))
-                    Text((poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year()))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+            PageHeader {
+                HStack(alignment: .top, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(poll.pollster).font(.title2.weight(.bold))
+                            .accessibilityAddTraits(.isHeader)
+                        Text((poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year()))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
                 }
-                Spacer()
             }
-            .padding(.horizontal, Card<EmptyView>.padding)
 
             if scenarios.count > 1 {
                 scenarioCarousel
@@ -128,10 +155,7 @@ struct PollDetailView: View {
                 }
             }
         }
-        // The institute is in the page header; the title stays set for VoiceOver and the back menu.
-        .navigationTitle(poll.pollster)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(removing: .title)
+        .hidingNavigationTitle()
     }
 
     /// One results card per line-up, side by side: swipe left or right to move between them. The
@@ -175,17 +199,27 @@ struct PollDetailView: View {
             // A grid rather than a Swift Charts bar chart: names, bars and values stay aligned
             // in their own columns whatever the name length or screen width.
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
-                ForEach(rows(of: scenario), id: \.candidate.id) { row in
+                let rows = rows(of: scenario)
+                ForEach(Array(rows.enumerated()), id: \.element.candidate.id) { index, row in
+                    // The top two would go through to the second round: bold, the rest muted,
+                    // with a line under the second.
+                    let qualifies = index < 2
                     GridRow {
                         Text(row.candidate.shortName)
-                            .font(.subheadline)
+                            .font(.subheadline.weight(qualifies ? .semibold : .regular))
+                            .foregroundStyle(qualifies ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
                             .lineLimit(1)
                         ResultBar(fraction: row.value / 50, color: row.candidate.color)
                         Text(row.value.percentText)
-                            .font(.subheadline.monospacedDigit().weight(.medium))
+                            .font(.subheadline.monospacedDigit().weight(qualifies ? .bold : .medium))
+                            .foregroundStyle(qualifies ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
                             .gridColumnAlignment(.trailing)
                     }
                     .accessibilityElement(children: .combine)
+                    .accessibilityValue(qualifies ? "Qualifié pour le second tour" : "")
+                    if index == 1, rows.count > 2 {
+                        Divider()
+                    }
                 }
             }
             if scenarios.count > 1, scenario.countsTowardAverage {
@@ -215,14 +249,18 @@ private struct ResultBar: View {
     let fraction: Double
     let color: Color
 
+    /// Slightly rounded rather than pill-shaped, so a barely filled bar keeps the same corners as
+    /// its track instead of turning into a dot.
+    private let shape = RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+
     var body: some View {
-        Capsule()
+        shape
             .fill(.quaternary)
             .overlay(alignment: .leading) {
                 GeometryReader { proxy in
-                    Capsule()
+                    shape
                         .fill(color)
-                        .frame(width: fraction > 0 ? max(6, proxy.size.width * min(fraction, 1)) : 0)
+                        .frame(width: fraction > 0 ? max(5, proxy.size.width * min(fraction, 1)) : 0)
                 }
             }
             .frame(height: 10)
@@ -235,4 +273,28 @@ private struct ResultBar: View {
         PollListView()
     }
     .environment(PollStore())
+}
+
+/// Puts the filter button in the bottom bar right next to the search button (iOS 26 places search
+/// there): sharing its capsule when folded, as a separate button when unfolded (regular width).
+/// Older systems keep it in the top bar.
+private struct FilterNextToSearch<Filter: View>: ViewModifier {
+    @ViewBuilder let filter: () -> Filter
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.toolbar {
+                ToolbarItem(placement: .bottomBar) { filter() }
+                if horizontalSizeClass == .regular {
+                    ToolbarSpacer(.fixed, placement: .bottomBar)
+                }
+                DefaultToolbarItem(kind: .search, placement: .bottomBar)
+            }
+        } else {
+            content.toolbar {
+                ToolbarItem(placement: .primaryAction) { filter() }
+            }
+        }
+    }
 }
