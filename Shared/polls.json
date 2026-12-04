@@ -5,7 +5,7 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 241908354
+    "revisionID": 241952043
   },
   "updatedAt": "2026-12-04",
   "candidates": [
@@ -307,28 +307,28 @@
       "id": "yannick-jadot",
       "name": "Yannick Jadot",
       "shortName": "Jadot",
-      "party": "EELV",
+      "party": "LE",
       "colorHex": "#8D6E63"
     },
     {
       "id": "elisabeth-borne",
       "name": "Élisabeth Borne",
       "shortName": "Borne",
-      "party": "ENS",
+      "party": "EPR",
       "colorHex": "#5C6BC0"
     },
     {
       "id": "jean-castex",
       "name": "Jean Castex",
       "shortName": "Castex",
-      "party": "ENS",
+      "party": "EPR",
       "colorHex": "#AB47BC"
     },
     {
       "id": "yael-braun-pivet",
       "name": "Yaël Braun-Pivet",
       "shortName": "Braun-Pivet",
-      "party": "ENS",
+      "party": "EPR",
       "colorHex": "#29B6F6"
     },
     {
