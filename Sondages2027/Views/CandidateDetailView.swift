@@ -2,7 +2,6 @@ import Charts
 import SwiftUI
 
 struct CandidateDetailView: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(PollStore.self) private var store
     let candidate: Candidate
 
@@ -73,7 +72,6 @@ struct CandidateDetailView: View {
                 .foregroundStyle(candidate.color)
                 .interpolationMethod(.monotone)
                 .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
-                .shadow(color: Glow.color(candidate.color, scheme: colorScheme), radius: Glow.radius)
             }
         }
         .chartYAxis {

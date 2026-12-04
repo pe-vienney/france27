@@ -261,7 +261,6 @@ private struct ResultBar: View {
                     shape
                         .fill(color)
                         .frame(width: fraction > 0 ? max(5, proxy.size.width * min(fraction, 1)) : 0)
-                        .glow(color)
                 }
             }
             .frame(height: 10)
