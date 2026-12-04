@@ -141,7 +141,7 @@ struct PollDetailView: View {
 
             Card(title: "Méthodologie") {
                 // Institute, dates and line-up are in the page header.
-                RowStack {
+                RowStack(endsCard: true) {
                     if let sponsor = poll.sponsor {
                         DetailRow("Commanditaire", value: sponsor)
                     }
