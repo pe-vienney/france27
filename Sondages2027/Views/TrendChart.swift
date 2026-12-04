@@ -15,6 +15,9 @@ struct TrendChart: View {
 
     @State private var selectedDate: Date?
 
+    /// The averages as drawn (and read out): smoothed so the lines bend rather than jump.
+    private var drawnSeries: [String: [AveragePoint]] { series.mapValues { PollAverager.smoothed($0) } }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             chart
@@ -47,7 +50,7 @@ struct TrendChart: View {
                     }
                 }
                 if let marginSampleSize {
-                    ForEach(series[candidate.id] ?? []) { point in
+                    ForEach(drawnSeries[candidate.id] ?? []) { point in
                         let margin = Self.marginOfError(at: point.value, sampleSize: marginSampleSize)
                         AreaMark(
                             x: .value("Date", point.date),
@@ -60,7 +63,7 @@ struct TrendChart: View {
                         .opacity(0.12)
                     }
                 }
-                ForEach(series[candidate.id] ?? []) { point in
+                ForEach(drawnSeries[candidate.id] ?? []) { point in
                     LineMark(
                         x: .value("Date", point.date),
                         y: .value("Intentions de vote", point.value),
@@ -121,7 +124,7 @@ struct TrendChart: View {
     }
 
     private var yUpperBound: Double {
-        let maxValue = series.values.flatMap { $0 }.map(\.value).max() ?? 40
+        let maxValue = drawnSeries.values.flatMap { $0 }.map(\.value).max() ?? 40
         let top = maxValue + (marginSampleSize.map { Self.marginOfError(at: maxValue, sampleSize: $0) } ?? 0)
         return (top / 5).rounded(.up) * 5 + 5
     }
@@ -142,7 +145,7 @@ struct TrendChart: View {
         guard let selectedDate else { return nil }
         var date: Date?
         let values = candidates.compactMap { candidate -> (candidate: Candidate, value: Double)? in
-            guard let point = series[candidate.id]?.min(by: {
+            guard let point = drawnSeries[candidate.id]?.min(by: {
                 abs($0.date.timeIntervalSince(selectedDate)) < abs($1.date.timeIntervalSince(selectedDate))
             }) else { return nil }
             date = date ?? point.date

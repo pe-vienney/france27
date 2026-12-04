@@ -3,6 +3,8 @@ import SwiftUI
 struct PollListView: View {
     @Environment(PollStore.self) private var store
     @State private var searchText = ""
+    /// Institute to show, nil for all.
+    @State private var pollster: String?
 
     var body: some View {
         CardPage(title: "Sondages") {
@@ -10,7 +12,7 @@ struct PollListView: View {
                 Card(title: group.month.formatted(.dateTime.month(.wide).year()).localizedCapitalized) {
                     LinkedTimeline(
                         items: group.polls,
-                        highlightsFirst: group.month == groupedByMonth.first?.month && searchText.isEmpty,
+                        highlightsFirst: group.month == groupedByMonth.first?.month && searchText.isEmpty && pollster == nil,
                         date: { $0.fieldworkEnd.shortDayMonthText }
                     ) { poll in
                         PollRow(poll: poll)
@@ -24,13 +26,32 @@ struct PollListView: View {
             }
         }
         .searchable(text: $searchText, prompt: "Institut ou commanditaire")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Picker("Institut", selection: $pollster) {
+                        Text("Tous les instituts").tag(String?.none)
+                        ForEach(store.pollsters, id: \.name) { entry in
+                            Text("\(entry.name) (\(entry.count))").tag(Optional(entry.name))
+                        }
+                    }
+                } label: {
+                    // Filled while filtering, like the home chart's filters button.
+                    Label(
+                        pollster ?? "Institut",
+                        systemImage: pollster == nil ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill"
+                    )
+                }
+            }
+        }
     }
 
     private var filteredPolls: [Poll] {
-        guard !searchText.isEmpty else { return store.polls }
-        return store.polls.filter {
-            $0.pollster.localizedStandardContains(searchText)
-                || ($0.sponsor?.localizedStandardContains(searchText) ?? false)
+        store.polls.filter { poll in
+            (pollster == nil || poll.pollster == pollster)
+                && (searchText.isEmpty
+                    || poll.pollster.localizedStandardContains(searchText)
+                    || (poll.sponsor?.localizedStandardContains(searchText) ?? false))
         }
     }
 
@@ -61,7 +82,7 @@ struct PollRow: View {
             // As many of the top 4 as fit whole on one line: a name never gets cut off.
             ViewThatFits(in: .horizontal) {
                 ForEach((1...4).reversed(), id: \.self) { count in
-                    Text(topLine(count))
+                    topLine(count)
                         .font(.caption.monospacedDigit())
                         .lineLimit(1)
                 }
@@ -69,12 +90,16 @@ struct PollRow: View {
         }
     }
 
-    private func topLine(_ count: Int) -> String {
-        poll.sortedResults.prefix(count).map { entry in
+    /// The first `count` results; the top two (the would-be second round) in bold.
+    private func topLine(_ count: Int) -> Text {
+        let entries = poll.sortedResults.prefix(count).enumerated().map { index, entry -> Text in
             let name = store.candidate(withID: entry.candidateID)?.shortName ?? entry.candidateID
-            return "\(name) \(entry.value.formatted(.number.precision(.fractionLength(0...1))))"
+            let text = Text("\(name) \(entry.value.formatted(.number.precision(.fractionLength(0...1))))")
+            return index < 2 ? text.bold() : text.foregroundStyle(.secondary)
         }
-        .joined(separator: " · ")
+        return entries.dropFirst().reduce(entries.first ?? Text("")) { line, entry in
+            Text("\(line)\(Text(" · ").foregroundStyle(.secondary))\(entry)")
+        }
     }
 }
 
@@ -173,17 +198,27 @@ struct PollDetailView: View {
             // A grid rather than a Swift Charts bar chart: names, bars and values stay aligned
             // in their own columns whatever the name length or screen width.
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
-                ForEach(rows(of: scenario), id: \.candidate.id) { row in
+                let rows = rows(of: scenario)
+                ForEach(Array(rows.enumerated()), id: \.element.candidate.id) { index, row in
+                    // The top two would go through to the second round: bold, the rest muted,
+                    // with a line under the second.
+                    let qualifies = index < 2
                     GridRow {
                         Text(row.candidate.shortName)
-                            .font(.subheadline)
+                            .font(.subheadline.weight(qualifies ? .semibold : .regular))
+                            .foregroundStyle(qualifies ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
                             .lineLimit(1)
                         ResultBar(fraction: row.value / 50, color: row.candidate.color)
                         Text(row.value.percentText)
-                            .font(.subheadline.monospacedDigit().weight(.medium))
+                            .font(.subheadline.monospacedDigit().weight(qualifies ? .bold : .medium))
+                            .foregroundStyle(qualifies ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
                             .gridColumnAlignment(.trailing)
                     }
                     .accessibilityElement(children: .combine)
+                    .accessibilityValue(qualifies ? "Qualifié pour le second tour" : "")
+                    if index == 1, rows.count > 2 {
+                        Divider()
+                    }
                 }
             }
             if scenarios.count > 1, scenario.countsTowardAverage {

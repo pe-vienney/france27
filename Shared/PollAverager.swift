@@ -108,6 +108,27 @@ enum PollAverager {
         return points
     }
 
+    /// The series smoothed for drawing: each point becomes a Gaussian-weighted average of its
+    /// neighbours (up to `radius` points either side, ±9 days with the default 3-day step), so a
+    /// new poll bends the curve instead of making it jump. The window narrows towards both ends,
+    /// so the first and last points are unchanged: the curve still ends on the current average.
+    static func smoothed(_ points: [AveragePoint], radius: Int = 3) -> [AveragePoint] {
+        guard points.count > 2, radius > 0 else { return points }
+        let sigma = Double(radius) / 2
+        return points.indices.map { index in
+            let reach = min(radius, index, points.count - 1 - index)
+            guard reach > 0 else { return points[index] }
+            var sum = 0.0, weights = 0.0
+            for offset in -reach...reach {
+                let weight = exp(-Double(offset * offset) / (2 * sigma * sigma))
+                sum += points[index + offset].value * weight
+                weights += weight
+            }
+            let point = points[index]
+            return AveragePoint(candidateID: point.candidateID, date: point.date, value: sum / weights)
+        }
+    }
+
     static func standings(
         candidates: [Candidate],
         polls: [Poll],

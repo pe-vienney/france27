@@ -311,7 +311,7 @@ struct TimelineRow<Content: View>: View {
     private var connector: some View {
         Capsule()
             .fill(.quaternary)
-            .frame(width: 2)
+            .frame(width: 1)
     }
 
     @ViewBuilder

@@ -64,7 +64,7 @@ struct CandidateDetailView: View {
                 .foregroundStyle(candidate.color.opacity(0.35))
                 .symbolSize(20)
             }
-            ForEach(store.averageSeries[candidate.id] ?? []) { point in
+            ForEach(PollAverager.smoothed(store.averageSeries[candidate.id] ?? [])) { point in
                 LineMark(
                     x: .value("Date", point.date),
                     y: .value("Moyenne", point.value)
