@@ -10,11 +10,13 @@ struct Card<Content: View>: View {
 
     /// Inner padding on every side.
     static var padding: CGFloat { 16 }
+    /// Space between the title and each piece of content.
+    static var spacing: CGFloat { 12 }
     /// Outer corner radius.
     static var cornerRadius: CGFloat { 20 }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Self.spacing) {
             if let title {
                 Text(title).font(.headline)
             }
@@ -223,7 +225,7 @@ struct LinkedTimeline<Item: Identifiable & Hashable, Content: View>: View {
                 NavigationLink(value: item) {
                     TimelineRow(
                         marker: .dot(highlighted: isLatest),
-                        next: index < items.count - 1 || continuesBelow ? .dot(highlighted: false) : nil
+                        next: index < items.count - 1 ? .dot(highlighted: false) : (continuesBelow ? .continuation : nil)
                     ) {
                         HStack(spacing: 8) {
                             VStack(alignment: .leading, spacing: 2) {
@@ -252,11 +254,15 @@ enum TimelineMarker {
     case dot(highlighted: Bool)
     /// The expand/collapse row: a chevron instead of a dot.
     case toggle(expanded: Bool)
+    /// No marker: the line runs on through the card's spacing to the next element (e.g. the
+    /// divider above a "see all" row), showing the list continues.
+    case continuation
 
     var size: CGFloat {
         switch self {
         case .dot: 6
         case .toggle: 10
+        case .continuation: 0
         }
     }
 }
@@ -301,6 +307,9 @@ struct TimelineRow<Content: View>: View {
     /// Top of a marker, so that its centre sits on the middle of the first line's digits: the
     /// caption font's baseline minus half its cap height, measured from the top of the line.
     private func markerTop(_ marker: TimelineMarker) -> CGFloat {
+        // The line overflows the row by `markerTop - gap`: for a continuation, exactly the card's
+        // spacing, so it reaches the next element's edge.
+        if case .continuation = marker { return gap + Card<EmptyView>.spacing }
         let font = UIFont.preferredFont(forTextStyle: .caption1)
         let digitsCenter = font.ascender - font.capHeight / 2
         return max(0, digitsCenter - marker.size / 2)
@@ -322,6 +331,8 @@ struct TimelineRow<Content: View>: View {
                 .background {
                     if highlighted { PulseRing() }
                 }
+        case .continuation:
+            EmptyView()
         case .toggle(let expanded):
             Image(systemName: expanded ? "chevron.up" : "chevron.down")
                 .font(.system(size: 9, weight: .bold))
