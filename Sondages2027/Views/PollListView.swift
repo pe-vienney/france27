@@ -213,14 +213,18 @@ private struct ResultBar: View {
     let fraction: Double
     let color: Color
 
+    /// Slightly rounded rather than pill-shaped, so a barely filled bar keeps the same corners as
+    /// its track instead of turning into a dot.
+    private let shape = RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+
     var body: some View {
-        Capsule()
+        shape
             .fill(.quaternary)
             .overlay(alignment: .leading) {
                 GeometryReader { proxy in
-                    Capsule()
+                    shape
                         .fill(color)
-                        .frame(width: fraction > 0 ? max(6, proxy.size.width * min(fraction, 1)) : 0)
+                        .frame(width: fraction > 0 ? max(5, proxy.size.width * min(fraction, 1)) : 0)
                 }
             }
             .frame(height: 10)
