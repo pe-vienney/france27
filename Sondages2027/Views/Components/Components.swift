@@ -36,7 +36,7 @@ struct StandingRow: View {
         HStack(spacing: 12) {
             Circle()
                 .fill(standing.candidate.color)
-                .frame(width: 10, height: 10)
+                .frame(width: 6, height: 6)  // same size as the timeline dots
             VStack(alignment: .leading, spacing: 2) {
                 Text(standing.candidate.name)
                     .font(.body.weight(.medium))

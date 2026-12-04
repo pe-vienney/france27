@@ -113,7 +113,7 @@ struct TrendChart: View {
                 HStack(spacing: 5) {
                     Circle()
                         .fill(candidate.color)
-                        .frame(width: 8, height: 8)
+                        .frame(width: 6, height: 6)  // same size as the timeline dots
                     Text(candidate.shortName)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -174,7 +174,7 @@ private struct SnapshotReadout: View {
                     HStack(spacing: 6) {
                         Circle()
                             .fill(entry.candidate.color)
-                            .frame(width: 8, height: 8)
+                            .frame(width: 6, height: 6)
                         Text(entry.candidate.shortName)
                             .lineLimit(1)
                         Spacer(minLength: 4)
