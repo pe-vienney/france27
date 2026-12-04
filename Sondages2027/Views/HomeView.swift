@@ -76,6 +76,7 @@ struct HomeView: View {
             .padding(.vertical)
             .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
             .frame(maxWidth: .infinity)
+            .refreshWheelBehindContent()
         }
         // Balances the toolbar sidebar outside the scroll view, so the scroll area itself (and
         // with it the content and the pull-to-refresh wheel) is centred on the screen.

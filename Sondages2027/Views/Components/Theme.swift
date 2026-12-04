@@ -194,3 +194,46 @@ extension View {
             .toolbar(removing: .title)
     }
 }
+
+extension View {
+    /// Keeps the scroll view's pull-to-refresh wheel behind the page content, so the title and
+    /// cards always pass over it (e.g. as the page springs back after a pull) instead of the
+    /// wheel being drawn on top of them. Apply to content inside the refreshable scroll view.
+    func refreshWheelBehindContent() -> some View {
+        background(RefreshWheelBehindContent())
+    }
+}
+
+/// An invisible view that finds its enclosing scroll view's refresh control and moves its layer
+/// behind the scroll view's other subviews. SwiftUI doesn't expose the control, hence UIKit.
+private struct RefreshWheelBehindContent: UIViewRepresentable {
+    func makeUIView(context: Context) -> Finder { Finder() }
+    func updateUIView(_ view: Finder, context: Context) { view.apply() }
+
+    final class Finder: UIView {
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            isUserInteractionEnabled = false
+            isHidden = true
+        }
+
+        required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            // The refresh control is attached after the first layout pass.
+            DispatchQueue.main.async { [weak self] in self?.apply() }
+        }
+
+        func apply() {
+            var view = superview
+            while let current = view {
+                if let scrollView = current as? UIScrollView, let control = scrollView.refreshControl {
+                    control.layer.zPosition = -1
+                    return
+                }
+                view = current.superview
+            }
+        }
+    }
+}
