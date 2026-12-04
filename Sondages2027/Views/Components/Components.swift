@@ -385,15 +385,13 @@ struct PageTitle: View {
     }
 }
 
-/// Sets the navigation title (for VoiceOver and the back menu) but hides the bar's own title.
+/// Pages with an in-content title get a title-less bar (see `hidingNavigationTitle`).
 private struct PageTitleModifier: ViewModifier {
     let title: String?
 
     func body(content: Content) -> some View {
-        if let title {
-            content
-                .navigationTitle(title)
-                .hidingNavigationTitle()
+        if title != nil {
+            content.hidingNavigationTitle()
         } else {
             content
         }

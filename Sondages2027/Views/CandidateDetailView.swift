@@ -32,9 +32,6 @@ struct CandidateDetailView: View {
                 }
             }
         }
-        // The name is already in the header card. The title stays set (VoiceOver, long-press back
-        // menu) but isn't shown, and the bar is inline so no empty large-title space is left.
-        .navigationTitle(candidate.shortName)
         .hidingNavigationTitle()
     }
 
@@ -42,6 +39,7 @@ struct CandidateDetailView: View {
         HStack(alignment: .top, spacing: 16) {  // the average stays at the top when the name wraps
             VStack(alignment: .leading, spacing: 2) {
                 Text(candidate.name).font(.title2.weight(.bold))
+                    .accessibilityAddTraits(.isHeader)
                 Text(candidate.party).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()

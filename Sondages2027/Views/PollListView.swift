@@ -97,6 +97,7 @@ struct PollDetailView: View {
             HStack(alignment: .top, spacing: 16) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(poll.pollster).font(.title2.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
                     Text((poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year()))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -127,8 +128,6 @@ struct PollDetailView: View {
                 }
             }
         }
-        // The institute is in the page header; the title stays set for VoiceOver and the back menu.
-        .navigationTitle(poll.pollster)
         .hidingNavigationTitle()
     }
 

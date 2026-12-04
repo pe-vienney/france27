@@ -81,7 +81,6 @@ struct HomeView: View {
         .measuringSidebarInset { sidebarInset = $0 }
         .background { AppBackground() }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
-        .navigationTitle("Présidentielle 2027")
         .hidingNavigationTitle()
         .refreshable { await store.refresh(force: true) }
         .toolbar {
