@@ -7,7 +7,7 @@
     "license": "CC BY-SA 4.0",
     "revisionID": 241908354
   },
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "candidates": [
     {
       "id": "nathalie-arthaud",
@@ -804,7 +804,7 @@
       "scenario": "Hypothèse 5",
       "scenarioIndex": 4,
       "isPrimaryScenario": true,
-      "sourceURL": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "sourceURL": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 17.0,
@@ -833,7 +833,7 @@
       "scenario": "Hypothèse 4",
       "scenarioIndex": 3,
       "isPrimaryScenario": false,
-      "sourceURL": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "sourceURL": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 22.0,
@@ -856,7 +856,7 @@
       "scenario": "Hypothèse 3",
       "scenarioIndex": 2,
       "isPrimaryScenario": false,
-      "sourceURL": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "sourceURL": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 19.0,
@@ -882,7 +882,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "sourceURL": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 19.0,
@@ -908,7 +908,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": false,
-      "sourceURL": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "sourceURL": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 19.0,
@@ -1253,7 +1253,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+      "sourceURL": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 16.0,
@@ -1281,7 +1281,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+      "sourceURL": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 16.0,
