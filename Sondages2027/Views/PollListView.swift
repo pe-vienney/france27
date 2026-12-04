@@ -276,14 +276,19 @@ private struct ResultBar: View {
 }
 
 /// Puts the filter button in the bottom bar right next to the search button (iOS 26 places search
-/// there). Older systems keep it in the top bar.
+/// there): sharing its capsule when folded, as a separate button when unfolded (regular width).
+/// Older systems keep it in the top bar.
 private struct FilterNextToSearch<Filter: View>: ViewModifier {
     @ViewBuilder let filter: () -> Filter
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content.toolbar {
                 ToolbarItem(placement: .bottomBar) { filter() }
+                if horizontalSizeClass == .regular {
+                    ToolbarSpacer(.fixed, placement: .bottomBar)
+                }
                 DefaultToolbarItem(kind: .search, placement: .bottomBar)
             }
         } else {
