@@ -35,6 +35,7 @@ struct HomeView: View {
     @AppStorage("chartFilters") private var filters = ChartFilters()
     @State private var showingFilters = false
     @State private var availableWidth: CGFloat = 0
+    @State private var availableHeight: CGFloat = 0
     @State private var sidebarInset: CGFloat = 0
     @AppStorage(NewPollNotifier.enabledKey) private var notifyNewPolls = false
     @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
@@ -46,6 +47,10 @@ struct HomeView: View {
     /// Apple's iPhone Duo guidance: compact width on the outer display, regular width on the inner
     /// display. The width check also gives landscape iPhones the dashboard.
     private var isWide: Bool { horizontalSizeClass == .regular || availableWidth >= 700 }
+
+    /// Unfolded iPhone Duo (or iPad) held upright: the alerts and appearance buttons go to the top
+    /// left, leaving filters alone on the right. Elsewhere all three stay together.
+    private var settingsOnLeading: Bool { horizontalSizeClass == .regular && availableHeight > availableWidth }
 
     var body: some View {
         ScrollView {
@@ -83,7 +88,10 @@ struct HomeView: View {
         .balancingSidebar(sidebarInset, enabled: isWide)
         .measuringSidebarInset { sidebarInset = $0 }
         .background { AppBackground() }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: {
+            availableWidth = $0.width
+            availableHeight = $0.height
+        }
         .hidingNavigationTitle()
         .refreshable { await store.refresh(force: true) }
         .toolbar {
@@ -100,7 +108,7 @@ struct HomeView: View {
                     )
                 }
             }
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: settingsOnLeading ? .topBarLeading : .primaryAction) {
                 Button {
                     Task { await toggleNotifications() }
                 } label: {
@@ -110,7 +118,7 @@ struct HomeView: View {
                     )
                 }
             }
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: settingsOnLeading ? .topBarLeading : .primaryAction) {
                 Menu {
                     Picker("Apparence", selection: $appearance) {
                         ForEach(Appearance.allCases) { option in
