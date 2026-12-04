@@ -337,24 +337,66 @@ struct TimelineRow<Content: View>: View {
 /// A scrolling page of cards on the app background. Every screen uses it, instead of grouped
 /// lists, so all screens share the home page's card style.
 struct CardPage<Content: View>: View {
+    /// Optional page title, drawn at the top of the content (see `PageTitle`).
+    var title: String?
     @ViewBuilder var content: Content
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var sidebarInset: CGFloat = 0
+    @State private var width: CGFloat = 0
+
+    /// Same rule as the home page: regular width (unfolded Duo, iPad) or wider than 700 pt
+    /// (landscape), so margins, titles and cards line up across pages in every mode.
+    private var isWide: Bool { horizontalSizeClass == .regular || width >= 700 }
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 20) {
+                if let title { PageTitle(title) }
                 content
             }
             .padding(.vertical)
-            .padding(.horizontal, horizontalSizeClass == .regular ? AppLayout.wideMargin : AppLayout.compactMargin)
+            .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
-            .balancingSidebar(sidebarInset, enabled: horizontalSizeClass == .regular)
+            .balancingSidebar(sidebarInset, enabled: isWide)
         }
         .measuringSidebarInset { sidebarInset = $0 }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .background { AppBackground() }
+        .modifier(PageTitleModifier(title: title))
+    }
+}
+
+/// A page's large title, drawn in the content instead of by the navigation bar so it lines up
+/// with the cards' contents in every mode (the system large title sits at the standard screen
+/// margin, which doesn't match the cards' margins and padding).
+struct PageTitle: View {
+    let text: String
+
+    init(_ text: String) { self.text = text }
+
+    var body: some View {
+        Text(text)
+            .font(.largeTitle.bold())
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Card<EmptyView>.padding)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// Sets the navigation title (for VoiceOver and the back menu) but hides the bar's own title.
+private struct PageTitleModifier: ViewModifier {
+    let title: String?
+
+    func body(content: Content) -> some View {
+        if let title {
+            content
+                .navigationTitle(title)
+                .hidingNavigationTitle()
+        } else {
+            content
+        }
     }
 }
 

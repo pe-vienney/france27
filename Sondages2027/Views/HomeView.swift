@@ -135,16 +135,8 @@ struct HomeView: View {
 
     // MARK: - Sections
 
-    /// The page title, drawn in the content rather than by the navigation bar so it lines up with
-    /// the cards' contents, folded and unfolded (the system large title sits at the standard
-    /// screen margin).
-    private var pageTitle: some View {
-        Text("Présidentielle 2027")
-            .font(.largeTitle.bold())
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Card<EmptyView>.padding)
-            .accessibilityAddTraits(.isHeader)
-    }
+    /// See `PageTitle`: lines up with the cards' contents, folded and unfolded.
+    private var pageTitle: some View { PageTitle("Présidentielle 2027") }
 
     @ViewBuilder
     private var notices: some View {

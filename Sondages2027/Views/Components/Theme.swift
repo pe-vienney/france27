@@ -176,10 +176,11 @@ extension View {
         padding(.leading, enabled ? inset : 0)
     }
 
-    /// Reports how much wider the trailing safe area is than the leading one.
+    /// Reports how much wider the trailing safe area is than the leading one, capped at 100 pt (a
+    /// toolbar sidebar is about 70 pt): an unexpectedly large inset must never squeeze the page.
     func measuringSidebarInset(_ action: @escaping (CGFloat) -> Void) -> some View {
         onGeometryChange(for: CGFloat.self) {
-            max(0, $0.safeAreaInsets.trailing - $0.safeAreaInsets.leading)
+            min(100, max(0, $0.safeAreaInsets.trailing - $0.safeAreaInsets.leading))
         } action: { action($0) }
     }
 }

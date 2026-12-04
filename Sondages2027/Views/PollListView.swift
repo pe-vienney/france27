@@ -5,7 +5,7 @@ struct PollListView: View {
     @State private var searchText = ""
 
     var body: some View {
-        CardPage {
+        CardPage(title: "Sondages") {
             ForEach(groupedByMonth, id: \.month) { group in
                 Card(title: group.month.formatted(.dateTime.month(.wide).year()).localizedCapitalized) {
                     LinkedTimeline(
@@ -24,7 +24,6 @@ struct PollListView: View {
             }
         }
         .searchable(text: $searchText, prompt: "Institut ou commanditaire")
-        .navigationTitle("Sondages")
     }
 
     private var filteredPolls: [Poll] {
