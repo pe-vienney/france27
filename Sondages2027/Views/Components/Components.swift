@@ -369,6 +369,10 @@ struct CardPage<Content: View>: View {
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
         }
+        // The scroll area is inset by the sidebar balancing below; without this, content that
+        // reaches past the margins (the poll carousel's neighbouring cards) would be cut at that
+        // inset instead of running to the screen edge.
+        .scrollClipDisabled()
         // Outside the scroll view, so the scroll area (and its refresh wheel) is centred too.
         .balancingSidebar(sidebarInset, enabled: isWide)
         .measuringSidebarInset { sidebarInset = $0 }
