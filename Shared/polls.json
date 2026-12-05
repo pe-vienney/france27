@@ -5,9 +5,9 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 241952043
+    "revisionID": 241979181
   },
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "candidates": [
     {
       "id": "nathalie-arthaud",
@@ -101,25 +101,25 @@
       "colorHex": "#6D4C41"
     },
     {
+      "id": "teddy-riner",
+      "name": "Teddy Riner",
+      "shortName": "Riner",
+      "party": "Divers",
+      "colorHex": "#26A69A"
+    },
+    {
       "id": "karim-bouamrane",
       "name": "Karim Bouamrane",
       "shortName": "Bouamrane",
       "party": "PS",
-      "colorHex": "#BDBDBD"
+      "colorHex": "#8D6E63"
     },
     {
       "id": "natacha-polony",
       "name": "Natacha Polony",
       "shortName": "Polony",
       "party": "Divers",
-      "colorHex": "#8D6E63"
-    },
-    {
-      "id": "teddy-riner",
-      "name": "Teddy Riner",
-      "shortName": "Riner",
-      "party": "Divers",
-      "colorHex": "#26A69A"
+      "colorHex": "#5C6BC0"
     },
     {
       "id": "francois-asselineau",
@@ -340,6 +340,173 @@
     }
   ],
   "polls": [
+    {
+      "id": "harris-2026-12-03-h6",
+      "surveyID": "harris-2026-12-03",
+      "pollster": "Harris",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 2103,
+      "scenario": "Hypothèse 6",
+      "scenarioIndex": 5,
+      "isPrimaryScenario": false,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 2.0,
+        "raphael-glucksmann": 11.0,
+        "gabriel-attal": 6.0,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 4.0,
+        "david-lisnard": 17.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 33.0,
+        "eric-zemmour": 4.0,
+        "teddy-riner": 1.0
+      }
+    },
+    {
+      "id": "harris-2026-12-03-h5",
+      "surveyID": "harris-2026-12-03",
+      "pollster": "Harris",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 2103,
+      "scenario": "Hypothèse 5",
+      "scenarioIndex": 4,
+      "isPrimaryScenario": false,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 17.0,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 1.0,
+        "raphael-glucksmann": 11.0,
+        "gabriel-attal": 6.0,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 5.0,
+        "david-lisnard": 16.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 33.0,
+        "eric-zemmour": 4.0,
+        "teddy-riner": 1.0
+      }
+    },
+    {
+      "id": "harris-2026-12-03-h4",
+      "surveyID": "harris-2026-12-03",
+      "pollster": "Harris",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 2103,
+      "scenario": "Hypothèse 4",
+      "scenarioIndex": 3,
+      "isPrimaryScenario": false,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 2.0,
+        "raphael-glucksmann": 10.0,
+        "edouard-philippe": 8.0,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 4.0,
+        "david-lisnard": 17.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 32.0,
+        "eric-zemmour": 4.0,
+        "teddy-riner": 1.0
+      }
+    },
+    {
+      "id": "harris-2026-12-03-h3",
+      "surveyID": "harris-2026-12-03",
+      "pollster": "Harris",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 2103,
+      "scenario": "Hypothèse 3",
+      "scenarioIndex": 2,
+      "isPrimaryScenario": false,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 1.0,
+        "marine-tondelier": 1.0,
+        "raphael-glucksmann": 10.0,
+        "edouard-philippe": 8.0,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 3.0,
+        "david-lisnard": 18.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 32.0,
+        "eric-zemmour": 4.0,
+        "teddy-riner": 1.0
+      }
+    },
+    {
+      "id": "harris-2026-12-03-h2",
+      "surveyID": "harris-2026-12-03",
+      "pollster": "Harris",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 2103,
+      "scenario": "Hypothèse 2",
+      "scenarioIndex": 1,
+      "isPrimaryScenario": false,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 17.0,
+        "fabien-roussel": 1.0,
+        "raphael-glucksmann": 10.0,
+        "gabriel-attal": 5.0,
+        "edouard-philippe": 6.0,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 4.0,
+        "david-lisnard": 16.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 31.0,
+        "eric-zemmour": 5.0,
+        "teddy-riner": 1.0
+      }
+    },
+    {
+      "id": "harris-2026-12-03-h1",
+      "surveyID": "harris-2026-12-03",
+      "pollster": "Harris",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 2103,
+      "scenario": "Hypothèse 1",
+      "scenarioIndex": 0,
+      "isPrimaryScenario": true,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 17.0,
+        "fabien-roussel": 1.0,
+        "marine-tondelier": 1.0,
+        "raphael-glucksmann": 9.0,
+        "gabriel-attal": 5.0,
+        "edouard-philippe": 6.0,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 4.0,
+        "david-lisnard": 16.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 31.0,
+        "eric-zemmour": 5.0,
+        "teddy-riner": 1.0
+      }
+    },
     {
       "id": "ifop-2026-11-30-h7",
       "surveyID": "ifop-2026-11-30",
