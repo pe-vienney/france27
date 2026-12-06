@@ -5,7 +5,7 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 241999152
+    "revisionID": 242012988
   },
   "updatedAt": "2026-12-06",
   "candidates": [
@@ -108,17 +108,17 @@
       "colorHex": "#26A69A"
     },
     {
-      "id": "karim-bouamrane",
-      "name": "Karim Bouamrane",
-      "shortName": "Bouamrane",
-      "party": "PS",
-      "colorHex": "#8D6E63"
-    },
-    {
       "id": "natacha-polony",
       "name": "Natacha Polony",
       "shortName": "Polony",
       "party": "Divers",
+      "colorHex": "#8D6E63"
+    },
+    {
+      "id": "karim-bouamrane",
+      "name": "Karim Bouamrane",
+      "shortName": "Bouamrane",
+      "party": "PS",
       "colorHex": "#5C6BC0"
     },
     {
@@ -341,6 +341,144 @@
   ],
   "polls": [
     {
+      "id": "ipsos-2026-12-03-h5",
+      "surveyID": "ipsos-2026-12-03",
+      "pollster": "Ipsos",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-26",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 12490,
+      "scenario": "Hypothèse 5",
+      "scenarioIndex": 4,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 17.5,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 14.0,
+        "gabriel-attal": 7.5,
+        "dominique-de-villepin": 4.0,
+        "bruno-retailleau": 9.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 34.0,
+        "eric-zemmour": 3.5,
+        "teddy-riner": 3.0
+      }
+    },
+    {
+      "id": "ipsos-2026-12-03-h4",
+      "surveyID": "ipsos-2026-12-03",
+      "pollster": "Ipsos",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-26",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 12490,
+      "scenario": "Hypothèse 4",
+      "scenarioIndex": 3,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 17.5,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 13.0,
+        "edouard-philippe": 12.0,
+        "dominique-de-villepin": 3.5,
+        "bruno-retailleau": 7.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 33.5,
+        "eric-zemmour": 3.5,
+        "teddy-riner": 2.5
+      }
+    },
+    {
+      "id": "ipsos-2026-12-03-h3",
+      "surveyID": "ipsos-2026-12-03",
+      "pollster": "Ipsos",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-26",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 12490,
+      "scenario": "Hypothèse 3",
+      "scenarioIndex": 2,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 17.5,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 13.0,
+        "gabriel-attal": 6.0,
+        "dominique-de-villepin": 3.5,
+        "david-lisnard": 17.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 30.5,
+        "eric-zemmour": 3.0,
+        "teddy-riner": 2.0
+      }
+    },
+    {
+      "id": "ipsos-2026-12-03-h2",
+      "surveyID": "ipsos-2026-12-03",
+      "pollster": "Ipsos",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-26",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 12490,
+      "scenario": "Hypothèse 2",
+      "scenarioIndex": 1,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 17.5,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 12.0,
+        "edouard-philippe": 9.5,
+        "dominique-de-villepin": 3.0,
+        "david-lisnard": 15.5,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 30.0,
+        "eric-zemmour": 3.0,
+        "teddy-riner": 2.0
+      }
+    },
+    {
+      "id": "ipsos-2026-12-03-h1",
+      "surveyID": "ipsos-2026-12-03",
+      "pollster": "Ipsos",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-26",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 12490,
+      "scenario": "Hypothèse 1",
+      "scenarioIndex": 0,
+      "isPrimaryScenario": true,
+      "sourceURL": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 17.5,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 2.5,
+        "raphael-glucksmann": 11.0,
+        "gabriel-attal": 3.0,
+        "edouard-philippe": 7.5,
+        "dominique-de-villepin": 2.5,
+        "bruno-retailleau": 3.0,
+        "david-lisnard": 13.5,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 29.5,
+        "eric-zemmour": 3.0,
+        "natacha-polony": 1.0,
+        "teddy-riner": 1.5
+      }
+    },
+    {
       "id": "harris-2026-12-03-h6",
       "surveyID": "harris-2026-12-03",
       "pollster": "Harris",
@@ -351,7 +489,7 @@
       "scenario": "Hypothèse 6",
       "scenarioIndex": 5,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 18.0,
@@ -378,7 +516,7 @@
       "scenario": "Hypothèse 5",
       "scenarioIndex": 4,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 17.0,
@@ -406,7 +544,7 @@
       "scenario": "Hypothèse 4",
       "scenarioIndex": 3,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 18.0,
@@ -433,7 +571,7 @@
       "scenario": "Hypothèse 3",
       "scenarioIndex": 2,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 18.0,
@@ -461,7 +599,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 17.0,
@@ -489,7 +627,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 17.0,
