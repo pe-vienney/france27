@@ -21,7 +21,7 @@ struct StandingsWidget: Widget {
         .description("Les candidats en tête de la moyenne des sondages du 1er tour.")
         .supportedFamilies([
             .systemSmall, .systemMedium, .systemLarge, .systemExtraLarge,
-            .accessoryInline, .accessoryCircular, .accessoryRectangular,
+            .accessoryInline, .accessoryRectangular,
         ])
     }
 }
@@ -125,12 +125,6 @@ struct StandingsWidgetEntryView: View {
 }
 
 #Preview("Écran verrouillé — rectangle", as: .accessoryRectangular) {
-    StandingsWidget()
-} timeline: {
-    StandingsEntry.load() ?? .empty
-}
-
-#Preview("Écran verrouillé — cercle", as: .accessoryCircular) {
     StandingsWidget()
 } timeline: {
     StandingsEntry.load() ?? .empty

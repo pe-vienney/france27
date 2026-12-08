@@ -15,7 +15,6 @@ struct StandingsWidgetView: View {
         } else {
             switch family {
             case .accessoryInline: inline
-            case .accessoryCircular: circular
             case .accessoryRectangular: rectangular
             case .systemSmall: small
             case .systemMedium: list(count: 4, showsRanks: false)
@@ -146,17 +145,6 @@ struct StandingsWidgetView: View {
         Text(top.prefix(2)
             .map { "\($0.candidate.shortName) \($0.average.roundedPercentText)" }
             .joined(separator: " · "))
-    }
-
-    private var circular: some View {
-        let leader = top[0]
-        return Gauge(value: min(leader.average, 50), in: 0...50) {
-            Text(leader.candidate.shortName)
-        } currentValueLabel: {
-            Text(leader.average.formatted(.number.precision(.fractionLength(0))))
-        }
-        .gaugeStyle(.accessoryCircular)
-        .widgetAccentable()
     }
 
     private var rectangular: some View {
