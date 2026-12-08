@@ -119,7 +119,8 @@
       "name": "Karim Bouamrane",
       "shortName": "Bouamrane",
       "party": "PS",
-      "colorHex": "#5C6BC0"
+      "colorHex": "#5C6BC0",
+      "withdrawn": true
     },
     {
       "id": "francois-asselineau",

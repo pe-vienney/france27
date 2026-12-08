@@ -47,6 +47,31 @@ enum PollAverager {
         /// Minimum number of polls inside the window for a candidate to be ranked, so someone
         /// tested once (e.g. in a single hypothetical line-up) doesn't appear in the standings.
         var minimumPollsForStanding = 3
+        /// For the drawn curves: when polls are sparse (the early years had one every month or
+        /// two), the window widens until it holds at least this many polls (any candidate), up to
+        /// `maximumWindowDays`. A 28-day window there held one poll at a time, so the curves
+        /// jumped from poll to poll. The half-life widens with it. Dense periods are unchanged.
+        var minimumPollsInWindow = 6
+        var maximumWindowDays: Double = 180
+
+        /// This configuration with its window (and half-life) widened, if needed, so the window
+        /// ending at `date` holds `minimumPollsInWindow` polls. `midpoints` sorted, newest first.
+        func widened(at date: Date, midpoints: [Date]) -> Configuration {
+            let past = midpoints.drop(while: { $0 > date })
+            guard past.count >= minimumPollsInWindow else {
+                return scaled(toWindow: maximumWindowDays)
+            }
+            let needed = date.timeIntervalSince(past[past.startIndex + minimumPollsInWindow - 1]) / 86_400
+            return scaled(toWindow: min(maximumWindowDays, max(windowDays, needed)))
+        }
+
+        private func scaled(toWindow days: Double) -> Configuration {
+            guard days > windowDays else { return self }
+            var copy = self
+            copy.halfLifeDays = halfLifeDays * days / windowDays
+            copy.windowDays = days
+            return copy
+        }
     }
 
     /// Number of polls inside the window ending at `date` that tested the candidate.
@@ -93,16 +118,22 @@ enum PollAverager {
         configuration: Configuration = .init()
     ) -> [AveragePoint] {
         var points: [AveragePoint] = []
+        let midpoints = polls.map(\.midpoint).sorted(by: >)
         var date = start
         while date < end {
+            let configuration = configuration.widened(at: date, midpoints: midpoints)
             if let value = average(for: candidateID, at: date, polls: polls, configuration: configuration) {
                 points.append(AveragePoint(candidateID: candidateID, date: date, value: value))
             }
             guard let next = Calendar.current.date(byAdding: .day, value: stepDays, to: date) else { break }
             date = next
         }
-        // Always finish exactly on `end` so the curve matches the current standings.
-        if let value = average(for: candidateID, at: end, polls: polls, configuration: configuration) {
+        // Always finish exactly on `end` so the curve matches the current standings (which use the
+        // plain window: recent polls are dense enough that widening rarely changes this point).
+        if let value = average(
+            for: candidateID, at: end, polls: polls,
+            configuration: configuration.widened(at: end, midpoints: midpoints)
+        ) {
             points.append(AveragePoint(candidateID: candidateID, date: end, value: value))
         }
         return points
@@ -112,6 +143,13 @@ enum PollAverager {
     /// neighbours (up to `radius` points either side, ±9 days with the default 3-day step), so a
     /// new poll bends the curve instead of making it jump. The window narrows towards both ends,
     /// so the first and last points are unchanged: the curve still ends on the current average.
+    /// Smoothing for a chart covering `spanDays`: the default ±9 days up to six months, then
+    /// wider in proportion (±45 days over four years). Over the whole campaign the early polls
+    /// are months apart, so the average steps at each one; this turns the steps into slopes.
+    static func smoothingRadius(spanDays: Double) -> Int {
+        max(3, Int((spanDays / 90).rounded()))
+    }
+
     static func smoothed(_ points: [AveragePoint], radius: Int = 3) -> [AveragePoint] {
         guard points.count > 2, radius > 0 else { return points }
         let sigma = Double(radius) / 2
@@ -139,7 +177,8 @@ enum PollAverager {
         let earlier = Calendar.current.date(byAdding: .day, value: -comparisonDays, to: date) ?? date
         return candidates
             .compactMap { candidate -> Standing? in
-                guard pollCount(for: candidate.id, at: date, polls: polls, configuration: configuration)
+                guard !candidate.isWithdrawn,
+                      pollCount(for: candidate.id, at: date, polls: polls, configuration: configuration)
                         >= configuration.minimumPollsForStanding,
                       let current = average(for: candidate.id, at: date, polls: polls, configuration: configuration) else {
                     return nil

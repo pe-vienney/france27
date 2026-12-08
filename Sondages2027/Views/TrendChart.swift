@@ -16,7 +16,16 @@ struct TrendChart: View {
     @State private var selectedDate: Date?
 
     /// The averages as drawn (and read out): smoothed so the lines bend rather than jump.
-    private var drawnSeries: [String: [AveragePoint]] { series.mapValues { PollAverager.smoothed($0) } }
+    private var drawnSeries: [String: [AveragePoint]] {
+        let dates = series.values.flatMap { $0 }.map(\.date)
+        let span = (dates.max() ?? .now).timeIntervalSince(dates.min() ?? .now) / 86_400
+        let radius = PollAverager.smoothingRadius(spanDays: span)
+        // Only the candidates drawn: smoothing every candidate's curve on each redraw (several
+        // times per drag step) is wasted work.
+        return Dictionary(uniqueKeysWithValues: candidates.map { candidate in
+            (candidate.id, PollAverager.smoothed(series[candidate.id] ?? [], radius: radius))
+        })
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -35,7 +44,8 @@ struct TrendChart: View {
     }
 
     private var chart: some View {
-        Chart {
+        let drawnSeries = drawnSeries
+        return Chart {
             ForEach(candidates) { candidate in
                 ForEach(polls) { poll in
                     if let value = poll.results[candidate.id] {
@@ -178,5 +188,31 @@ private struct SnapshotReadout: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// A chart card's title with the period dropdown on the right ("3 mois ⌃⌄").
+struct ChartHeader: View {
+    let title: String
+    @Binding var range: TimeRange
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title).font(.headline)
+            Spacer()
+            Menu {
+                Picker("Période", selection: $range) {
+                    ForEach(TimeRange.allCases) { Text($0.title).tag($0) }
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(range.title)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .imageScale(.small)
+                }
+                .font(.subheadline.weight(.medium))
+            }
+            .accessibilityLabel("Période : \(range.title)")
+        }
     }
 }

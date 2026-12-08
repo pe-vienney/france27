@@ -92,6 +92,11 @@ KNOWN_PARTIES = {
     "francois-ruffin": "Debout !",
     "francois-asselineau": "UPR",
 }
+# People who have dropped out of the race. The app keeps their past polls and chart line but no
+# longer ranks them, even when pollsters still test them.
+WITHDRAWN = {
+    "karim-bouamrane",
+}
 FALLBACK_COLORS = ["#8D6E63", "#5C6BC0", "#AB47BC", "#29B6F6", "#9CCC65", "#FF7043", "#BDBDBD"]
 
 
@@ -580,7 +585,10 @@ def build_dataset(html: str, revision_id: int | None) -> tuple[dict, list[str]]:
 
     polls = sorted(builder.polls, key=lambda p: (p["fieldworkEnd"], p["id"]), reverse=True)
     used = {cid for p in polls for cid in p["results"]}
-    candidates = [c for cid, c in builder.candidates.items() if cid in used]
+    candidates = [
+        {**c, "withdrawn": True} if cid in WITHDRAWN else c
+        for cid, c in builder.candidates.items() if cid in used
+    ]
     dataset = {
         "isSample": False,
         "notice": None,
