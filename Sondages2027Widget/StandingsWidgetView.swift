@@ -15,11 +15,11 @@ struct StandingsWidgetView: View {
         } else {
             switch family {
             case .accessoryInline: inline
-            case .accessoryCircular: circular
             case .accessoryRectangular: rectangular
             case .systemSmall: small
-            case .systemMedium: list(count: 4, showsBars: true)
-            case .systemLarge: list(count: 12, showsBars: true, showsFooter: true)
+            case .systemMedium: list(count: 4, showsRanks: false)
+            // Top 10 rather than 12, with room between the rows.
+            case .systemLarge: list(count: 10, rowSpacing: 10)
             case .systemExtraLarge: extraLarge
             default: small
             }
@@ -68,19 +68,12 @@ struct StandingsWidgetView: View {
         }
     }
 
-    private func list(count: Int, showsBars: Bool, showsFooter: Bool = false) -> some View {
+    /// Medium and large widgets: "France 27" and the date, then the top of the ranking.
+    private func list(count: Int, showsRanks: Bool = true, rowSpacing: CGFloat = 6) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            header(compact: false)
-            if !showsFooter { Spacer(minLength: 0) }
-            rankingGrid(Array(top.prefix(count)), showsBars: showsBars)
-            if showsFooter {
-                Spacer(minLength: 0)
-                Text("Moyenne pondérée des sondages des 28 derniers jours · Source : Wikipédia")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
+            header(compact: true)
+            Spacer(minLength: 0)
+            rankingGrid(Array(top.prefix(count)), showsBars: true, showsRanks: showsRanks, rowSpacing: rowSpacing)
         }
     }
 
@@ -115,14 +108,19 @@ struct StandingsWidgetView: View {
         }
     }
 
-    private func rankingGrid(_ standings: [Standing], showsBars: Bool, rankOffset: Int = 0) -> some View {
-        Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 6) {
+    private func rankingGrid(
+        _ standings: [Standing], showsBars: Bool, showsRanks: Bool = true, rankOffset: Int = 0,
+        rowSpacing: CGFloat = 6
+    ) -> some View {
+        Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: rowSpacing) {
             ForEach(Array(standings.enumerated()), id: \.element.id) { index, standing in
                 GridRow {
-                    Text("\(index + 1 + rankOffset)")
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .gridColumnAlignment(.trailing)
+                    if showsRanks {
+                        Text("\(index + 1 + rankOffset)")
+                            .font(.caption2.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                            .gridColumnAlignment(.trailing)
+                    }
                     ColorDot(color: standing.candidate.color)
                     Text(standing.candidate.shortName)
                         .font(.subheadline)
@@ -147,17 +145,6 @@ struct StandingsWidgetView: View {
         Text(top.prefix(2)
             .map { "\($0.candidate.shortName) \($0.average.roundedPercentText)" }
             .joined(separator: " · "))
-    }
-
-    private var circular: some View {
-        let leader = top[0]
-        return Gauge(value: min(leader.average, 50), in: 0...50) {
-            Text(leader.candidate.shortName)
-        } currentValueLabel: {
-            Text(leader.average.formatted(.number.precision(.fractionLength(0))))
-        }
-        .gaugeStyle(.accessoryCircular)
-        .widgetAccentable()
     }
 
     private var rectangular: some View {
