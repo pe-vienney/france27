@@ -3,6 +3,7 @@ import SwiftUI
 enum Route: Hashable {
     case polls
     case candidate(Candidate.ID)
+    case settings
 }
 
 /// Root of the app, built for iPhone Duo.
@@ -23,6 +24,8 @@ struct RootView: View {
                     switch route {
                     case .polls:
                         PollListView()
+                    case .settings:
+                        SettingsView()
                     case .candidate(let id):
                         if let candidate = store.candidate(withID: id) {
                             CandidateDetailView(candidate: candidate)

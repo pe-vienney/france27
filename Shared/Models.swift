@@ -8,8 +8,12 @@ struct Candidate: Identifiable, Hashable, Codable, Sendable {
     let shortName: String
     let party: String
     let colorHex: String
+    /// Dropped out of the race: kept for past polls and the chart, but no longer ranked. Missing
+    /// from the feed for anyone still running.
+    var withdrawn: Bool? = nil
 
     var color: Color { Color(hex: colorHex) }
+    var isWithdrawn: Bool { withdrawn ?? false }
 }
 
 /// One published poll (one scenario of first-round voting intentions).

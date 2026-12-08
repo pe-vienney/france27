@@ -57,6 +57,22 @@ struct PollAveragerTests {
         #expect(try #require(series.last).date == today)
     }
 
+    @Test func seriesWidensTheWindowWhenPollsAreSparse() throws {
+        // One poll every 40 days: a 28-day window would leave gaps between them.
+        let polls = [200.0, 160, 120, 80, 40, 0].map { poll(daysAgo: $0, value: 20) }
+        let start = today.addingTimeInterval(-200 * 86_400)
+        let series = PollAverager.series(for: "a", polls: polls, from: start, to: today)
+        let dates = series.map(\.date)
+        let gaps = zip(dates, dates.dropFirst()).map { $1.timeIntervalSince($0) / 86_400 }
+        #expect(try #require(gaps.max()) < 3.5)  // 3-day steps (±1 h across a clock change)
+    }
+
+    @Test func seriesKeepsTheWindowWhenPollsAreDense() {
+        let config = PollAverager.Configuration()
+        let midpoints = (0..<10).map { today.addingTimeInterval(-Double($0) * 2 * 86_400) }
+        #expect(config.widened(at: today, midpoints: midpoints).windowDays == config.windowDays)
+    }
+
     @Test func standingsAreSortedDescending() {
         let candidates = [
             Candidate(id: "a", name: "A", shortName: "A", party: "P", colorHex: "#000000"),
@@ -73,6 +89,18 @@ struct PollAveragerTests {
         let candidates = [Candidate(id: "a", name: "A", shortName: "A", party: "P", colorHex: "#000000")]
         let polls = [poll(daysAgo: 1, value: 8), poll(daysAgo: 2, value: 9)]
         #expect(PollAverager.standings(candidates: candidates, polls: polls, asOf: today).isEmpty)
+    }
+
+    @Test func standingsSkipWithdrawnCandidates() {
+        let candidates = [
+            Candidate(id: "a", name: "A", shortName: "A", party: "P", colorHex: "#000000", withdrawn: true),
+            Candidate(id: "b", name: "B", shortName: "B", party: "P", colorHex: "#FFFFFF"),
+        ]
+        let polls = [1.0, 2, 3].flatMap { day in
+            [poll(daysAgo: day, value: 10, candidate: "a"), poll(daysAgo: day, value: 30, candidate: "b")]
+        }
+        let standings = PollAverager.standings(candidates: candidates, polls: polls, asOf: today)
+        #expect(standings.map(\.candidate.id) == ["b"])
     }
 }
 

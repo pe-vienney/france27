@@ -6,6 +6,8 @@ struct Card<Content: View>: View {
     /// Stretch to the height offered (e.g. to match the tallest card in a row) instead of hugging
     /// the content.
     var fillsHeight = false
+    /// `false` for a flat group with no shadow, for cards inside a sheet (see `CardPage.isSheet`).
+    var raised = true
     @ViewBuilder var content: Content
 
     /// Inner padding on every side.
@@ -24,7 +26,24 @@ struct Card<Content: View>: View {
         }
         .padding(Self.padding)
         .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
-        .cardStyle(cornerRadius: Self.cornerRadius)
+        .modifier(CardBackground(raised: raised, cornerRadius: Self.cornerRadius))
+    }
+}
+
+/// A card's raised look (`cardStyle`), or a flat fill like a grouped list's section.
+private struct CardBackground: ViewModifier {
+    let raised: Bool
+    let cornerRadius: CGFloat
+
+    func body(content: Content) -> some View {
+        if raised {
+            content.cardStyle(cornerRadius: cornerRadius)
+        } else {
+            content.background(
+                Color(.tertiarySystemFill),
+                in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            )
+        }
     }
 }
 
@@ -351,6 +370,8 @@ struct TimelineRow<Content: View>: View {
 struct CardPage<Content: View>: View {
     /// Optional page title, drawn at the top of the content (see `PageTitle`).
     var title: String?
+    /// In a sheet: no app background (and its blue glow), so the system's sheet background shows.
+    var isSheet = false
     @ViewBuilder var content: Content
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -380,7 +401,7 @@ struct CardPage<Content: View>: View {
         .balancingSidebar(sidebarInset, enabled: isWide)
         .measuringSidebarInset { sidebarInset = $0 }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-        .background { AppBackground() }
+        .background { if !isSheet { AppBackground() } }
         .modifier(PageTitleModifier(title: title))
     }
 }
@@ -434,6 +455,8 @@ struct RowStack<Content: View>: View {
     /// Last thing in its card: drops the last row's bottom padding so the card's own padding alone
     /// ends it, the same as on the sides.
     var endsCard = false
+    /// First thing in a card with no title: drops the first row's top padding, likewise.
+    var startsCard = false
     @ViewBuilder var content: Content
 
     private let rowPadding: CGFloat = 10
@@ -450,6 +473,7 @@ struct RowStack<Content: View>: View {
             }
         }
         .padding(.bottom, endsCard ? -rowPadding : 0)
+        .padding(.top, startsCard ? -rowPadding : 0)
     }
 }
 

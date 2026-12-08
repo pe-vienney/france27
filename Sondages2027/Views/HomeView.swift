@@ -3,6 +3,9 @@ import SwiftUI
 enum TimeRange: String, CaseIterable, Identifiable {
     case threeMonths, sixMonths, all
 
+    /// Saved with `@AppStorage`, shared by the home chart and the candidates' charts.
+    static let storageKey = "chartRange"
+
     var id: Self { self }
 
     var title: String {
@@ -31,16 +34,12 @@ enum TimeRange: String, CaseIterable, Identifiable {
 struct HomeView: View {
     @Environment(PollStore.self) private var store
 
-    @State private var range: TimeRange = .threeMonths
+    @AppStorage(TimeRange.storageKey) private var range = TimeRange.threeMonths
     @AppStorage("chartFilters") private var filters = ChartFilters()
     @State private var showingFilters = false
     @State private var availableWidth: CGFloat = 0
     @State private var availableHeight: CGFloat = 0
     @State private var sidebarInset: CGFloat = 0
-    @AppStorage(NewPollNotifier.enabledKey) private var notifyNewPolls = false
-    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
-    @State private var showingNotificationsDenied = false
-    @Environment(\.openURL) private var openURL
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
@@ -48,7 +47,7 @@ struct HomeView: View {
     /// display. The width check also gives landscape iPhones the dashboard.
     private var isWide: Bool { horizontalSizeClass == .regular || availableWidth >= 700 }
 
-    /// Unfolded iPhone Duo (or iPad) held upright: the filters, alerts and appearance buttons go
+    /// Unfolded iPhone Duo (or iPad) held upright: the filters and settings buttons go
     /// together to the top left. Elsewhere they stay where the system puts them.
     private var settingsOnLeading: Bool { horizontalSizeClass == .regular && availableHeight > availableWidth }
 
@@ -109,34 +108,10 @@ struct HomeView: View {
                 }
             }
             ToolbarItem(placement: settingsOnLeading ? .topBarLeading : .primaryAction) {
-                Button {
-                    Task { await toggleNotifications() }
-                } label: {
-                    Label(
-                        notifyNewPolls ? "Désactiver les alertes" : "M'alerter des nouveaux sondages",
-                        systemImage: notifyNewPolls ? "bell.fill" : "bell"
-                    )
+                NavigationLink(value: Route.settings) {
+                    Label("Réglages", systemImage: "gearshape")
                 }
             }
-            ToolbarItem(placement: settingsOnLeading ? .topBarLeading : .primaryAction) {
-                Menu {
-                    Picker("Apparence", selection: $appearance) {
-                        ForEach(Appearance.allCases) { option in
-                            Label(option.title, systemImage: option.systemImage).tag(option)
-                        }
-                    }
-                } label: {
-                    Label("Apparence", systemImage: appearance.systemImage)
-                }
-            }
-        }
-        .alert("Notifications désactivées", isPresented: $showingNotificationsDenied) {
-            Button("Réglages") {
-                if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
-            }
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("Autorisez les notifications de France 27 dans Réglages pour être prévenu des nouveaux sondages.")
         }
         .sheet(isPresented: $showingFilters) {
             ChartFilterView(filters: $filters)
@@ -165,23 +140,9 @@ struct HomeView: View {
         }
     }
 
-    private func toggleNotifications() async {
-        if notifyNewPolls {
-            notifyNewPolls = false
-        } else if await NewPollNotifier.requestPermission() {
-            notifyNewPolls = true
-            BackgroundRefresh.schedule()
-        } else {
-            showingNotificationsDenied = true
-        }
-    }
-
     private func chartCard(height: CGFloat) -> some View {
-        Card(title: "Évolution") {
-            Picker("Période", selection: $range) {
-                ForEach(TimeRange.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
+        Card {
+            ChartHeader(title: "Évolution", range: $range)
 
             if filters.isFiltered {
                 HStack(alignment: .firstTextBaseline) {

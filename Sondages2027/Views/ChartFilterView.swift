@@ -63,17 +63,16 @@ struct ChartFilterView: View {
     @Binding var filters: ChartFilters
 
     var body: some View {
-        CardPage {
-            Card {
-                RowStack {
+        CardPage(isSheet: true) {
+            Card(raised: false) {
+                RowStack(endsCard: true, startsCard: true) {
                     Toggle("Afficher chaque sondage", isOn: $filters.showIndividualPolls)
                     Toggle("Afficher la marge d'erreur", isOn: $filters.showMarginOfError)
                 }
-                footnote("La bande autour de chaque courbe est la marge d'erreur à 95 % d'un sondage de taille habituelle (médiane des sondages retenus).")
             }
 
-            Card(title: "Instituts") {
-                RowStack {
+            Card(title: "Instituts", raised: false) {
+                RowStack(endsCard: true) {
                     checkRow(
                         title: "Tous les instituts",
                         detail: "\(store.polls.count) sondages",
@@ -91,10 +90,9 @@ struct ChartFilterView: View {
                         }
                     }
                 }
-                footnote("Les courbes de moyenne sont recalculées avec les seuls sondages des instituts choisis.")
             }
 
-            Card(title: "Candidats") {
+            Card(title: "Candidats", raised: false) {
                 HStack {
                     Button("Top \(ChartFilters.automaticCandidateCount)") { filters.candidateIDs = nil }
                     Button("Tous") { filters.candidateIDs = Set(rankedCandidates.map(\.id)) }
@@ -103,17 +101,16 @@ struct ChartFilterView: View {
                 .buttonStyle(.bordered)
                 .controlSize(.small)
 
-                RowStack {
+                RowStack(endsCard: true) {
                     ForEach(rankedCandidates) { candidate in
                         candidateRow(candidate)
                     }
                 }
-                footnote("Par défaut, le graphique montre les \(ChartFilters.automaticCandidateCount) premiers de la moyenne.")
             }
 
             if !otherCandidates.isEmpty {
-                Card(title: "Autres candidats testés") {
-                    RowStack {
+                Card(title: "Autres candidats testés", raised: false) {
+                    RowStack(endsCard: true) {
                         ForEach(otherCandidates) { candidate in
                             candidateRow(candidate)
                         }
@@ -140,8 +137,7 @@ struct ChartFilterView: View {
                 Button("OK") { dismiss() }
                     .fontWeight(.semibold)
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
+            .headerButtonStyle()
         }
         .padding(.horizontal)
         .padding(.top, 16)
@@ -149,12 +145,6 @@ struct ChartFilterView: View {
     }
 
     // MARK: - Rows
-
-    private func footnote(_ text: String) -> some View {
-        Text(text)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-    }
 
     private func checkRow(title: String, detail: String, isOn: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -239,5 +229,18 @@ struct ChartFilterView: View {
         }
         // Every institute selected is the same as "all".
         if filters.pollsters.count == store.pollsters.count { filters.pollsters = [] }
+    }
+}
+
+private extension View {
+    /// Glass buttons, like the system's own sheet toolbar. A bordered button's fill is drawn
+    /// differently over the glass of a half-height sheet than over a full-height one, so it
+    /// showed black at half height and turned grey once the sheet was pulled up.
+    @ViewBuilder func headerButtonStyle() -> some View {
+        if #available(iOS 26, *) {
+            buttonStyle(.glass)
+        } else {
+            buttonStyle(.bordered).buttonBorderShape(.capsule)
+        }
     }
 }
