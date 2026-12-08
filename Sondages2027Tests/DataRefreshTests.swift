@@ -83,6 +83,25 @@ struct PollStoreRefreshTests {
         #expect(reported.isEmpty)
     }
 
+    /// A background refresh ends (and iOS suspends the app) when `refresh` returns, so the
+    /// new-poll notification must be posted before then.
+    @Test func refreshWaitsForTheUpdateHandler() async throws {
+        let feed = FileManager.default.temporaryDirectory.appendingPathComponent("feed-\(UUID().uuidString).json")
+        try FeedFixture.addingPoll(to: FeedFixture.bundledJSON()).write(to: feed)
+        defer { try? FileManager.default.removeItem(at: feed) }
+
+        let store = PollStore(feedURL: feed)
+        store.cacheURL = nil
+        var finished = false
+        store.onUpdate = { _ in
+            try? await Task.sleep(for: .milliseconds(200))
+            finished = true
+        }
+
+        await store.refresh(force: true)
+        #expect(finished)
+    }
+
     /// A feed with the same polls but a new campaign event (and the same date) is still applied.
     @Test func refreshAppliesNewCampaignEvents() async throws {
         var root = try #require(try JSONSerialization.jsonObject(with: FeedFixture.bundledJSON()) as? [String: Any])

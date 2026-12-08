@@ -62,7 +62,6 @@ struct HomeView: View {
                         pollsCard
                         rankingCard
                         eventsCard
-                        pageFooter
                     }
                     .frame(maxWidth: 1100)
                 } else {
@@ -73,7 +72,6 @@ struct HomeView: View {
                         pollsCard
                         rankingCard
                         eventsCard
-                        pageFooter
                     }
                 }
             }
@@ -263,33 +261,6 @@ struct HomeView: View {
 
     /// Small print at the bottom of the page, outside the cards: where the data comes from and how
     /// the average is calculated.
-    private var pageFooter: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if let source = store.dataset.source {
-                let line = [
-                    "Source : \(source.name)",
-                    source.license,
-                    "mis à jour le \(store.dataset.updatedAt.shortDayMonthYearText)",
-                ]
-                .compactMap { $0 }
-                .joined(separator: " · ")
-                if let url = source.trustedURL {
-                    Link(line, destination: url)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text(line)
-                }
-                Text("Chaque sondage renvoie à sa notice officielle déposée auprès de la Commission des sondages.")
-            }
-            Text("Moyenne pondérée des sondages des 28 derniers jours (candidats testés dans au moins 3 sondages). Variation sur 30 jours.")
-        }
-        .font(.caption2)
-        .foregroundStyle(.tertiary)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, Card<EmptyView>.padding)
-        .padding(.top, 4)
-    }
-
     // MARK: - Filtering
 
     private var lowerBound: Date { range.lowerBound(endingAt: store.asOfDate) }

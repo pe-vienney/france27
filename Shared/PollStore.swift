@@ -21,7 +21,9 @@ final class PollStore {
     var cacheURL: URL? = PollFeed.cacheURL
 
     /// Called on the main actor whenever newer data is applied, with the surveys that are new.
-    @ObservationIgnored var onUpdate: (@MainActor ([Poll]) -> Void)?
+    /// `refresh` waits for it, so work it starts (posting a notification) finishes before a
+    /// background refresh tells iOS it's done and the app is suspended.
+    @ObservationIgnored var onUpdate: (@MainActor ([Poll]) async -> Void)?
 
     private(set) var status: Status = .idle
     /// When the feed was last checked successfully.
@@ -112,7 +114,7 @@ final class PollStore {
             guard !dataset.isNewer(than: remote) else { return [] }
             let newSurveys = remote.newSurveys(since: dataset)
             apply(remote)
-            onUpdate?(newSurveys)
+            await onUpdate?(newSurveys)
             return newSurveys
         } catch {
             status = .failed(error.localizedDescription)

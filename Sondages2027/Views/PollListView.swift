@@ -2,7 +2,6 @@ import SwiftUI
 
 struct PollListView: View {
     @Environment(PollStore.self) private var store
-    @State private var searchText = ""
     /// Institute to show, nil for all.
     @State private var pollster: String?
 
@@ -12,7 +11,7 @@ struct PollListView: View {
                 Card(title: group.month.formatted(.dateTime.month(.wide).year()).localizedCapitalized) {
                     LinkedTimeline(
                         items: group.polls,
-                        highlightsFirst: group.month == groupedByMonth.first?.month && searchText.isEmpty && pollster == nil,
+                        highlightsFirst: group.month == groupedByMonth.first?.month && pollster == nil,
                         date: { $0.fieldworkEnd.shortDayMonthText }
                     ) { poll in
                         PollRow(poll: poll)
@@ -20,13 +19,10 @@ struct PollListView: View {
                 }
             }
         }
-        .overlay {
-            if filteredPolls.isEmpty, !searchText.isEmpty {
-                ContentUnavailableView.search(text: searchText)
-            }
+        // Top right, like the home page's filters button.
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) { pollsterMenu }
         }
-        .searchable(text: $searchText, prompt: "Institut ou commanditaire")
-        .modifier(FilterNextToSearch { pollsterMenu })
     }
 
     /// Institute filter: "Tous les instituts" or one institute, with its number of polls.
@@ -48,12 +44,7 @@ struct PollListView: View {
     }
 
     private var filteredPolls: [Poll] {
-        store.polls.filter { poll in
-            (pollster == nil || poll.pollster == pollster)
-                && (searchText.isEmpty
-                    || poll.pollster.localizedStandardContains(searchText)
-                    || (poll.sponsor?.localizedStandardContains(searchText) ?? false))
-        }
+        store.polls.filter { pollster == nil || $0.pollster == pollster }
     }
 
     private var groupedByMonth: [(month: Date, polls: [Poll])] {
@@ -271,28 +262,4 @@ private struct ResultBar: View {
         PollListView()
     }
     .environment(PollStore())
-}
-
-/// Puts the filter button in the bottom bar right next to the search button (iOS 26 places search
-/// there): sharing its capsule when folded, as a separate button when unfolded (regular width).
-/// Older systems keep it in the top bar.
-private struct FilterNextToSearch<Filter: View>: ViewModifier {
-    @ViewBuilder let filter: () -> Filter
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
-            content.toolbar {
-                ToolbarItem(placement: .bottomBar) { filter() }
-                if horizontalSizeClass == .regular {
-                    ToolbarSpacer(.fixed, placement: .bottomBar)
-                }
-                DefaultToolbarItem(kind: .search, placement: .bottomBar)
-            }
-        } else {
-            content.toolbar {
-                ToolbarItem(placement: .primaryAction) { filter() }
-            }
-        }
-    }
 }
