@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import WidgetKit
 
 @main
@@ -12,9 +13,13 @@ struct Sondages2027App: App {
         store.onUpdate = { newSurveys in
             // The widget downloads the feed itself; this just asks it to do so now.
             WidgetCenter.shared.reloadAllTimelines()
-            let candidates = store.candidates
-            Task { await NewPollNotifier.notify(about: newSurveys, candidates: candidates) }
+            // Awaited, not fired off in a Task: in a background refresh the app is suspended as
+            // soon as the refresh returns, which dropped the notification before it was posted.
+            await NewPollNotifier.notify(about: newSurveys, candidates: store.candidates)
         }
+        // Without a delegate, iOS silently drops notifications posted while the app is open,
+        // which is exactly when most new polls are found (the app checks as it opens).
+        UNUserNotificationCenter.current().delegate = NotificationPresenter.shared
         _store = State(initialValue: store)
     }
 
@@ -39,5 +44,17 @@ struct Sondages2027App: App {
             await MainActor.run { BackgroundRefresh.schedule() }
             await store.refresh(force: true)
         }
+    }
+}
+
+/// Shows new-poll notifications as banners even while the app is open.
+final class NotificationPresenter: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    static let shared = NotificationPresenter()
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        [.banner, .list, .sound]
     }
 }

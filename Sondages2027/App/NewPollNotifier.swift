@@ -2,7 +2,7 @@ import Foundation
 import UserNotifications
 
 /// Local notifications when a refresh brings new polls. Off until the user turns them on
-/// (bell button on the home page).
+/// (Réglages page).
 @MainActor
 enum NewPollNotifier {
     /// `@AppStorage` key for the user's choice.

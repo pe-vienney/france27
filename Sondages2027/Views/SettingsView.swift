@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// App settings: alerts for new polls and light or dark mode. Pushed from the home page's toolbar.
+/// App settings (alerts for new polls, light or dark mode) and where the data comes from.
+/// Pushed from the home page's toolbar.
 struct SettingsView: View {
+    @Environment(PollStore.self) private var store
     @AppStorage(NewPollNotifier.enabledKey) private var notifyNewPolls = false
     @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
     @State private var showingNotificationsDenied = false
@@ -11,7 +13,7 @@ struct SettingsView: View {
         CardPage(title: "Réglages") {
             Card(title: "Alertes") {
                 RowStack(endsCard: true) {
-                    Toggle("M'alerter des nouveaux sondages", isOn: notificationsBinding)
+                    Toggle("Nouveaux sondages", isOn: notificationsBinding)
                 }
             }
 
@@ -23,6 +25,36 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
+            }
+
+            Card(title: "Données") {
+                RowStack {
+                    if let source = store.dataset.source {
+                        if let url = source.trustedURL {
+                            Link(destination: url) {
+                                HStack {
+                                    DetailRow("Source", value: source.name)
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.footnote.weight(.semibold))
+                                        .foregroundStyle(.tertiary)
+                                }
+                            }
+                            .foregroundStyle(.primary)
+                        } else {
+                            DetailRow("Source", value: source.name)
+                        }
+                        if let license = source.license {
+                            DetailRow("Licence", value: license)
+                        }
+                    }
+                    DetailRow("Mise à jour", value: store.dataset.updatedAt.shortDayMonthYearText)
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Moyenne pondérée des sondages des 28 derniers jours (candidats testés dans au moins 3 sondages). Variation sur 30 jours.")
+                    Text("Chaque sondage renvoie à sa notice officielle déposée auprès de la Commission des sondages.")
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
             }
         }
         .alert("Notifications désactivées", isPresented: $showingNotificationsDenied) {
