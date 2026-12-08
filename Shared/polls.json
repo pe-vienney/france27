@@ -5,7 +5,7 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242057563
+    "revisionID": 242065178
   },
   "updatedAt": "2026-12-08",
   "candidates": [
@@ -45,32 +45,11 @@
       "colorHex": "#E91E8C"
     },
     {
-      "id": "gabriel-attal",
-      "name": "Gabriel Attal",
-      "shortName": "Attal",
-      "party": "RE",
-      "colorHex": "#F2A900"
-    },
-    {
       "id": "edouard-philippe",
       "name": "Édouard Philippe",
       "shortName": "Philippe",
       "party": "HOR",
       "colorHex": "#2FA4E7"
-    },
-    {
-      "id": "dominique-de-villepin",
-      "name": "Dominique de Villepin",
-      "shortName": "Villepin",
-      "party": "LFH",
-      "colorHex": "#78909C"
-    },
-    {
-      "id": "bruno-retailleau",
-      "name": "Bruno Retailleau",
-      "shortName": "Retailleau",
-      "party": "LR",
-      "colorHex": "#7E57C2"
     },
     {
       "id": "david-lisnard",
@@ -106,6 +85,27 @@
       "shortName": "Riner",
       "party": "Divers",
       "colorHex": "#26A69A"
+    },
+    {
+      "id": "gabriel-attal",
+      "name": "Gabriel Attal",
+      "shortName": "Attal",
+      "party": "RE",
+      "colorHex": "#F2A900"
+    },
+    {
+      "id": "dominique-de-villepin",
+      "name": "Dominique de Villepin",
+      "shortName": "Villepin",
+      "party": "LFH",
+      "colorHex": "#78909C"
+    },
+    {
+      "id": "bruno-retailleau",
+      "name": "Bruno Retailleau",
+      "shortName": "Retailleau",
+      "party": "LR",
+      "colorHex": "#7E57C2"
     },
     {
       "id": "natacha-polony",
@@ -340,6 +340,82 @@
     }
   ],
   "polls": [
+    {
+      "id": "odoxa-2026-12-03-h3",
+      "surveyID": "odoxa-2026-12-03",
+      "pollster": "Odoxa",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 1032,
+      "scenario": "Hypothèse 3",
+      "scenarioIndex": 2,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 21.0,
+        "fabien-roussel": 1.0,
+        "marine-tondelier": 1.5,
+        "raphael-glucksmann": 14.0,
+        "david-lisnard": 20.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 31.5,
+        "eric-zemmour": 4.5,
+        "teddy-riner": 3.5
+      }
+    },
+    {
+      "id": "odoxa-2026-12-03-h2",
+      "surveyID": "odoxa-2026-12-03",
+      "pollster": "Odoxa",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 1032,
+      "scenario": "Hypothèse 2",
+      "scenarioIndex": 1,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 21.0,
+        "fabien-roussel": 1.0,
+        "marine-tondelier": 1.5,
+        "raphael-glucksmann": 13.0,
+        "edouard-philippe": 15.5,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 37.0,
+        "eric-zemmour": 5.0,
+        "teddy-riner": 3.0
+      }
+    },
+    {
+      "id": "odoxa-2026-12-03-h1",
+      "surveyID": "odoxa-2026-12-03",
+      "pollster": "Odoxa",
+      "sponsor": null,
+      "fieldworkStart": "2026-12-02",
+      "fieldworkEnd": "2026-12-03",
+      "sampleSize": 1032,
+      "scenario": "Hypothèse 1",
+      "scenarioIndex": 0,
+      "isPrimaryScenario": true,
+      "sourceURL": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 19.5,
+        "fabien-roussel": 1.0,
+        "marine-tondelier": 2.0,
+        "raphael-glucksmann": 11.5,
+        "edouard-philippe": 9.0,
+        "david-lisnard": 17.5,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 30.5,
+        "eric-zemmour": 3.5,
+        "teddy-riner": 3.0
+      }
+    },
     {
       "id": "ipsos-2026-12-03-h5",
       "surveyID": "ipsos-2026-12-03",
