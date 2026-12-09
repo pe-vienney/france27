@@ -65,12 +65,8 @@ struct PollRow: View {
     var body: some View {
         // The date is shown by the timeline above this content.
         VStack(alignment: .leading, spacing: 4) {
+            // The institute only: the commissioning media are on the poll's page.
             Text(poll.pollster).font(.headline)
-            if let sponsor = poll.sponsor {
-                Text("pour \(sponsor)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
             // As many of the top 4 as fit whole on one line: a name never gets cut off.
             ViewThatFits(in: .horizontal) {
                 ForEach((1...4).reversed(), id: \.self) { count in

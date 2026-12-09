@@ -387,6 +387,12 @@ class Builder:
         key = re.sub(r"[^a-z0-9]", "", slugify(raw))
         return self.pollster_names.setdefault(key, raw)
 
+    def split_pollster(self, raw: str) -> tuple[str, str | None]:
+        """'Ifop pour LCI et Sud Radio' → ('Ifop', 'LCI et Sud Radio'): the institute alone names
+        the poll and its filter; the commissioning media only show on the poll's page."""
+        institute, _, sponsor = raw.partition(" pour ")
+        return self.pollster_name(institute.strip()), sponsor.strip() or None
+
     def unique_id(self, base: str) -> str:
         candidate, n = base, 2
         while candidate in self.used_ids:
@@ -495,9 +501,11 @@ class Builder:
                 dates = parse_dates(cell_text(cells["date"]), section_year)
                 if dates is None:
                     self.warnings.append(f"[{section}] date illisible « {cell_text(cells['date'])} » ({pollster})")
+                institute, sponsor = self.split_pollster(pollster)
                 surveys[key] = []
                 surveys[key].append({"_meta": {
-                    "pollster": self.pollster_name(pollster),
+                    "pollster": institute,
+                    "sponsor": sponsor,
                     "dates": dates,
                     "sample": parse_sample(cell_text(cells["sample"])) if "sample" in cells else None,
                     "url": next(iter(cells["pollster"]["external"]), None),
@@ -537,7 +545,7 @@ class Builder:
                     "id": f"{survey_id}-h{k + 1}",
                     "surveyID": survey_id,
                     "pollster": meta["pollster"],
-                    "sponsor": None,
+                    "sponsor": meta["sponsor"],
                     "fieldworkStart": start.isoformat(),
                     "fieldworkEnd": end.isoformat(),
                     "sampleSize": sample or DEFAULT_SAMPLE,
