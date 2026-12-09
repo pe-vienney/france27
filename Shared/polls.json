@@ -5,9 +5,9 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242065178
+    "revisionID": 242115201
   },
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "candidates": [
     {
       "id": "nathalie-arthaud",
@@ -342,9 +342,9 @@
   ],
   "polls": [
     {
-      "id": "odoxa-2026-12-03-h3",
-      "surveyID": "odoxa-2026-12-03",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-12-03-h3",
+      "surveyID": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-12-03",
+      "pollster": "Odoxa pour la presse régionale, Public Sénat et Le Nouvel Obs",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -367,9 +367,9 @@
       }
     },
     {
-      "id": "odoxa-2026-12-03-h2",
-      "surveyID": "odoxa-2026-12-03",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-12-03-h2",
+      "surveyID": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-12-03",
+      "pollster": "Odoxa pour la presse régionale, Public Sénat et Le Nouvel Obs",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -392,9 +392,9 @@
       }
     },
     {
-      "id": "odoxa-2026-12-03-h1",
-      "surveyID": "odoxa-2026-12-03",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-12-03-h1",
+      "surveyID": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-12-03",
+      "pollster": "Odoxa pour la presse régionale, Public Sénat et Le Nouvel Obs",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -418,9 +418,9 @@
       }
     },
     {
-      "id": "ipsos-2026-12-03-h5",
-      "surveyID": "ipsos-2026-12-03",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03-h5",
+      "surveyID": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03",
+      "pollster": "Ipsos pour Le Monde, le CEVIPOF, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-11-26",
       "fieldworkEnd": "2026-12-03",
@@ -445,9 +445,9 @@
       }
     },
     {
-      "id": "ipsos-2026-12-03-h4",
-      "surveyID": "ipsos-2026-12-03",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03-h4",
+      "surveyID": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03",
+      "pollster": "Ipsos pour Le Monde, le CEVIPOF, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-11-26",
       "fieldworkEnd": "2026-12-03",
@@ -472,9 +472,9 @@
       }
     },
     {
-      "id": "ipsos-2026-12-03-h3",
-      "surveyID": "ipsos-2026-12-03",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03-h3",
+      "surveyID": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03",
+      "pollster": "Ipsos pour Le Monde, le CEVIPOF, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-11-26",
       "fieldworkEnd": "2026-12-03",
@@ -499,9 +499,9 @@
       }
     },
     {
-      "id": "ipsos-2026-12-03-h2",
-      "surveyID": "ipsos-2026-12-03",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03-h2",
+      "surveyID": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03",
+      "pollster": "Ipsos pour Le Monde, le CEVIPOF, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-11-26",
       "fieldworkEnd": "2026-12-03",
@@ -526,9 +526,9 @@
       }
     },
     {
-      "id": "ipsos-2026-12-03-h1",
-      "surveyID": "ipsos-2026-12-03",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03-h1",
+      "surveyID": "ipsos-pour-le-monde-le-cevipof-la-fondation-jean-jaures-et-l-institut-montaigne-2026-12-03",
+      "pollster": "Ipsos pour Le Monde, le CEVIPOF, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-11-26",
       "fieldworkEnd": "2026-12-03",
@@ -556,9 +556,9 @@
       }
     },
     {
-      "id": "harris-2026-12-03-h6",
-      "surveyID": "harris-2026-12-03",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-12-03-h6",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-12-03",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -583,9 +583,9 @@
       }
     },
     {
-      "id": "harris-2026-12-03-h5",
-      "surveyID": "harris-2026-12-03",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-12-03-h5",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-12-03",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -611,9 +611,9 @@
       }
     },
     {
-      "id": "harris-2026-12-03-h4",
-      "surveyID": "harris-2026-12-03",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-12-03-h4",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-12-03",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -638,9 +638,9 @@
       }
     },
     {
-      "id": "harris-2026-12-03-h3",
-      "surveyID": "harris-2026-12-03",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-12-03-h3",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-12-03",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -666,9 +666,9 @@
       }
     },
     {
-      "id": "harris-2026-12-03-h2",
-      "surveyID": "harris-2026-12-03",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-12-03-h2",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-12-03",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -694,9 +694,9 @@
       }
     },
     {
-      "id": "harris-2026-12-03-h1",
-      "surveyID": "harris-2026-12-03",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-12-03-h1",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-12-03",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-12-02",
       "fieldworkEnd": "2026-12-03",
@@ -723,9 +723,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-30-h7",
-      "surveyID": "ifop-2026-11-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30-h7",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-27",
       "fieldworkEnd": "2026-11-30",
@@ -746,9 +746,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-30-h6",
-      "surveyID": "ifop-2026-11-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30-h6",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-27",
       "fieldworkEnd": "2026-11-30",
@@ -769,9 +769,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-30-h5",
-      "surveyID": "ifop-2026-11-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30-h5",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-27",
       "fieldworkEnd": "2026-11-30",
@@ -792,9 +792,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-30-h4",
-      "surveyID": "ifop-2026-11-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30-h4",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-27",
       "fieldworkEnd": "2026-11-30",
@@ -815,9 +815,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-30-h3",
-      "surveyID": "ifop-2026-11-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30-h3",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-27",
       "fieldworkEnd": "2026-11-30",
@@ -841,9 +841,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-30-h2",
-      "surveyID": "ifop-2026-11-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30-h2",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-27",
       "fieldworkEnd": "2026-11-30",
@@ -869,9 +869,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-30-h1",
-      "surveyID": "ifop-2026-11-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30-h1",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-11-30",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-27",
       "fieldworkEnd": "2026-11-30",
@@ -900,9 +900,9 @@
       }
     },
     {
-      "id": "opinionway-2026-11-26-h1",
-      "surveyID": "opinionway-2026-11-26",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-rcf-et-la-vie-2026-11-26-h1",
+      "surveyID": "opinionway-pour-rcf-et-la-vie-2026-11-26",
+      "pollster": "OpinionWay pour RCF et La Vie",
       "sponsor": null,
       "fieldworkStart": "2026-11-25",
       "fieldworkEnd": "2026-11-26",
@@ -929,9 +929,9 @@
       }
     },
     {
-      "id": "opinionway-2026-11-26-2-h1",
-      "surveyID": "opinionway-2026-11-26-2",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-cnews-2026-11-26-h1",
+      "surveyID": "opinionway-pour-cnews-2026-11-26",
+      "pollster": "OpinionWay pour CNews",
       "sponsor": null,
       "fieldworkStart": "2026-11-25",
       "fieldworkEnd": "2026-11-26",
@@ -959,9 +959,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-26-h5",
-      "surveyID": "cluster-17-2026-11-26",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-26-h5",
+      "surveyID": "cluster-17-pour-politico-2026-11-26",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-24",
       "fieldworkEnd": "2026-11-26",
@@ -990,9 +990,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-26-h4",
-      "surveyID": "cluster-17-2026-11-26",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-26-h4",
+      "surveyID": "cluster-17-pour-politico-2026-11-26",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-24",
       "fieldworkEnd": "2026-11-26",
@@ -1018,9 +1018,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-26-h3",
-      "surveyID": "cluster-17-2026-11-26",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-26-h3",
+      "surveyID": "cluster-17-pour-politico-2026-11-26",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-24",
       "fieldworkEnd": "2026-11-26",
@@ -1043,9 +1043,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-26-h2",
-      "surveyID": "cluster-17-2026-11-26",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-26-h2",
+      "surveyID": "cluster-17-pour-politico-2026-11-26",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-24",
       "fieldworkEnd": "2026-11-26",
@@ -1067,9 +1067,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-26-h1",
-      "surveyID": "cluster-17-2026-11-26",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-26-h1",
+      "surveyID": "cluster-17-pour-politico-2026-11-26",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-24",
       "fieldworkEnd": "2026-11-26",
@@ -1091,9 +1091,9 @@
       }
     },
     {
-      "id": "harris-2026-11-19-h3",
-      "surveyID": "harris-2026-11-19",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-11-19-h3",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-11-19",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-11-18",
       "fieldworkEnd": "2026-11-19",
@@ -1119,9 +1119,9 @@
       }
     },
     {
-      "id": "harris-2026-11-19-h2",
-      "surveyID": "harris-2026-11-19",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-11-19-h2",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-11-19",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-11-18",
       "fieldworkEnd": "2026-11-19",
@@ -1147,9 +1147,9 @@
       }
     },
     {
-      "id": "harris-2026-11-19-h1",
-      "surveyID": "harris-2026-11-19",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-rtl-et-l-express-2026-11-19-h1",
+      "surveyID": "harris-pour-m6-rtl-et-l-express-2026-11-19",
+      "pollster": "Harris pour M6, RTL et L'Express",
       "sponsor": null,
       "fieldworkStart": "2026-11-18",
       "fieldworkEnd": "2026-11-19",
@@ -1176,9 +1176,9 @@
       }
     },
     {
-      "id": "yougov-2026-11-17-h5",
-      "surveyID": "yougov-2026-11-17",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-11-17-h5",
+      "surveyID": "yougov-pour-le-huffpost-2026-11-17",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-17",
@@ -1205,9 +1205,9 @@
       }
     },
     {
-      "id": "yougov-2026-11-17-h4",
-      "surveyID": "yougov-2026-11-17",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-11-17-h4",
+      "surveyID": "yougov-pour-le-huffpost-2026-11-17",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-17",
@@ -1228,9 +1228,9 @@
       }
     },
     {
-      "id": "yougov-2026-11-17-h3",
-      "surveyID": "yougov-2026-11-17",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-11-17-h3",
+      "surveyID": "yougov-pour-le-huffpost-2026-11-17",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-17",
@@ -1254,9 +1254,9 @@
       }
     },
     {
-      "id": "yougov-2026-11-17-h2",
-      "surveyID": "yougov-2026-11-17",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-11-17-h2",
+      "surveyID": "yougov-pour-le-huffpost-2026-11-17",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-17",
@@ -1280,9 +1280,9 @@
       }
     },
     {
-      "id": "yougov-2026-11-17-h1",
-      "surveyID": "yougov-2026-11-17",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-11-17-h1",
+      "surveyID": "yougov-pour-le-huffpost-2026-11-17",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-17",
@@ -1307,9 +1307,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-16-h6",
-      "surveyID": "ifop-2026-11-16",
-      "pollster": "Ifop",
+      "id": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16-h6",
+      "surveyID": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16",
+      "pollster": "Ifop pour TF1-LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-13",
       "fieldworkEnd": "2026-11-16",
@@ -1332,9 +1332,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-16-h5",
-      "surveyID": "ifop-2026-11-16",
-      "pollster": "Ifop",
+      "id": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16-h5",
+      "surveyID": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16",
+      "pollster": "Ifop pour TF1-LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-13",
       "fieldworkEnd": "2026-11-16",
@@ -1357,9 +1357,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-16-h4",
-      "surveyID": "ifop-2026-11-16",
-      "pollster": "Ifop",
+      "id": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16-h4",
+      "surveyID": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16",
+      "pollster": "Ifop pour TF1-LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-13",
       "fieldworkEnd": "2026-11-16",
@@ -1383,9 +1383,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-16-h3",
-      "surveyID": "ifop-2026-11-16",
-      "pollster": "Ifop",
+      "id": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16-h3",
+      "surveyID": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16",
+      "pollster": "Ifop pour TF1-LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-13",
       "fieldworkEnd": "2026-11-16",
@@ -1409,9 +1409,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-16-h2",
-      "surveyID": "ifop-2026-11-16",
-      "pollster": "Ifop",
+      "id": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16-h2",
+      "surveyID": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16",
+      "pollster": "Ifop pour TF1-LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-13",
       "fieldworkEnd": "2026-11-16",
@@ -1436,9 +1436,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-16-h1",
-      "surveyID": "ifop-2026-11-16",
-      "pollster": "Ifop",
+      "id": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16-h1",
+      "surveyID": "ifop-pour-tf1-lci-le-figaro-et-sud-radio-2026-11-16",
+      "pollster": "Ifop pour TF1-LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-11-13",
       "fieldworkEnd": "2026-11-16",
@@ -1467,9 +1467,9 @@
       }
     },
     {
-      "id": "elabe-2026-11-13-h6",
-      "surveyID": "elabe-2026-11-13",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13-h6",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-13",
@@ -1496,9 +1496,9 @@
       }
     },
     {
-      "id": "elabe-2026-11-13-h5",
-      "surveyID": "elabe-2026-11-13",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13-h5",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-13",
@@ -1521,9 +1521,9 @@
       }
     },
     {
-      "id": "elabe-2026-11-13-h4",
-      "surveyID": "elabe-2026-11-13",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13-h4",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-13",
@@ -1547,9 +1547,9 @@
       }
     },
     {
-      "id": "elabe-2026-11-13-h3",
-      "surveyID": "elabe-2026-11-13",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13-h3",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-13",
@@ -1573,9 +1573,9 @@
       }
     },
     {
-      "id": "elabe-2026-11-13-h2",
-      "surveyID": "elabe-2026-11-13",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13-h2",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-13",
@@ -1599,9 +1599,9 @@
       }
     },
     {
-      "id": "elabe-2026-11-13-h1",
-      "surveyID": "elabe-2026-11-13",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13-h1",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-11-13",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-11-12",
       "fieldworkEnd": "2026-11-13",
@@ -1625,9 +1625,9 @@
       }
     },
     {
-      "id": "opinionway-2026-11-12-h2",
-      "surveyID": "opinionway-2026-11-12",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-cnews-2026-11-12-h2",
+      "surveyID": "opinionway-pour-cnews-2026-11-12",
+      "pollster": "OpinionWay pour CNews",
       "sponsor": null,
       "fieldworkStart": "2026-11-10",
       "fieldworkEnd": "2026-11-12",
@@ -1653,9 +1653,9 @@
       }
     },
     {
-      "id": "opinionway-2026-11-12-h1",
-      "surveyID": "opinionway-2026-11-12",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-cnews-2026-11-12-h1",
+      "surveyID": "opinionway-pour-cnews-2026-11-12",
+      "pollster": "OpinionWay pour CNews",
       "sponsor": null,
       "fieldworkStart": "2026-11-10",
       "fieldworkEnd": "2026-11-12",
@@ -1682,9 +1682,9 @@
       }
     },
     {
-      "id": "opinionway-2026-11-10-h3",
-      "surveyID": "opinionway-2026-11-10",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-11-10-h3",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-11-10",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-11-09",
       "fieldworkEnd": "2026-11-10",
@@ -1708,9 +1708,9 @@
       }
     },
     {
-      "id": "opinionway-2026-11-10-h2",
-      "surveyID": "opinionway-2026-11-10",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-11-10-h2",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-11-10",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-11-09",
       "fieldworkEnd": "2026-11-10",
@@ -1734,9 +1734,9 @@
       }
     },
     {
-      "id": "opinionway-2026-11-10-h1",
-      "surveyID": "opinionway-2026-11-10",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-11-10-h1",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-11-10",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-11-09",
       "fieldworkEnd": "2026-11-10",
@@ -1761,9 +1761,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-10-h4",
-      "surveyID": "cluster-17-2026-11-10",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-10-h4",
+      "surveyID": "cluster-17-pour-politico-2026-11-10",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-09",
       "fieldworkEnd": "2026-11-10",
@@ -1794,9 +1794,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-10-h3",
-      "surveyID": "cluster-17-2026-11-10",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-10-h3",
+      "surveyID": "cluster-17-pour-politico-2026-11-10",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-09",
       "fieldworkEnd": "2026-11-10",
@@ -1820,9 +1820,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-10-h2",
-      "surveyID": "cluster-17-2026-11-10",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-10-h2",
+      "surveyID": "cluster-17-pour-politico-2026-11-10",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-09",
       "fieldworkEnd": "2026-11-10",
@@ -1846,9 +1846,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-11-10-h1",
-      "surveyID": "cluster-17-2026-11-10",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-11-10-h1",
+      "surveyID": "cluster-17-pour-politico-2026-11-10",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-11-09",
       "fieldworkEnd": "2026-11-10",
@@ -1872,9 +1872,105 @@
       }
     },
     {
-      "id": "harris-2026-11-05-h5",
-      "surveyID": "harris-2026-11-05",
-      "pollster": "Harris",
+      "id": "ifop-pour-sud-radio-2026-11-05-h4",
+      "surveyID": "ifop-pour-sud-radio-2026-11-05",
+      "pollster": "Ifop pour Sud Radio",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-04",
+      "fieldworkEnd": "2026-11-05",
+      "sampleSize": 1834,
+      "scenario": "Hypothèse 4",
+      "scenarioIndex": 3,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 3.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 16.0,
+        "gabriel-attal": 13.0,
+        "nicolas-dupont-aignan": 3.0,
+        "marine-le-pen": 38.0,
+        "eric-zemmour": 5.0
+      }
+    },
+    {
+      "id": "ifop-pour-sud-radio-2026-11-05-h3",
+      "surveyID": "ifop-pour-sud-radio-2026-11-05",
+      "pollster": "Ifop pour Sud Radio",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-04",
+      "fieldworkEnd": "2026-11-05",
+      "sampleSize": 1834,
+      "scenario": "Hypothèse 3",
+      "scenarioIndex": 2,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 17.0,
+        "fabien-roussel": 3.5,
+        "marine-tondelier": 3.5,
+        "raphael-glucksmann": 18.0,
+        "david-lisnard": 14.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 37.0,
+        "eric-zemmour": 4.0
+      }
+    },
+    {
+      "id": "ifop-pour-sud-radio-2026-11-05-h2",
+      "surveyID": "ifop-pour-sud-radio-2026-11-05",
+      "pollster": "Ifop pour Sud Radio",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-04",
+      "fieldworkEnd": "2026-11-05",
+      "sampleSize": 1834,
+      "scenario": "Hypothèse 2",
+      "scenarioIndex": 1,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 3.0,
+        "marine-tondelier": 3.5,
+        "raphael-glucksmann": 17.0,
+        "bruno-retailleau": 14.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 38.0,
+        "eric-zemmour": 4.0
+      }
+    },
+    {
+      "id": "ifop-pour-sud-radio-2026-11-05-h1",
+      "surveyID": "ifop-pour-sud-radio-2026-11-05",
+      "pollster": "Ifop pour Sud Radio",
+      "sponsor": null,
+      "fieldworkStart": "2026-11-04",
+      "fieldworkEnd": "2026-11-05",
+      "sampleSize": 1834,
+      "scenario": "Hypothèse 1",
+      "scenarioIndex": 0,
+      "isPrimaryScenario": true,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 3.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 13.0,
+        "edouard-philippe": 19.0,
+        "nicolas-dupont-aignan": 1.5,
+        "marine-le-pen": 37.0,
+        "eric-zemmour": 5.0
+      }
+    },
+    {
+      "id": "harris-pour-m6-et-rtl-2026-11-05-h5",
+      "surveyID": "harris-pour-m6-et-rtl-2026-11-05",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-11-03",
       "fieldworkEnd": "2026-11-05",
@@ -1897,9 +1993,9 @@
       }
     },
     {
-      "id": "harris-2026-11-05-h4",
-      "surveyID": "harris-2026-11-05",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-11-05-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-11-05",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-11-03",
       "fieldworkEnd": "2026-11-05",
@@ -1922,9 +2018,9 @@
       }
     },
     {
-      "id": "harris-2026-11-05-h3",
-      "surveyID": "harris-2026-11-05",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-11-05-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-11-05",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-11-03",
       "fieldworkEnd": "2026-11-05",
@@ -1948,9 +2044,9 @@
       }
     },
     {
-      "id": "harris-2026-11-05-h2",
-      "surveyID": "harris-2026-11-05",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-11-05-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-11-05",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-11-03",
       "fieldworkEnd": "2026-11-05",
@@ -1975,9 +2071,9 @@
       }
     },
     {
-      "id": "harris-2026-11-05-h1",
-      "surveyID": "harris-2026-11-05",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-11-05-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-11-05",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-11-03",
       "fieldworkEnd": "2026-11-05",
@@ -2002,105 +2098,9 @@
       }
     },
     {
-      "id": "ifop-2026-11-04-h4",
-      "surveyID": "ifop-2026-11-04",
-      "pollster": "Ifop",
-      "sponsor": null,
-      "fieldworkStart": "2026-11-02",
-      "fieldworkEnd": "2026-11-04",
-      "sampleSize": 1834,
-      "scenario": "Hypothèse 4",
-      "scenarioIndex": 3,
-      "isPrimaryScenario": false,
-      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-      "results": {
-        "nathalie-arthaud": 1.0,
-        "jean-luc-melenchon": 18.0,
-        "fabien-roussel": 3.0,
-        "marine-tondelier": 3.0,
-        "raphael-glucksmann": 16.0,
-        "gabriel-attal": 13.0,
-        "nicolas-dupont-aignan": 3.0,
-        "marine-le-pen": 38.0,
-        "eric-zemmour": 5.0
-      }
-    },
-    {
-      "id": "ifop-2026-11-04-h3",
-      "surveyID": "ifop-2026-11-04",
-      "pollster": "Ifop",
-      "sponsor": null,
-      "fieldworkStart": "2026-11-02",
-      "fieldworkEnd": "2026-11-04",
-      "sampleSize": 1834,
-      "scenario": "Hypothèse 3",
-      "scenarioIndex": 2,
-      "isPrimaryScenario": false,
-      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-      "results": {
-        "nathalie-arthaud": 1.0,
-        "jean-luc-melenchon": 17.0,
-        "fabien-roussel": 3.5,
-        "marine-tondelier": 3.5,
-        "raphael-glucksmann": 18.0,
-        "david-lisnard": 14.0,
-        "nicolas-dupont-aignan": 2.0,
-        "marine-le-pen": 37.0,
-        "eric-zemmour": 4.0
-      }
-    },
-    {
-      "id": "ifop-2026-11-04-h2",
-      "surveyID": "ifop-2026-11-04",
-      "pollster": "Ifop",
-      "sponsor": null,
-      "fieldworkStart": "2026-11-02",
-      "fieldworkEnd": "2026-11-04",
-      "sampleSize": 1834,
-      "scenario": "Hypothèse 2",
-      "scenarioIndex": 1,
-      "isPrimaryScenario": false,
-      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-      "results": {
-        "nathalie-arthaud": 0.5,
-        "jean-luc-melenchon": 18.0,
-        "fabien-roussel": 3.0,
-        "marine-tondelier": 3.5,
-        "raphael-glucksmann": 17.0,
-        "bruno-retailleau": 14.0,
-        "nicolas-dupont-aignan": 2.0,
-        "marine-le-pen": 38.0,
-        "eric-zemmour": 4.0
-      }
-    },
-    {
-      "id": "ifop-2026-11-04-h1",
-      "surveyID": "ifop-2026-11-04",
-      "pollster": "Ifop",
-      "sponsor": null,
-      "fieldworkStart": "2026-11-02",
-      "fieldworkEnd": "2026-11-04",
-      "sampleSize": 1834,
-      "scenario": "Hypothèse 1",
-      "scenarioIndex": 0,
-      "isPrimaryScenario": true,
-      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-      "results": {
-        "nathalie-arthaud": 0.5,
-        "jean-luc-melenchon": 18.0,
-        "fabien-roussel": 3.0,
-        "marine-tondelier": 3.0,
-        "raphael-glucksmann": 13.0,
-        "edouard-philippe": 19.0,
-        "nicolas-dupont-aignan": 1.5,
-        "marine-le-pen": 37.0,
-        "eric-zemmour": 5.0
-      }
-    },
-    {
-      "id": "ifop-2026-10-29-h4",
-      "surveyID": "ifop-2026-10-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-2026-10-29-h4",
+      "surveyID": "ifop-pour-lci-2026-10-29",
+      "pollster": "Ifop pour LCI",
       "sponsor": null,
       "fieldworkStart": "2026-10-27",
       "fieldworkEnd": "2026-10-29",
@@ -2123,9 +2123,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-29-h3",
-      "surveyID": "ifop-2026-10-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-2026-10-29-h3",
+      "surveyID": "ifop-pour-lci-2026-10-29",
+      "pollster": "Ifop pour LCI",
       "sponsor": null,
       "fieldworkStart": "2026-10-27",
       "fieldworkEnd": "2026-10-29",
@@ -2148,9 +2148,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-29-h2",
-      "surveyID": "ifop-2026-10-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-2026-10-29-h2",
+      "surveyID": "ifop-pour-lci-2026-10-29",
+      "pollster": "Ifop pour LCI",
       "sponsor": null,
       "fieldworkStart": "2026-10-27",
       "fieldworkEnd": "2026-10-29",
@@ -2174,9 +2174,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-29-h1",
-      "surveyID": "ifop-2026-10-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-2026-10-29-h1",
+      "surveyID": "ifop-pour-lci-2026-10-29",
+      "pollster": "Ifop pour LCI",
       "sponsor": null,
       "fieldworkStart": "2026-10-27",
       "fieldworkEnd": "2026-10-29",
@@ -2201,9 +2201,9 @@
       }
     },
     {
-      "id": "opinionway-2026-10-22-h1",
-      "surveyID": "opinionway-2026-10-22",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-cnews-2026-10-22-h1",
+      "surveyID": "opinionway-pour-cnews-2026-10-22",
+      "pollster": "OpinionWay pour CNews",
       "sponsor": null,
       "fieldworkStart": "2026-10-21",
       "fieldworkEnd": "2026-10-22",
@@ -2229,9 +2229,9 @@
       }
     },
     {
-      "id": "ipsos-2026-10-22-h4",
-      "surveyID": "ipsos-2026-10-22",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-10-22-h4",
+      "surveyID": "ipsos-pour-le-parisien-2026-10-22",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-10-21",
       "fieldworkEnd": "2026-10-22",
@@ -2255,9 +2255,9 @@
       }
     },
     {
-      "id": "ipsos-2026-10-22-h3",
-      "surveyID": "ipsos-2026-10-22",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-10-22-h3",
+      "surveyID": "ipsos-pour-le-parisien-2026-10-22",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-10-21",
       "fieldworkEnd": "2026-10-22",
@@ -2280,9 +2280,9 @@
       }
     },
     {
-      "id": "ipsos-2026-10-22-h2",
-      "surveyID": "ipsos-2026-10-22",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-10-22-h2",
+      "surveyID": "ipsos-pour-le-parisien-2026-10-22",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-10-21",
       "fieldworkEnd": "2026-10-22",
@@ -2305,9 +2305,9 @@
       }
     },
     {
-      "id": "ipsos-2026-10-22-h1",
-      "surveyID": "ipsos-2026-10-22",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-10-22-h1",
+      "surveyID": "ipsos-pour-le-parisien-2026-10-22",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-10-21",
       "fieldworkEnd": "2026-10-22",
@@ -2331,9 +2331,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-10-22-h3",
-      "surveyID": "cluster-17-2026-10-22",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-10-22-h3",
+      "surveyID": "cluster-17-pour-politico-2026-10-22",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-10-19",
       "fieldworkEnd": "2026-10-22",
@@ -2357,9 +2357,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-10-22-h2",
-      "surveyID": "cluster-17-2026-10-22",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-10-22-h2",
+      "surveyID": "cluster-17-pour-politico-2026-10-22",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-10-19",
       "fieldworkEnd": "2026-10-22",
@@ -2382,9 +2382,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-10-22-h1",
-      "surveyID": "cluster-17-2026-10-22",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-10-22-h1",
+      "surveyID": "cluster-17-pour-politico-2026-10-22",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-10-19",
       "fieldworkEnd": "2026-10-22",
@@ -2407,9 +2407,9 @@
       }
     },
     {
-      "id": "harris-2026-10-21-h5",
-      "surveyID": "harris-2026-10-21",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-21-h5",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-21",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-19",
       "fieldworkEnd": "2026-10-21",
@@ -2432,9 +2432,9 @@
       }
     },
     {
-      "id": "harris-2026-10-21-h4",
-      "surveyID": "harris-2026-10-21",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-21-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-21",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-19",
       "fieldworkEnd": "2026-10-21",
@@ -2457,9 +2457,9 @@
       }
     },
     {
-      "id": "harris-2026-10-21-h3",
-      "surveyID": "harris-2026-10-21",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-21-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-21",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-19",
       "fieldworkEnd": "2026-10-21",
@@ -2483,9 +2483,9 @@
       }
     },
     {
-      "id": "harris-2026-10-21-h2",
-      "surveyID": "harris-2026-10-21",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-21-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-21",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-19",
       "fieldworkEnd": "2026-10-21",
@@ -2510,9 +2510,9 @@
       }
     },
     {
-      "id": "harris-2026-10-21-h1",
-      "surveyID": "harris-2026-10-21",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-21-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-21",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-19",
       "fieldworkEnd": "2026-10-21",
@@ -2537,9 +2537,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-19-h8",
-      "surveyID": "ifop-2026-10-19",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19-h8",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-17",
       "fieldworkEnd": "2026-10-19",
@@ -2565,9 +2565,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-19-h7",
-      "surveyID": "ifop-2026-10-19",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19-h7",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-17",
       "fieldworkEnd": "2026-10-19",
@@ -2591,9 +2591,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-19-h6",
-      "surveyID": "ifop-2026-10-19",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19-h6",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-17",
       "fieldworkEnd": "2026-10-19",
@@ -2620,9 +2620,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-19-h5",
-      "surveyID": "ifop-2026-10-19",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19-h5",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-17",
       "fieldworkEnd": "2026-10-19",
@@ -2644,9 +2644,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-19-h4",
-      "surveyID": "ifop-2026-10-19",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19-h4",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-17",
       "fieldworkEnd": "2026-10-19",
@@ -2667,9 +2667,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-19-h3",
-      "surveyID": "ifop-2026-10-19",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19-h3",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-17",
       "fieldworkEnd": "2026-10-19",
@@ -2692,9 +2692,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-19-h2",
-      "surveyID": "ifop-2026-10-19",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19-h2",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-17",
       "fieldworkEnd": "2026-10-19",
@@ -2717,9 +2717,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-19-h1",
-      "surveyID": "ifop-2026-10-19",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19-h1",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-10-19",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-17",
       "fieldworkEnd": "2026-10-19",
@@ -2743,9 +2743,9 @@
       }
     },
     {
-      "id": "elabe-2026-10-16-h6",
-      "surveyID": "elabe-2026-10-16",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16-h6",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-16",
@@ -2769,9 +2769,9 @@
       }
     },
     {
-      "id": "elabe-2026-10-16-h5",
-      "surveyID": "elabe-2026-10-16",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16-h5",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-16",
@@ -2795,9 +2795,9 @@
       }
     },
     {
-      "id": "elabe-2026-10-16-h4",
-      "surveyID": "elabe-2026-10-16",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16-h4",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-16",
@@ -2821,9 +2821,9 @@
       }
     },
     {
-      "id": "elabe-2026-10-16-h3",
-      "surveyID": "elabe-2026-10-16",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16-h3",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-16",
@@ -2847,9 +2847,9 @@
       }
     },
     {
-      "id": "elabe-2026-10-16-h2",
-      "surveyID": "elabe-2026-10-16",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16-h2",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-16",
@@ -2873,9 +2873,9 @@
       }
     },
     {
-      "id": "elabe-2026-10-16-h1",
-      "surveyID": "elabe-2026-10-16",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16-h1",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-10-16",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-16",
@@ -2899,9 +2899,9 @@
       }
     },
     {
-      "id": "yougov-2026-10-15-h5",
-      "surveyID": "yougov-2026-10-15",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-10-15-h5",
+      "surveyID": "yougov-pour-le-huffpost-2026-10-15",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-15",
@@ -2928,9 +2928,9 @@
       }
     },
     {
-      "id": "yougov-2026-10-15-h4",
-      "surveyID": "yougov-2026-10-15",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-10-15-h4",
+      "surveyID": "yougov-pour-le-huffpost-2026-10-15",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-15",
@@ -2953,9 +2953,9 @@
       }
     },
     {
-      "id": "yougov-2026-10-15-h3",
-      "surveyID": "yougov-2026-10-15",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-10-15-h3",
+      "surveyID": "yougov-pour-le-huffpost-2026-10-15",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-15",
@@ -2978,9 +2978,9 @@
       }
     },
     {
-      "id": "yougov-2026-10-15-h2",
-      "surveyID": "yougov-2026-10-15",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-10-15-h2",
+      "surveyID": "yougov-pour-le-huffpost-2026-10-15",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-15",
@@ -3003,9 +3003,9 @@
       }
     },
     {
-      "id": "yougov-2026-10-15-h1",
-      "surveyID": "yougov-2026-10-15",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-10-15-h1",
+      "surveyID": "yougov-pour-le-huffpost-2026-10-15",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-15",
@@ -3029,9 +3029,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-10-15-h5",
-      "surveyID": "cluster-17-2026-10-15",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2026-10-15-h5",
+      "surveyID": "cluster17-pour-le-point-2026-10-15",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-15",
@@ -3053,9 +3053,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-10-15-h4",
-      "surveyID": "cluster-17-2026-10-15",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2026-10-15-h4",
+      "surveyID": "cluster17-pour-le-point-2026-10-15",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-15",
@@ -3077,9 +3077,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-10-15-h3",
-      "surveyID": "cluster-17-2026-10-15",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2026-10-15-h3",
+      "surveyID": "cluster17-pour-le-point-2026-10-15",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-15",
@@ -3101,9 +3101,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-10-15-h2",
-      "surveyID": "cluster-17-2026-10-15",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2026-10-15-h2",
+      "surveyID": "cluster17-pour-le-point-2026-10-15",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-15",
@@ -3125,9 +3125,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-10-15-h1",
-      "surveyID": "cluster-17-2026-10-15",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2026-10-15-h1",
+      "surveyID": "cluster17-pour-le-point-2026-10-15",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2026-10-14",
       "fieldworkEnd": "2026-10-15",
@@ -3151,9 +3151,85 @@
       }
     },
     {
-      "id": "opinionway-2026-10-14-h1",
-      "surveyID": "opinionway-2026-10-14",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-10-14-h3",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-10-14",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
+      "sponsor": null,
+      "fieldworkStart": "2026-10-13",
+      "fieldworkEnd": "2026-10-14",
+      "sampleSize": 1001,
+      "scenario": "Hypothèse 3",
+      "scenarioIndex": 2,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 15.0,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 15.0,
+        "edouard-philippe": 15.0,
+        "bruno-retailleau": 8.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 35.0,
+        "eric-zemmour": 4.0
+      }
+    },
+    {
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-10-14-h2",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-10-14",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
+      "sponsor": null,
+      "fieldworkStart": "2026-10-13",
+      "fieldworkEnd": "2026-10-14",
+      "sampleSize": 1001,
+      "scenario": "Hypothèse 2",
+      "scenarioIndex": 1,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 15.0,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 16.0,
+        "gabriel-attal": 11.0,
+        "bruno-retailleau": 9.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 37.0,
+        "eric-zemmour": 4.0
+      }
+    },
+    {
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-10-14-h1",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-10-14",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
+      "sponsor": null,
+      "fieldworkStart": "2026-10-13",
+      "fieldworkEnd": "2026-10-14",
+      "sampleSize": 1001,
+      "scenario": "Hypothèse 1",
+      "scenarioIndex": 0,
+      "isPrimaryScenario": true,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 14.0,
+        "fabien-roussel": 3.0,
+        "marine-tondelier": 3.0,
+        "raphael-glucksmann": 13.0,
+        "gabriel-attal": 7.0,
+        "edouard-philippe": 12.0,
+        "bruno-retailleau": 7.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 35.0,
+        "eric-zemmour": 4.0
+      }
+    },
+    {
+      "id": "opinionway-pour-cnews-2026-10-14-h1",
+      "surveyID": "opinionway-pour-cnews-2026-10-14",
+      "pollster": "OpinionWay pour CNews",
       "sponsor": null,
       "fieldworkStart": "2026-10-13",
       "fieldworkEnd": "2026-10-14",
@@ -3179,85 +3255,9 @@
       }
     },
     {
-      "id": "opinionway-2026-10-14-2-h3",
-      "surveyID": "opinionway-2026-10-14-2",
-      "pollster": "OpinionWay",
-      "sponsor": null,
-      "fieldworkStart": "2026-10-13",
-      "fieldworkEnd": "2026-10-14",
-      "sampleSize": 1001,
-      "scenario": "Hypothèse 3",
-      "scenarioIndex": 2,
-      "isPrimaryScenario": false,
-      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf",
-      "results": {
-        "nathalie-arthaud": 1.0,
-        "jean-luc-melenchon": 15.0,
-        "fabien-roussel": 2.0,
-        "marine-tondelier": 3.0,
-        "raphael-glucksmann": 15.0,
-        "edouard-philippe": 15.0,
-        "bruno-retailleau": 8.0,
-        "nicolas-dupont-aignan": 2.0,
-        "marine-le-pen": 35.0,
-        "eric-zemmour": 4.0
-      }
-    },
-    {
-      "id": "opinionway-2026-10-14-2-h2",
-      "surveyID": "opinionway-2026-10-14-2",
-      "pollster": "OpinionWay",
-      "sponsor": null,
-      "fieldworkStart": "2026-10-13",
-      "fieldworkEnd": "2026-10-14",
-      "sampleSize": 1001,
-      "scenario": "Hypothèse 2",
-      "scenarioIndex": 1,
-      "isPrimaryScenario": false,
-      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf",
-      "results": {
-        "nathalie-arthaud": 1.0,
-        "jean-luc-melenchon": 15.0,
-        "fabien-roussel": 2.0,
-        "marine-tondelier": 3.0,
-        "raphael-glucksmann": 16.0,
-        "gabriel-attal": 11.0,
-        "bruno-retailleau": 9.0,
-        "nicolas-dupont-aignan": 2.0,
-        "marine-le-pen": 37.0,
-        "eric-zemmour": 4.0
-      }
-    },
-    {
-      "id": "opinionway-2026-10-14-2-h1",
-      "surveyID": "opinionway-2026-10-14-2",
-      "pollster": "OpinionWay",
-      "sponsor": null,
-      "fieldworkStart": "2026-10-13",
-      "fieldworkEnd": "2026-10-14",
-      "sampleSize": 1001,
-      "scenario": "Hypothèse 1",
-      "scenarioIndex": 0,
-      "isPrimaryScenario": true,
-      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf",
-      "results": {
-        "nathalie-arthaud": 0.5,
-        "jean-luc-melenchon": 14.0,
-        "fabien-roussel": 3.0,
-        "marine-tondelier": 3.0,
-        "raphael-glucksmann": 13.0,
-        "gabriel-attal": 7.0,
-        "edouard-philippe": 12.0,
-        "bruno-retailleau": 7.0,
-        "nicolas-dupont-aignan": 2.0,
-        "marine-le-pen": 35.0,
-        "eric-zemmour": 4.0
-      }
-    },
-    {
-      "id": "ifop-2026-10-14-h4",
-      "surveyID": "ifop-2026-10-14",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-et-sud-radio-2026-10-14-h4",
+      "surveyID": "ifop-pour-lci-et-sud-radio-2026-10-14",
+      "pollster": "Ifop pour LCI et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-14",
@@ -3281,9 +3281,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-14-h3",
-      "surveyID": "ifop-2026-10-14",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-et-sud-radio-2026-10-14-h3",
+      "surveyID": "ifop-pour-lci-et-sud-radio-2026-10-14",
+      "pollster": "Ifop pour LCI et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-14",
@@ -3306,9 +3306,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-14-h2",
-      "surveyID": "ifop-2026-10-14",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-et-sud-radio-2026-10-14-h2",
+      "surveyID": "ifop-pour-lci-et-sud-radio-2026-10-14",
+      "pollster": "Ifop pour LCI et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-14",
@@ -3331,9 +3331,9 @@
       }
     },
     {
-      "id": "ifop-2026-10-14-h1",
-      "surveyID": "ifop-2026-10-14",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-et-sud-radio-2026-10-14-h1",
+      "surveyID": "ifop-pour-lci-et-sud-radio-2026-10-14",
+      "pollster": "Ifop pour LCI et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-10-12",
       "fieldworkEnd": "2026-10-14",
@@ -3360,9 +3360,9 @@
       }
     },
     {
-      "id": "harris-2026-10-08-h5",
-      "surveyID": "harris-2026-10-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-08-h5",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-05",
       "fieldworkEnd": "2026-10-08",
@@ -3386,9 +3386,9 @@
       }
     },
     {
-      "id": "harris-2026-10-08-h4",
-      "surveyID": "harris-2026-10-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-08-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-05",
       "fieldworkEnd": "2026-10-08",
@@ -3411,9 +3411,9 @@
       }
     },
     {
-      "id": "harris-2026-10-08-h3",
-      "surveyID": "harris-2026-10-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-08-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-05",
       "fieldworkEnd": "2026-10-08",
@@ -3436,9 +3436,9 @@
       }
     },
     {
-      "id": "harris-2026-10-08-h2",
-      "surveyID": "harris-2026-10-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-08-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-05",
       "fieldworkEnd": "2026-10-08",
@@ -3461,9 +3461,9 @@
       }
     },
     {
-      "id": "harris-2026-10-08-h1",
-      "surveyID": "harris-2026-10-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-10-08-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-10-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-10-05",
       "fieldworkEnd": "2026-10-08",
@@ -3486,9 +3486,9 @@
       }
     },
     {
-      "id": "odoxa-2026-10-07-h2",
-      "surveyID": "odoxa-2026-10-07",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-10-07-h2",
+      "surveyID": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-10-07",
+      "pollster": "Odoxa pour la presse régionale, Public Sénat et Le Nouvel Obs",
       "sponsor": null,
       "fieldworkStart": "2026-09-24",
       "fieldworkEnd": "2026-10-07",
@@ -3511,9 +3511,9 @@
       }
     },
     {
-      "id": "odoxa-2026-10-07-h1",
-      "surveyID": "odoxa-2026-10-07",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-10-07-h1",
+      "surveyID": "odoxa-pour-la-presse-regionale-public-senat-et-le-nouvel-obs-2026-10-07",
+      "pollster": "Odoxa pour la presse régionale, Public Sénat et Le Nouvel Obs",
       "sponsor": null,
       "fieldworkStart": "2026-09-24",
       "fieldworkEnd": "2026-10-07",
@@ -3536,9 +3536,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h9",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h9",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3561,9 +3561,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h8",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h8",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3586,9 +3586,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h7",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h7",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3611,9 +3611,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h6",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h6",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3636,9 +3636,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h5",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h5",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3661,9 +3661,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h4",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h4",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3686,9 +3686,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h3",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h3",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3711,9 +3711,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h2",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h2",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3736,9 +3736,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h10",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h10",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3765,9 +3765,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-29-h1",
-      "surveyID": "ifop-2026-09-29",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29-h1",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-09-29",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-09-25",
       "fieldworkEnd": "2026-09-29",
@@ -3791,9 +3791,9 @@
       }
     },
     {
-      "id": "harris-2026-09-24-h5",
-      "surveyID": "harris-2026-09-24",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-24-h5",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-24",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-22",
       "fieldworkEnd": "2026-09-24",
@@ -3817,9 +3817,9 @@
       }
     },
     {
-      "id": "harris-2026-09-24-h4",
-      "surveyID": "harris-2026-09-24",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-24-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-24",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-22",
       "fieldworkEnd": "2026-09-24",
@@ -3842,9 +3842,9 @@
       }
     },
     {
-      "id": "harris-2026-09-24-h3",
-      "surveyID": "harris-2026-09-24",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-24-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-24",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-22",
       "fieldworkEnd": "2026-09-24",
@@ -3867,9 +3867,9 @@
       }
     },
     {
-      "id": "harris-2026-09-24-h2",
-      "surveyID": "harris-2026-09-24",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-24-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-24",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-22",
       "fieldworkEnd": "2026-09-24",
@@ -3892,9 +3892,9 @@
       }
     },
     {
-      "id": "harris-2026-09-24-h1",
-      "surveyID": "harris-2026-09-24",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-24-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-24",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-22",
       "fieldworkEnd": "2026-09-24",
@@ -3917,9 +3917,9 @@
       }
     },
     {
-      "id": "yougov-2026-09-21-h6",
-      "surveyID": "yougov-2026-09-21",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-09-21-h6",
+      "surveyID": "yougov-pour-le-huffpost-2026-09-21",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-09-17",
       "fieldworkEnd": "2026-09-21",
@@ -3948,9 +3948,9 @@
       }
     },
     {
-      "id": "yougov-2026-09-21-h5",
-      "surveyID": "yougov-2026-09-21",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-09-21-h5",
+      "surveyID": "yougov-pour-le-huffpost-2026-09-21",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-09-17",
       "fieldworkEnd": "2026-09-21",
@@ -3974,9 +3974,9 @@
       }
     },
     {
-      "id": "yougov-2026-09-21-h4",
-      "surveyID": "yougov-2026-09-21",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-09-21-h4",
+      "surveyID": "yougov-pour-le-huffpost-2026-09-21",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-09-17",
       "fieldworkEnd": "2026-09-21",
@@ -3998,9 +3998,9 @@
       }
     },
     {
-      "id": "yougov-2026-09-21-h3",
-      "surveyID": "yougov-2026-09-21",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-09-21-h3",
+      "surveyID": "yougov-pour-le-huffpost-2026-09-21",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-09-17",
       "fieldworkEnd": "2026-09-21",
@@ -4023,9 +4023,9 @@
       }
     },
     {
-      "id": "yougov-2026-09-21-h2",
-      "surveyID": "yougov-2026-09-21",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-09-21-h2",
+      "surveyID": "yougov-pour-le-huffpost-2026-09-21",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-09-17",
       "fieldworkEnd": "2026-09-21",
@@ -4049,9 +4049,9 @@
       }
     },
     {
-      "id": "yougov-2026-09-21-h1",
-      "surveyID": "yougov-2026-09-21",
-      "pollster": "YouGov",
+      "id": "yougov-pour-le-huffpost-2026-09-21-h1",
+      "surveyID": "yougov-pour-le-huffpost-2026-09-21",
+      "pollster": "YouGov pour Le HuffPost",
       "sponsor": null,
       "fieldworkStart": "2026-09-17",
       "fieldworkEnd": "2026-09-21",
@@ -4075,9 +4075,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-09-16-h3",
-      "surveyID": "cluster-17-2026-09-16",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-09-16-h3",
+      "surveyID": "cluster-17-pour-politico-2026-09-16",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-09-15",
       "fieldworkEnd": "2026-09-16",
@@ -4100,9 +4100,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-09-16-h2",
-      "surveyID": "cluster-17-2026-09-16",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-09-16-h2",
+      "surveyID": "cluster-17-pour-politico-2026-09-16",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-09-15",
       "fieldworkEnd": "2026-09-16",
@@ -4125,9 +4125,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-09-16-h1",
-      "surveyID": "cluster-17-2026-09-16",
-      "pollster": "Cluster 17",
+      "id": "cluster-17-pour-politico-2026-09-16-h1",
+      "surveyID": "cluster-17-pour-politico-2026-09-16",
+      "pollster": "Cluster 17 pour Politico",
       "sponsor": null,
       "fieldworkStart": "2026-09-15",
       "fieldworkEnd": "2026-09-16",
@@ -4150,9 +4150,9 @@
       }
     },
     {
-      "id": "ifop-2026-09-11-h1",
-      "surveyID": "ifop-2026-09-11",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-parti-du-vote-blanc-2026-09-11-h1",
+      "surveyID": "ifop-pour-le-parti-du-vote-blanc-2026-09-11",
+      "pollster": "Ifop pour le Parti du vote blanc",
       "sponsor": null,
       "fieldworkStart": "2026-09-09",
       "fieldworkEnd": "2026-09-11",
@@ -4176,9 +4176,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-10-h3",
-      "surveyID": "opinionway-2026-09-10",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-cnews-2026-09-10-h3",
+      "surveyID": "opinionway-pour-cnews-2026-09-10",
+      "pollster": "OpinionWay pour CNews",
       "sponsor": null,
       "fieldworkStart": "2026-09-09",
       "fieldworkEnd": "2026-09-10",
@@ -4204,9 +4204,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-10-h2",
-      "surveyID": "opinionway-2026-09-10",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-cnews-2026-09-10-h2",
+      "surveyID": "opinionway-pour-cnews-2026-09-10",
+      "pollster": "OpinionWay pour CNews",
       "sponsor": null,
       "fieldworkStart": "2026-09-09",
       "fieldworkEnd": "2026-09-10",
@@ -4232,9 +4232,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-10-h1",
-      "surveyID": "opinionway-2026-09-10",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-cnews-2026-09-10-h1",
+      "surveyID": "opinionway-pour-cnews-2026-09-10",
+      "pollster": "OpinionWay pour CNews",
       "sponsor": null,
       "fieldworkStart": "2026-09-09",
       "fieldworkEnd": "2026-09-10",
@@ -4260,9 +4260,9 @@
       }
     },
     {
-      "id": "harris-2026-09-10-h5",
-      "surveyID": "harris-2026-09-10",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-10-h5",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-10",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-08",
       "fieldworkEnd": "2026-09-10",
@@ -4286,9 +4286,9 @@
       }
     },
     {
-      "id": "harris-2026-09-10-h4",
-      "surveyID": "harris-2026-09-10",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-10-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-10",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-08",
       "fieldworkEnd": "2026-09-10",
@@ -4311,9 +4311,9 @@
       }
     },
     {
-      "id": "harris-2026-09-10-h3",
-      "surveyID": "harris-2026-09-10",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-10-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-10",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-08",
       "fieldworkEnd": "2026-09-10",
@@ -4336,9 +4336,9 @@
       }
     },
     {
-      "id": "harris-2026-09-10-h2",
-      "surveyID": "harris-2026-09-10",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-10-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-10",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-08",
       "fieldworkEnd": "2026-09-10",
@@ -4361,9 +4361,9 @@
       }
     },
     {
-      "id": "harris-2026-09-10-h1",
-      "surveyID": "harris-2026-09-10",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-09-10-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-09-10",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-09-08",
       "fieldworkEnd": "2026-09-10",
@@ -4386,9 +4386,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-09-h3",
-      "surveyID": "opinionway-2026-09-09",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-09-09-h3",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-09-09",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-09-08",
       "fieldworkEnd": "2026-09-09",
@@ -4411,9 +4411,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-09-h2",
-      "surveyID": "opinionway-2026-09-09",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-09-09-h2",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-09-09",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-09-08",
       "fieldworkEnd": "2026-09-09",
@@ -4436,9 +4436,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-09-h1",
-      "surveyID": "opinionway-2026-09-09",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-09-09-h1",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-09-09",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-09-08",
       "fieldworkEnd": "2026-09-09",
@@ -4462,9 +4462,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-09-h6",
-      "surveyID": "ipsos-2026-09-09",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09-h6",
+      "surveyID": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09",
+      "pollster": "Ipsos pour le CEVIPOF, Le Monde, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-09-03",
       "fieldworkEnd": "2026-09-09",
@@ -4487,9 +4487,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-09-h5",
-      "surveyID": "ipsos-2026-09-09",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09-h5",
+      "surveyID": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09",
+      "pollster": "Ipsos pour le CEVIPOF, Le Monde, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-09-03",
       "fieldworkEnd": "2026-09-09",
@@ -4512,9 +4512,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-09-h4",
-      "surveyID": "ipsos-2026-09-09",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09-h4",
+      "surveyID": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09",
+      "pollster": "Ipsos pour le CEVIPOF, Le Monde, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-09-03",
       "fieldworkEnd": "2026-09-09",
@@ -4538,9 +4538,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-09-h3",
-      "surveyID": "ipsos-2026-09-09",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09-h3",
+      "surveyID": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09",
+      "pollster": "Ipsos pour le CEVIPOF, Le Monde, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-09-03",
       "fieldworkEnd": "2026-09-09",
@@ -4563,9 +4563,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-09-h2",
-      "surveyID": "ipsos-2026-09-09",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09-h2",
+      "surveyID": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09",
+      "pollster": "Ipsos pour le CEVIPOF, Le Monde, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-09-03",
       "fieldworkEnd": "2026-09-09",
@@ -4588,9 +4588,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-09-h1",
-      "surveyID": "ipsos-2026-09-09",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09-h1",
+      "surveyID": "ipsos-pour-le-cevipof-le-monde-la-fondation-jean-jaures-et-l-institut-montaigne-2026-09-09",
+      "pollster": "Ipsos pour le CEVIPOF, Le Monde, la Fondation Jean-Jaurès et l'Institut Montaigne",
       "sponsor": null,
       "fieldworkStart": "2026-09-03",
       "fieldworkEnd": "2026-09-09",
@@ -4614,9 +4614,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-04-h1",
-      "surveyID": "opinionway-2026-09-04",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-sebastien-bonnal-2026-09-04-h1",
+      "surveyID": "opinionway-pour-sebastien-bonnal-2026-09-04",
+      "pollster": "OpinionWay pour Sébastien Bonnal",
       "sponsor": null,
       "fieldworkStart": "2026-09-02",
       "fieldworkEnd": "2026-09-04",
@@ -4639,9 +4639,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-03-h3",
-      "surveyID": "opinionway-2026-09-03",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-le-journal-du-dimanche-2026-09-03-h3",
+      "surveyID": "opinionway-pour-le-journal-du-dimanche-2026-09-03",
+      "pollster": "OpinionWay pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-09-02",
       "fieldworkEnd": "2026-09-03",
@@ -4664,9 +4664,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-03-h2",
-      "surveyID": "opinionway-2026-09-03",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-le-journal-du-dimanche-2026-09-03-h2",
+      "surveyID": "opinionway-pour-le-journal-du-dimanche-2026-09-03",
+      "pollster": "OpinionWay pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-09-02",
       "fieldworkEnd": "2026-09-03",
@@ -4688,9 +4688,9 @@
       }
     },
     {
-      "id": "opinionway-2026-09-03-h1",
-      "surveyID": "opinionway-2026-09-03",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-le-journal-du-dimanche-2026-09-03-h1",
+      "surveyID": "opinionway-pour-le-journal-du-dimanche-2026-09-03",
+      "pollster": "OpinionWay pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-09-02",
       "fieldworkEnd": "2026-09-03",
@@ -4712,9 +4712,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-02-h6",
-      "surveyID": "ipsos-2026-09-02",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-09-02-h6",
+      "surveyID": "ipsos-pour-le-parisien-2026-09-02",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-02",
@@ -4737,9 +4737,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-02-h5",
-      "surveyID": "ipsos-2026-09-02",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-09-02-h5",
+      "surveyID": "ipsos-pour-le-parisien-2026-09-02",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-02",
@@ -4762,9 +4762,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-02-h4",
-      "surveyID": "ipsos-2026-09-02",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-09-02-h4",
+      "surveyID": "ipsos-pour-le-parisien-2026-09-02",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-02",
@@ -4788,9 +4788,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-02-h3",
-      "surveyID": "ipsos-2026-09-02",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-09-02-h3",
+      "surveyID": "ipsos-pour-le-parisien-2026-09-02",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-02",
@@ -4813,9 +4813,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-02-h2",
-      "surveyID": "ipsos-2026-09-02",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-09-02-h2",
+      "surveyID": "ipsos-pour-le-parisien-2026-09-02",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-02",
@@ -4838,9 +4838,9 @@
       }
     },
     {
-      "id": "ipsos-2026-09-02-h1",
-      "surveyID": "ipsos-2026-09-02",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-09-02-h1",
+      "surveyID": "ipsos-pour-le-parisien-2026-09-02",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-02",
@@ -4864,9 +4864,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-09-01-h3",
-      "surveyID": "cluster-17-2026-09-01",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2026-09-01-h3",
+      "surveyID": "cluster17-pour-le-point-2026-09-01",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-01",
@@ -4891,9 +4891,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-09-01-h2",
-      "surveyID": "cluster-17-2026-09-01",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2026-09-01-h2",
+      "surveyID": "cluster17-pour-le-point-2026-09-01",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-01",
@@ -4917,9 +4917,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-09-01-h1",
-      "surveyID": "cluster-17-2026-09-01",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2026-09-01-h1",
+      "surveyID": "cluster17-pour-le-point-2026-09-01",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2026-08-31",
       "fieldworkEnd": "2026-09-01",
@@ -4943,9 +4943,9 @@
       }
     },
     {
-      "id": "elabe-2026-08-28-h6",
-      "surveyID": "elabe-2026-08-28",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28-h6",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-08-26",
       "fieldworkEnd": "2026-08-28",
@@ -4968,9 +4968,9 @@
       }
     },
     {
-      "id": "elabe-2026-08-28-h5",
-      "surveyID": "elabe-2026-08-28",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28-h5",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-08-26",
       "fieldworkEnd": "2026-08-28",
@@ -4994,9 +4994,9 @@
       }
     },
     {
-      "id": "elabe-2026-08-28-h4",
-      "surveyID": "elabe-2026-08-28",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28-h4",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-08-26",
       "fieldworkEnd": "2026-08-28",
@@ -5020,9 +5020,9 @@
       }
     },
     {
-      "id": "elabe-2026-08-28-h3",
-      "surveyID": "elabe-2026-08-28",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28-h3",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-08-26",
       "fieldworkEnd": "2026-08-28",
@@ -5046,9 +5046,9 @@
       }
     },
     {
-      "id": "elabe-2026-08-28-h2",
-      "surveyID": "elabe-2026-08-28",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28-h2",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-08-26",
       "fieldworkEnd": "2026-08-28",
@@ -5072,9 +5072,9 @@
       }
     },
     {
-      "id": "elabe-2026-08-28-h1",
-      "surveyID": "elabe-2026-08-28",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28-h1",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-08-28",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-08-26",
       "fieldworkEnd": "2026-08-28",
@@ -5098,9 +5098,9 @@
       }
     },
     {
-      "id": "ifop-2026-08-25-h7",
-      "surveyID": "ifop-2026-08-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25-h7",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-08-24",
       "fieldworkEnd": "2026-08-25",
@@ -5123,9 +5123,9 @@
       }
     },
     {
-      "id": "ifop-2026-08-25-h6",
-      "surveyID": "ifop-2026-08-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25-h6",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-08-24",
       "fieldworkEnd": "2026-08-25",
@@ -5146,9 +5146,9 @@
       }
     },
     {
-      "id": "ifop-2026-08-25-h5",
-      "surveyID": "ifop-2026-08-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25-h5",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-08-24",
       "fieldworkEnd": "2026-08-25",
@@ -5169,9 +5169,9 @@
       }
     },
     {
-      "id": "ifop-2026-08-25-h4",
-      "surveyID": "ifop-2026-08-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25-h4",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-08-24",
       "fieldworkEnd": "2026-08-25",
@@ -5192,9 +5192,9 @@
       }
     },
     {
-      "id": "ifop-2026-08-25-h3",
-      "surveyID": "ifop-2026-08-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25-h3",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-08-24",
       "fieldworkEnd": "2026-08-25",
@@ -5217,9 +5217,9 @@
       }
     },
     {
-      "id": "ifop-2026-08-25-h2",
-      "surveyID": "ifop-2026-08-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25-h2",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-08-24",
       "fieldworkEnd": "2026-08-25",
@@ -5242,9 +5242,9 @@
       }
     },
     {
-      "id": "ifop-2026-08-25-h1",
-      "surveyID": "ifop-2026-08-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25-h1",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-08-25",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-08-24",
       "fieldworkEnd": "2026-08-25",
@@ -5268,9 +5268,9 @@
       }
     },
     {
-      "id": "harris-2026-08-19-h5",
-      "surveyID": "harris-2026-08-19",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-08-19-h5",
+      "surveyID": "harris-pour-m6-et-rtl-2026-08-19",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-08-18",
       "fieldworkEnd": "2026-08-19",
@@ -5294,9 +5294,9 @@
       }
     },
     {
-      "id": "harris-2026-08-19-h4",
-      "surveyID": "harris-2026-08-19",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-08-19-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-08-19",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-08-18",
       "fieldworkEnd": "2026-08-19",
@@ -5319,9 +5319,9 @@
       }
     },
     {
-      "id": "harris-2026-08-19-h3",
-      "surveyID": "harris-2026-08-19",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-08-19-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-08-19",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-08-18",
       "fieldworkEnd": "2026-08-19",
@@ -5344,9 +5344,9 @@
       }
     },
     {
-      "id": "harris-2026-08-19-h2",
-      "surveyID": "harris-2026-08-19",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-08-19-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-08-19",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-08-18",
       "fieldworkEnd": "2026-08-19",
@@ -5369,9 +5369,9 @@
       }
     },
     {
-      "id": "harris-2026-08-19-h1",
-      "surveyID": "harris-2026-08-19",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-08-19-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-08-19",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-08-18",
       "fieldworkEnd": "2026-08-19",
@@ -5394,9 +5394,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-07-24-h2",
-      "surveyID": "cluster-17-2026-07-24",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-grand-continent-2026-07-24-h2",
+      "surveyID": "cluster17-pour-le-grand-continent-2026-07-24",
+      "pollster": "Cluster17 pour Le Grand Continent",
       "sponsor": null,
       "fieldworkStart": "2026-07-22",
       "fieldworkEnd": "2026-07-24",
@@ -5420,9 +5420,9 @@
       }
     },
     {
-      "id": "cluster-17-2026-07-24-h1",
-      "surveyID": "cluster-17-2026-07-24",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-grand-continent-2026-07-24-h1",
+      "surveyID": "cluster17-pour-le-grand-continent-2026-07-24",
+      "pollster": "Cluster17 pour Le Grand Continent",
       "sponsor": null,
       "fieldworkStart": "2026-07-22",
       "fieldworkEnd": "2026-07-24",
@@ -5446,9 +5446,9 @@
       }
     },
     {
-      "id": "verian-2026-07-10-h1",
-      "surveyID": "verian-2026-07-10",
-      "pollster": "Verian",
+      "id": "verian-pour-l-hemicycle-2026-07-10-h1",
+      "surveyID": "verian-pour-l-hemicycle-2026-07-10",
+      "pollster": "Verian pour L'Hémicycle",
       "sponsor": null,
       "fieldworkStart": "2026-07-08",
       "fieldworkEnd": "2026-07-10",
@@ -5469,9 +5469,9 @@
       }
     },
     {
-      "id": "elabe-2026-07-10-h6",
-      "surveyID": "elabe-2026-07-10",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10-h6",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-07-09",
       "fieldworkEnd": "2026-07-10",
@@ -5495,9 +5495,9 @@
       }
     },
     {
-      "id": "elabe-2026-07-10-h5",
-      "surveyID": "elabe-2026-07-10",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10-h5",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-07-09",
       "fieldworkEnd": "2026-07-10",
@@ -5521,9 +5521,9 @@
       }
     },
     {
-      "id": "elabe-2026-07-10-h4",
-      "surveyID": "elabe-2026-07-10",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10-h4",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-07-09",
       "fieldworkEnd": "2026-07-10",
@@ -5546,9 +5546,9 @@
       }
     },
     {
-      "id": "elabe-2026-07-10-h3",
-      "surveyID": "elabe-2026-07-10",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10-h3",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-07-09",
       "fieldworkEnd": "2026-07-10",
@@ -5571,9 +5571,9 @@
       }
     },
     {
-      "id": "elabe-2026-07-10-h2",
-      "surveyID": "elabe-2026-07-10",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10-h2",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-07-09",
       "fieldworkEnd": "2026-07-10",
@@ -5597,9 +5597,9 @@
       }
     },
     {
-      "id": "elabe-2026-07-10-h1",
-      "surveyID": "elabe-2026-07-10",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10-h1",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-07-10",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-07-09",
       "fieldworkEnd": "2026-07-10",
@@ -5623,9 +5623,9 @@
       }
     },
     {
-      "id": "opinionway-2026-07-09-h3",
-      "surveyID": "opinionway-2026-07-09",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-07-09-h3",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-07-09",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-07-08",
       "fieldworkEnd": "2026-07-09",
@@ -5647,9 +5647,9 @@
       }
     },
     {
-      "id": "opinionway-2026-07-09-h2",
-      "surveyID": "opinionway-2026-07-09",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-07-09-h2",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-07-09",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-07-08",
       "fieldworkEnd": "2026-07-09",
@@ -5671,9 +5671,9 @@
       }
     },
     {
-      "id": "opinionway-2026-07-09-h1",
-      "surveyID": "opinionway-2026-07-09",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-les-echos-et-radio-classique-2026-07-09-h1",
+      "surveyID": "opinionway-pour-les-echos-et-radio-classique-2026-07-09",
+      "pollster": "OpinionWay pour Les Échos et Radio Classique",
       "sponsor": null,
       "fieldworkStart": "2026-07-08",
       "fieldworkEnd": "2026-07-09",
@@ -5696,9 +5696,9 @@
       }
     },
     {
-      "id": "ifop-2026-07-08-h2",
-      "surveyID": "ifop-2026-07-08",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-et-le-figaro-2026-07-08-h2",
+      "surveyID": "ifop-pour-lci-et-le-figaro-2026-07-08",
+      "pollster": "Ifop pour LCI et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-07-07",
       "fieldworkEnd": "2026-07-08",
@@ -5721,9 +5721,9 @@
       }
     },
     {
-      "id": "ifop-2026-07-08-h1",
-      "surveyID": "ifop-2026-07-08",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-et-le-figaro-2026-07-08-h1",
+      "surveyID": "ifop-pour-lci-et-le-figaro-2026-07-08",
+      "pollster": "Ifop pour LCI et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-07-07",
       "fieldworkEnd": "2026-07-08",
@@ -5746,9 +5746,9 @@
       }
     },
     {
-      "id": "harris-2026-07-08-h5",
-      "surveyID": "harris-2026-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-07-08-h5",
+      "surveyID": "harris-pour-m6-et-rtl-2026-07-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-07-07",
       "fieldworkEnd": "2026-07-08",
@@ -5772,9 +5772,9 @@
       }
     },
     {
-      "id": "harris-2026-07-08-h4",
-      "surveyID": "harris-2026-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-07-08-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-07-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-07-07",
       "fieldworkEnd": "2026-07-08",
@@ -5797,9 +5797,9 @@
       }
     },
     {
-      "id": "harris-2026-07-08-h3",
-      "surveyID": "harris-2026-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-07-08-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-07-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-07-07",
       "fieldworkEnd": "2026-07-08",
@@ -5822,9 +5822,9 @@
       }
     },
     {
-      "id": "harris-2026-07-08-h2",
-      "surveyID": "harris-2026-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-07-08-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-07-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-07-07",
       "fieldworkEnd": "2026-07-08",
@@ -5847,9 +5847,9 @@
       }
     },
     {
-      "id": "harris-2026-07-08-h1",
-      "surveyID": "harris-2026-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-07-08-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-07-08",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-07-07",
       "fieldworkEnd": "2026-07-08",
@@ -5872,9 +5872,9 @@
       }
     },
     {
-      "id": "ifop-2026-06-24-h8",
-      "surveyID": "ifop-2026-06-24",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24-h8",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-06-22",
       "fieldworkEnd": "2026-06-24",
@@ -5898,9 +5898,9 @@
       }
     },
     {
-      "id": "ifop-2026-06-24-h7",
-      "surveyID": "ifop-2026-06-24",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24-h7",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-06-22",
       "fieldworkEnd": "2026-06-24",
@@ -5921,9 +5921,9 @@
       }
     },
     {
-      "id": "ifop-2026-06-24-h6",
-      "surveyID": "ifop-2026-06-24",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24-h6",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-06-22",
       "fieldworkEnd": "2026-06-24",
@@ -5944,9 +5944,9 @@
       }
     },
     {
-      "id": "ifop-2026-06-24-h5",
-      "surveyID": "ifop-2026-06-24",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24-h5",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-06-22",
       "fieldworkEnd": "2026-06-24",
@@ -5969,9 +5969,9 @@
       }
     },
     {
-      "id": "ifop-2026-06-24-h4",
-      "surveyID": "ifop-2026-06-24",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24-h4",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-06-22",
       "fieldworkEnd": "2026-06-24",
@@ -5994,9 +5994,9 @@
       }
     },
     {
-      "id": "ifop-2026-06-24-h3",
-      "surveyID": "ifop-2026-06-24",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24-h3",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-06-22",
       "fieldworkEnd": "2026-06-24",
@@ -6019,9 +6019,9 @@
       }
     },
     {
-      "id": "ifop-2026-06-24-h2",
-      "surveyID": "ifop-2026-06-24",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24-h2",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-06-22",
       "fieldworkEnd": "2026-06-24",
@@ -6044,9 +6044,9 @@
       }
     },
     {
-      "id": "ifop-2026-06-24-h1",
-      "surveyID": "ifop-2026-06-24",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24-h1",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-06-24",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-06-22",
       "fieldworkEnd": "2026-06-24",
@@ -6070,9 +6070,9 @@
       }
     },
     {
-      "id": "opinionway-2026-06-11-h3",
-      "surveyID": "opinionway-2026-06-11",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-le-journal-du-dimanche-2026-06-11-h3",
+      "surveyID": "opinionway-pour-le-journal-du-dimanche-2026-06-11",
+      "pollster": "OpinionWay pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-06-10",
       "fieldworkEnd": "2026-06-11",
@@ -6095,9 +6095,9 @@
       }
     },
     {
-      "id": "opinionway-2026-06-11-h2",
-      "surveyID": "opinionway-2026-06-11",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-le-journal-du-dimanche-2026-06-11-h2",
+      "surveyID": "opinionway-pour-le-journal-du-dimanche-2026-06-11",
+      "pollster": "OpinionWay pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-06-10",
       "fieldworkEnd": "2026-06-11",
@@ -6120,9 +6120,9 @@
       }
     },
     {
-      "id": "opinionway-2026-06-11-h1",
-      "surveyID": "opinionway-2026-06-11",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-le-journal-du-dimanche-2026-06-11-h1",
+      "surveyID": "opinionway-pour-le-journal-du-dimanche-2026-06-11",
+      "pollster": "OpinionWay pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-06-10",
       "fieldworkEnd": "2026-06-11",
@@ -6143,9 +6143,9 @@
       }
     },
     {
-      "id": "ipsos-2026-05-28-h8",
-      "surveyID": "ipsos-2026-05-28",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-05-28-h8",
+      "surveyID": "ipsos-pour-le-parisien-2026-05-28",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-05-27",
       "fieldworkEnd": "2026-05-28",
@@ -6168,9 +6168,9 @@
       }
     },
     {
-      "id": "ipsos-2026-05-28-h7",
-      "surveyID": "ipsos-2026-05-28",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-05-28-h7",
+      "surveyID": "ipsos-pour-le-parisien-2026-05-28",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-05-27",
       "fieldworkEnd": "2026-05-28",
@@ -6193,9 +6193,9 @@
       }
     },
     {
-      "id": "ipsos-2026-05-28-h6",
-      "surveyID": "ipsos-2026-05-28",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-05-28-h6",
+      "surveyID": "ipsos-pour-le-parisien-2026-05-28",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-05-27",
       "fieldworkEnd": "2026-05-28",
@@ -6218,9 +6218,9 @@
       }
     },
     {
-      "id": "ipsos-2026-05-28-h5",
-      "surveyID": "ipsos-2026-05-28",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-05-28-h5",
+      "surveyID": "ipsos-pour-le-parisien-2026-05-28",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-05-27",
       "fieldworkEnd": "2026-05-28",
@@ -6243,9 +6243,9 @@
       }
     },
     {
-      "id": "ipsos-2026-05-28-h4",
-      "surveyID": "ipsos-2026-05-28",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-05-28-h4",
+      "surveyID": "ipsos-pour-le-parisien-2026-05-28",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-05-27",
       "fieldworkEnd": "2026-05-28",
@@ -6269,9 +6269,9 @@
       }
     },
     {
-      "id": "ipsos-2026-05-28-h3",
-      "surveyID": "ipsos-2026-05-28",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-05-28-h3",
+      "surveyID": "ipsos-pour-le-parisien-2026-05-28",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-05-27",
       "fieldworkEnd": "2026-05-28",
@@ -6295,9 +6295,9 @@
       }
     },
     {
-      "id": "ipsos-2026-05-28-h2",
-      "surveyID": "ipsos-2026-05-28",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-05-28-h2",
+      "surveyID": "ipsos-pour-le-parisien-2026-05-28",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-05-27",
       "fieldworkEnd": "2026-05-28",
@@ -6321,9 +6321,9 @@
       }
     },
     {
-      "id": "ipsos-2026-05-28-h1",
-      "surveyID": "ipsos-2026-05-28",
-      "pollster": "Ipsos",
+      "id": "ipsos-pour-le-parisien-2026-05-28-h1",
+      "surveyID": "ipsos-pour-le-parisien-2026-05-28",
+      "pollster": "Ipsos pour Le Parisien",
       "sponsor": null,
       "fieldworkStart": "2026-05-27",
       "fieldworkEnd": "2026-05-28",
@@ -6347,9 +6347,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h9",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h9",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6372,9 +6372,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h8",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h8",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6398,9 +6398,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h7",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h7",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6423,9 +6423,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h6",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h6",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6448,9 +6448,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h5",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h5",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6474,9 +6474,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h4",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h4",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6500,9 +6500,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h3",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h3",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6526,9 +6526,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h2",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h2",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6552,9 +6552,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h11",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h11",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6575,9 +6575,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h10",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h10",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6598,9 +6598,9 @@
       }
     },
     {
-      "id": "ifop-2026-05-28-h1",
-      "surveyID": "ifop-2026-05-28",
-      "pollster": "Ifop",
+      "id": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28-h1",
+      "surveyID": "ifop-pour-lci-le-figaro-et-sud-radio-2026-05-28",
+      "pollster": "Ifop pour LCI, Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2026-05-26",
       "fieldworkEnd": "2026-05-28",
@@ -6624,9 +6624,9 @@
       }
     },
     {
-      "id": "harris-2026-05-27-h5",
-      "surveyID": "harris-2026-05-27",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-05-27-h5",
+      "surveyID": "harris-pour-m6-et-rtl-2026-05-27",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-05-25",
       "fieldworkEnd": "2026-05-27",
@@ -6650,9 +6650,9 @@
       }
     },
     {
-      "id": "harris-2026-05-27-h4",
-      "surveyID": "harris-2026-05-27",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-05-27-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-05-27",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-05-25",
       "fieldworkEnd": "2026-05-27",
@@ -6675,9 +6675,9 @@
       }
     },
     {
-      "id": "harris-2026-05-27-h3",
-      "surveyID": "harris-2026-05-27",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-05-27-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-05-27",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-05-25",
       "fieldworkEnd": "2026-05-27",
@@ -6700,9 +6700,9 @@
       }
     },
     {
-      "id": "harris-2026-05-27-h2",
-      "surveyID": "harris-2026-05-27",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-05-27-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-05-27",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-05-25",
       "fieldworkEnd": "2026-05-27",
@@ -6725,9 +6725,9 @@
       }
     },
     {
-      "id": "harris-2026-05-27-h1",
-      "surveyID": "harris-2026-05-27",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-05-27-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-05-27",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-05-25",
       "fieldworkEnd": "2026-05-27",
@@ -6750,9 +6750,9 @@
       }
     },
     {
-      "id": "odoxa-2026-05-21-h1",
-      "surveyID": "odoxa-2026-05-21",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-public-senat-et-la-presse-regionale-2026-05-21-h1",
+      "surveyID": "odoxa-pour-public-senat-et-la-presse-regionale-2026-05-21",
+      "pollster": "Odoxa pour Public Sénat et la presse régionale",
       "sponsor": null,
       "fieldworkStart": "2026-05-20",
       "fieldworkEnd": "2026-05-21",
@@ -6775,9 +6775,9 @@
       }
     },
     {
-      "id": "harris-2026-04-30-h4",
-      "surveyID": "harris-2026-04-30",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-04-30-h4",
+      "surveyID": "harris-pour-m6-et-rtl-2026-04-30",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-04-28",
       "fieldworkEnd": "2026-04-30",
@@ -6800,9 +6800,9 @@
       }
     },
     {
-      "id": "harris-2026-04-30-h3",
-      "surveyID": "harris-2026-04-30",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-04-30-h3",
+      "surveyID": "harris-pour-m6-et-rtl-2026-04-30",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-04-28",
       "fieldworkEnd": "2026-04-30",
@@ -6825,9 +6825,9 @@
       }
     },
     {
-      "id": "harris-2026-04-30-h2",
-      "surveyID": "harris-2026-04-30",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-04-30-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-04-30",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-04-28",
       "fieldworkEnd": "2026-04-30",
@@ -6850,9 +6850,9 @@
       }
     },
     {
-      "id": "harris-2026-04-30-h1",
-      "surveyID": "harris-2026-04-30",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-04-30-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-04-30",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-04-28",
       "fieldworkEnd": "2026-04-30",
@@ -6875,9 +6875,9 @@
       }
     },
     {
-      "id": "elabe-2026-03-27-h6",
-      "surveyID": "elabe-2026-03-27",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27-h6",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-03-25",
       "fieldworkEnd": "2026-03-27",
@@ -6901,9 +6901,9 @@
       }
     },
     {
-      "id": "elabe-2026-03-27-h5",
-      "surveyID": "elabe-2026-03-27",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27-h5",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-03-25",
       "fieldworkEnd": "2026-03-27",
@@ -6927,9 +6927,9 @@
       }
     },
     {
-      "id": "elabe-2026-03-27-h4",
-      "surveyID": "elabe-2026-03-27",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27-h4",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-03-25",
       "fieldworkEnd": "2026-03-27",
@@ -6953,9 +6953,9 @@
       }
     },
     {
-      "id": "elabe-2026-03-27-h3",
-      "surveyID": "elabe-2026-03-27",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27-h3",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-03-25",
       "fieldworkEnd": "2026-03-27",
@@ -6978,9 +6978,9 @@
       }
     },
     {
-      "id": "elabe-2026-03-27-h2",
-      "surveyID": "elabe-2026-03-27",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27-h2",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-03-25",
       "fieldworkEnd": "2026-03-27",
@@ -7004,9 +7004,9 @@
       }
     },
     {
-      "id": "elabe-2026-03-27-h1",
-      "surveyID": "elabe-2026-03-27",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27-h1",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2026-03-27",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2026-03-25",
       "fieldworkEnd": "2026-03-27",
@@ -7030,9 +7030,9 @@
       }
     },
     {
-      "id": "odoxa-2026-03-26-h2",
-      "surveyID": "odoxa-2026-03-26",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-public-senat-et-la-presse-regionale-2026-03-26-h2",
+      "surveyID": "odoxa-pour-public-senat-et-la-presse-regionale-2026-03-26",
+      "pollster": "Odoxa pour Public Sénat et la presse régionale",
       "sponsor": null,
       "fieldworkStart": "2026-03-25",
       "fieldworkEnd": "2026-03-26",
@@ -7054,9 +7054,9 @@
       }
     },
     {
-      "id": "odoxa-2026-03-26-h1",
-      "surveyID": "odoxa-2026-03-26",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-public-senat-et-la-presse-regionale-2026-03-26-h1",
+      "surveyID": "odoxa-pour-public-senat-et-la-presse-regionale-2026-03-26",
+      "pollster": "Odoxa pour Public Sénat et la presse régionale",
       "sponsor": null,
       "fieldworkStart": "2026-03-25",
       "fieldworkEnd": "2026-03-26",
@@ -7079,9 +7079,9 @@
       }
     },
     {
-      "id": "harris-2026-03-22-h2",
-      "surveyID": "harris-2026-03-22",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-03-22-h2",
+      "surveyID": "harris-pour-m6-et-rtl-2026-03-22",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-03-22",
       "fieldworkEnd": "2026-03-22",
@@ -7104,9 +7104,9 @@
       }
     },
     {
-      "id": "harris-2026-03-22-h1",
-      "surveyID": "harris-2026-03-22",
-      "pollster": "Harris",
+      "id": "harris-pour-m6-et-rtl-2026-03-22-h1",
+      "surveyID": "harris-pour-m6-et-rtl-2026-03-22",
+      "pollster": "Harris pour M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2026-03-22",
       "fieldworkEnd": "2026-03-22",
@@ -7129,9 +7129,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h9",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h9",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7154,9 +7154,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h8",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h8",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7178,9 +7178,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h7",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h7",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7202,9 +7202,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h6",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h6",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7228,9 +7228,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h5",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h5",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7254,9 +7254,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h4",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h4",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7280,9 +7280,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h3",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h3",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7306,9 +7306,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h2",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h2",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7332,9 +7332,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h10",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h10",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7357,9 +7357,9 @@
       }
     },
     {
-      "id": "ifop-2026-02-27-h1",
-      "surveyID": "ifop-2026-02-27",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-2026-02-27-h1",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-2026-02-27",
+      "pollster": "Ifop pour Sud Radio et Le Figaro",
       "sponsor": null,
       "fieldworkStart": "2026-02-26",
       "fieldworkEnd": "2026-02-27",
@@ -7383,9 +7383,9 @@
       }
     },
     {
-      "id": "verian-2025-11-20-h1",
-      "surveyID": "verian-2025-11-20",
-      "pollster": "Verian",
+      "id": "verian-pour-l-hemicycle-2025-11-20-h1",
+      "surveyID": "verian-pour-l-hemicycle-2025-11-20",
+      "pollster": "Verian pour L'Hémicycle",
       "sponsor": null,
       "fieldworkStart": "2025-11-18",
       "fieldworkEnd": "2025-11-20",
@@ -7407,9 +7407,9 @@
       }
     },
     {
-      "id": "odoxa-2025-11-20-h2",
-      "surveyID": "odoxa-2025-11-20",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-public-senat-et-la-presse-regionale-2025-11-20-h2",
+      "surveyID": "odoxa-pour-public-senat-et-la-presse-regionale-2025-11-20",
+      "pollster": "Odoxa pour Public Sénat et la presse régionale",
       "sponsor": null,
       "fieldworkStart": "2025-11-19",
       "fieldworkEnd": "2025-11-20",
@@ -7432,9 +7432,9 @@
       }
     },
     {
-      "id": "odoxa-2025-11-20-h1",
-      "surveyID": "odoxa-2025-11-20",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-public-senat-et-la-presse-regionale-2025-11-20-h1",
+      "surveyID": "odoxa-pour-public-senat-et-la-presse-regionale-2025-11-20",
+      "pollster": "Odoxa pour Public Sénat et la presse régionale",
       "sponsor": null,
       "fieldworkStart": "2025-11-19",
       "fieldworkEnd": "2025-11-20",
@@ -7457,9 +7457,9 @@
       }
     },
     {
-      "id": "elabe-2025-10-31-h5",
-      "surveyID": "elabe-2025-10-31",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31-h5",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-10-30",
       "fieldworkEnd": "2025-10-31",
@@ -7483,9 +7483,9 @@
       }
     },
     {
-      "id": "elabe-2025-10-31-h4",
-      "surveyID": "elabe-2025-10-31",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31-h4",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-10-30",
       "fieldworkEnd": "2025-10-31",
@@ -7509,9 +7509,9 @@
       }
     },
     {
-      "id": "elabe-2025-10-31-h3",
-      "surveyID": "elabe-2025-10-31",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31-h3",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-10-30",
       "fieldworkEnd": "2025-10-31",
@@ -7535,9 +7535,9 @@
       }
     },
     {
-      "id": "elabe-2025-10-31-h2",
-      "surveyID": "elabe-2025-10-31",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31-h2",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-10-30",
       "fieldworkEnd": "2025-10-31",
@@ -7561,9 +7561,9 @@
       }
     },
     {
-      "id": "elabe-2025-10-31-h1",
-      "surveyID": "elabe-2025-10-31",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31-h1",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-10-31",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-10-30",
       "fieldworkEnd": "2025-10-31",
@@ -7587,9 +7587,9 @@
       }
     },
     {
-      "id": "harris-2025-10-07-h4",
-      "surveyID": "harris-2025-10-07",
-      "pollster": "Harris",
+      "id": "harris-pour-rtl-2025-10-07-h4",
+      "surveyID": "harris-pour-rtl-2025-10-07",
+      "pollster": "Harris pour RTL",
       "sponsor": null,
       "fieldworkStart": "2025-10-07",
       "fieldworkEnd": "2025-10-07",
@@ -7612,9 +7612,9 @@
       }
     },
     {
-      "id": "harris-2025-10-07-h3",
-      "surveyID": "harris-2025-10-07",
-      "pollster": "Harris",
+      "id": "harris-pour-rtl-2025-10-07-h3",
+      "surveyID": "harris-pour-rtl-2025-10-07",
+      "pollster": "Harris pour RTL",
       "sponsor": null,
       "fieldworkStart": "2025-10-07",
       "fieldworkEnd": "2025-10-07",
@@ -7637,9 +7637,9 @@
       }
     },
     {
-      "id": "harris-2025-10-07-h2",
-      "surveyID": "harris-2025-10-07",
-      "pollster": "Harris",
+      "id": "harris-pour-rtl-2025-10-07-h2",
+      "surveyID": "harris-pour-rtl-2025-10-07",
+      "pollster": "Harris pour RTL",
       "sponsor": null,
       "fieldworkStart": "2025-10-07",
       "fieldworkEnd": "2025-10-07",
@@ -7662,9 +7662,9 @@
       }
     },
     {
-      "id": "harris-2025-10-07-h1",
-      "surveyID": "harris-2025-10-07",
-      "pollster": "Harris",
+      "id": "harris-pour-rtl-2025-10-07-h1",
+      "surveyID": "harris-pour-rtl-2025-10-07",
+      "pollster": "Harris pour RTL",
       "sponsor": null,
       "fieldworkStart": "2025-10-07",
       "fieldworkEnd": "2025-10-07",
@@ -7687,9 +7687,9 @@
       }
     },
     {
-      "id": "cluster-17-2025-10-01-h4",
-      "surveyID": "cluster-17-2025-10-01",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2025-10-01-h4",
+      "surveyID": "cluster17-pour-le-point-2025-10-01",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2025-09-30",
       "fieldworkEnd": "2025-10-01",
@@ -7711,9 +7711,9 @@
       }
     },
     {
-      "id": "cluster-17-2025-10-01-h3",
-      "surveyID": "cluster-17-2025-10-01",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2025-10-01-h3",
+      "surveyID": "cluster17-pour-le-point-2025-10-01",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2025-09-30",
       "fieldworkEnd": "2025-10-01",
@@ -7735,9 +7735,9 @@
       }
     },
     {
-      "id": "cluster-17-2025-10-01-h2",
-      "surveyID": "cluster-17-2025-10-01",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2025-10-01-h2",
+      "surveyID": "cluster17-pour-le-point-2025-10-01",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2025-09-30",
       "fieldworkEnd": "2025-10-01",
@@ -7759,9 +7759,9 @@
       }
     },
     {
-      "id": "cluster-17-2025-10-01-h1",
-      "surveyID": "cluster-17-2025-10-01",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-le-point-2025-10-01-h1",
+      "surveyID": "cluster17-pour-le-point-2025-10-01",
+      "pollster": "Cluster17 pour Le Point",
       "sponsor": null,
       "fieldworkStart": "2025-09-30",
       "fieldworkEnd": "2025-10-01",
@@ -7783,9 +7783,9 @@
       }
     },
     {
-      "id": "ifop-2025-09-25-h6",
-      "surveyID": "ifop-2025-09-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-l-opinion-et-sud-radio-2025-09-25-h6",
+      "surveyID": "ifop-pour-l-opinion-et-sud-radio-2025-09-25",
+      "pollster": "Ifop pour L'Opinion et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2025-09-24",
       "fieldworkEnd": "2025-09-25",
@@ -7808,9 +7808,9 @@
       }
     },
     {
-      "id": "ifop-2025-09-25-h5",
-      "surveyID": "ifop-2025-09-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-l-opinion-et-sud-radio-2025-09-25-h5",
+      "surveyID": "ifop-pour-l-opinion-et-sud-radio-2025-09-25",
+      "pollster": "Ifop pour L'Opinion et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2025-09-24",
       "fieldworkEnd": "2025-09-25",
@@ -7833,9 +7833,9 @@
       }
     },
     {
-      "id": "ifop-2025-09-25-h4",
-      "surveyID": "ifop-2025-09-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-l-opinion-et-sud-radio-2025-09-25-h4",
+      "surveyID": "ifop-pour-l-opinion-et-sud-radio-2025-09-25",
+      "pollster": "Ifop pour L'Opinion et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2025-09-24",
       "fieldworkEnd": "2025-09-25",
@@ -7858,9 +7858,9 @@
       }
     },
     {
-      "id": "ifop-2025-09-25-h3",
-      "surveyID": "ifop-2025-09-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-l-opinion-et-sud-radio-2025-09-25-h3",
+      "surveyID": "ifop-pour-l-opinion-et-sud-radio-2025-09-25",
+      "pollster": "Ifop pour L'Opinion et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2025-09-24",
       "fieldworkEnd": "2025-09-25",
@@ -7883,9 +7883,9 @@
       }
     },
     {
-      "id": "ifop-2025-09-25-h2",
-      "surveyID": "ifop-2025-09-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-l-opinion-et-sud-radio-2025-09-25-h2",
+      "surveyID": "ifop-pour-l-opinion-et-sud-radio-2025-09-25",
+      "pollster": "Ifop pour L'Opinion et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2025-09-24",
       "fieldworkEnd": "2025-09-25",
@@ -7908,9 +7908,9 @@
       }
     },
     {
-      "id": "ifop-2025-09-25-h1",
-      "surveyID": "ifop-2025-09-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-l-opinion-et-sud-radio-2025-09-25-h1",
+      "surveyID": "ifop-pour-l-opinion-et-sud-radio-2025-09-25",
+      "pollster": "Ifop pour L'Opinion et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2025-09-24",
       "fieldworkEnd": "2025-09-25",
@@ -7933,9 +7933,9 @@
       }
     },
     {
-      "id": "ifop-2025-05-20-h2",
-      "surveyID": "ifop-2025-05-20",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-et-sud-radio-2025-05-20-h2",
+      "surveyID": "ifop-pour-le-figaro-et-sud-radio-2025-05-20",
+      "pollster": "Ifop pour Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2025-05-19",
       "fieldworkEnd": "2025-05-20",
@@ -7958,9 +7958,9 @@
       }
     },
     {
-      "id": "ifop-2025-05-20-h1",
-      "surveyID": "ifop-2025-05-20",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-et-sud-radio-2025-05-20-h1",
+      "surveyID": "ifop-pour-le-figaro-et-sud-radio-2025-05-20",
+      "pollster": "Ifop pour Le Figaro et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2025-05-19",
       "fieldworkEnd": "2025-05-20",
@@ -7983,9 +7983,9 @@
       }
     },
     {
-      "id": "harris-2025-05-19-h4",
-      "surveyID": "harris-2025-05-19",
-      "pollster": "Harris",
+      "id": "harris-pour-lci-2025-05-19-h4",
+      "surveyID": "harris-pour-lci-2025-05-19",
+      "pollster": "Harris pour LCI",
       "sponsor": null,
       "fieldworkStart": "2025-05-19",
       "fieldworkEnd": "2025-05-19",
@@ -8007,9 +8007,9 @@
       }
     },
     {
-      "id": "harris-2025-05-19-h3",
-      "surveyID": "harris-2025-05-19",
-      "pollster": "Harris",
+      "id": "harris-pour-lci-2025-05-19-h3",
+      "surveyID": "harris-pour-lci-2025-05-19",
+      "pollster": "Harris pour LCI",
       "sponsor": null,
       "fieldworkStart": "2025-05-19",
       "fieldworkEnd": "2025-05-19",
@@ -8031,9 +8031,9 @@
       }
     },
     {
-      "id": "harris-2025-05-19-h2",
-      "surveyID": "harris-2025-05-19",
-      "pollster": "Harris",
+      "id": "harris-pour-lci-2025-05-19-h2",
+      "surveyID": "harris-pour-lci-2025-05-19",
+      "pollster": "Harris pour LCI",
       "sponsor": null,
       "fieldworkStart": "2025-05-19",
       "fieldworkEnd": "2025-05-19",
@@ -8055,9 +8055,9 @@
       }
     },
     {
-      "id": "harris-2025-05-19-h1",
-      "surveyID": "harris-2025-05-19",
-      "pollster": "Harris",
+      "id": "harris-pour-lci-2025-05-19-h1",
+      "surveyID": "harris-pour-lci-2025-05-19",
+      "pollster": "Harris pour LCI",
       "sponsor": null,
       "fieldworkStart": "2025-05-19",
       "fieldworkEnd": "2025-05-19",
@@ -8079,9 +8079,9 @@
       }
     },
     {
-      "id": "ifop-2025-04-30-h2",
-      "surveyID": "ifop-2025-04-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-hexagone-2025-04-30-h2",
+      "surveyID": "ifop-pour-hexagone-2025-04-30",
+      "pollster": "Ifop pour Hexagone",
       "sponsor": null,
       "fieldworkStart": "2025-04-29",
       "fieldworkEnd": "2025-04-30",
@@ -8105,9 +8105,9 @@
       }
     },
     {
-      "id": "ifop-2025-04-30-h1",
-      "surveyID": "ifop-2025-04-30",
-      "pollster": "Ifop",
+      "id": "ifop-pour-hexagone-2025-04-30-h1",
+      "surveyID": "ifop-pour-hexagone-2025-04-30",
+      "pollster": "Ifop pour Hexagone",
       "sponsor": null,
       "fieldworkStart": "2025-04-29",
       "fieldworkEnd": "2025-04-30",
@@ -8131,9 +8131,9 @@
       }
     },
     {
-      "id": "harris-2025-04-25-h3",
-      "surveyID": "harris-2025-04-25",
-      "pollster": "Harris",
+      "id": "harris-pour-regards-2025-04-25-h3",
+      "surveyID": "harris-pour-regards-2025-04-25",
+      "pollster": "Harris pour Regards",
       "sponsor": null,
       "fieldworkStart": "2025-04-24",
       "fieldworkEnd": "2025-04-25",
@@ -8154,9 +8154,9 @@
       }
     },
     {
-      "id": "harris-2025-04-25-h2",
-      "surveyID": "harris-2025-04-25",
-      "pollster": "Harris",
+      "id": "harris-pour-regards-2025-04-25-h2",
+      "surveyID": "harris-pour-regards-2025-04-25",
+      "pollster": "Harris pour Regards",
       "sponsor": null,
       "fieldworkStart": "2025-04-24",
       "fieldworkEnd": "2025-04-25",
@@ -8177,9 +8177,9 @@
       }
     },
     {
-      "id": "harris-2025-04-25-h1",
-      "surveyID": "harris-2025-04-25",
-      "pollster": "Harris",
+      "id": "harris-pour-regards-2025-04-25-h1",
+      "surveyID": "harris-pour-regards-2025-04-25",
+      "pollster": "Harris pour Regards",
       "sponsor": null,
       "fieldworkStart": "2025-04-24",
       "fieldworkEnd": "2025-04-25",
@@ -8199,9 +8199,9 @@
       }
     },
     {
-      "id": "odoxa-2025-04-24-h2",
-      "surveyID": "odoxa-2025-04-24",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-public-senat-et-la-presse-regionale-2025-04-24-h2",
+      "surveyID": "odoxa-pour-public-senat-et-la-presse-regionale-2025-04-24",
+      "pollster": "Odoxa pour Public Sénat et la presse régionale",
       "sponsor": null,
       "fieldworkStart": "2025-04-23",
       "fieldworkEnd": "2025-04-24",
@@ -8225,9 +8225,9 @@
       }
     },
     {
-      "id": "odoxa-2025-04-24-h1",
-      "surveyID": "odoxa-2025-04-24",
-      "pollster": "Odoxa",
+      "id": "odoxa-pour-public-senat-et-la-presse-regionale-2025-04-24-h1",
+      "surveyID": "odoxa-pour-public-senat-et-la-presse-regionale-2025-04-24",
+      "pollster": "Odoxa pour Public Sénat et la presse régionale",
       "sponsor": null,
       "fieldworkStart": "2025-04-23",
       "fieldworkEnd": "2025-04-24",
@@ -8251,9 +8251,9 @@
       }
     },
     {
-      "id": "ifop-2025-04-18-h6",
-      "surveyID": "ifop-2025-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-hexagone-2025-04-18-h6",
+      "surveyID": "ifop-pour-hexagone-2025-04-18",
+      "pollster": "Ifop pour Hexagone",
       "sponsor": null,
       "fieldworkStart": "2025-04-11",
       "fieldworkEnd": "2025-04-18",
@@ -8274,9 +8274,9 @@
       }
     },
     {
-      "id": "ifop-2025-04-18-h5",
-      "surveyID": "ifop-2025-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-hexagone-2025-04-18-h5",
+      "surveyID": "ifop-pour-hexagone-2025-04-18",
+      "pollster": "Ifop pour Hexagone",
       "sponsor": null,
       "fieldworkStart": "2025-04-11",
       "fieldworkEnd": "2025-04-18",
@@ -8297,9 +8297,9 @@
       }
     },
     {
-      "id": "ifop-2025-04-18-h4",
-      "surveyID": "ifop-2025-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-hexagone-2025-04-18-h4",
+      "surveyID": "ifop-pour-hexagone-2025-04-18",
+      "pollster": "Ifop pour Hexagone",
       "sponsor": null,
       "fieldworkStart": "2025-04-11",
       "fieldworkEnd": "2025-04-18",
@@ -8323,9 +8323,9 @@
       }
     },
     {
-      "id": "ifop-2025-04-18-h3",
-      "surveyID": "ifop-2025-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-hexagone-2025-04-18-h3",
+      "surveyID": "ifop-pour-hexagone-2025-04-18",
+      "pollster": "Ifop pour Hexagone",
       "sponsor": null,
       "fieldworkStart": "2025-04-11",
       "fieldworkEnd": "2025-04-18",
@@ -8349,9 +8349,9 @@
       }
     },
     {
-      "id": "ifop-2025-04-18-h2",
-      "surveyID": "ifop-2025-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-hexagone-2025-04-18-h2",
+      "surveyID": "ifop-pour-hexagone-2025-04-18",
+      "pollster": "Ifop pour Hexagone",
       "sponsor": null,
       "fieldworkStart": "2025-04-11",
       "fieldworkEnd": "2025-04-18",
@@ -8375,9 +8375,9 @@
       }
     },
     {
-      "id": "ifop-2025-04-18-h1",
-      "surveyID": "ifop-2025-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-hexagone-2025-04-18-h1",
+      "surveyID": "ifop-pour-hexagone-2025-04-18",
+      "pollster": "Ifop pour Hexagone",
       "sponsor": null,
       "fieldworkStart": "2025-04-11",
       "fieldworkEnd": "2025-04-18",
@@ -8403,9 +8403,9 @@
       }
     },
     {
-      "id": "elabe-2025-04-04-h6",
-      "surveyID": "elabe-2025-04-04",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04-h6",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-04-02",
       "fieldworkEnd": "2025-04-04",
@@ -8429,9 +8429,9 @@
       }
     },
     {
-      "id": "elabe-2025-04-04-h5",
-      "surveyID": "elabe-2025-04-04",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04-h5",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-04-02",
       "fieldworkEnd": "2025-04-04",
@@ -8455,9 +8455,9 @@
       }
     },
     {
-      "id": "elabe-2025-04-04-h4",
-      "surveyID": "elabe-2025-04-04",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04-h4",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-04-02",
       "fieldworkEnd": "2025-04-04",
@@ -8481,9 +8481,9 @@
       }
     },
     {
-      "id": "elabe-2025-04-04-h3",
-      "surveyID": "elabe-2025-04-04",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04-h3",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-04-02",
       "fieldworkEnd": "2025-04-04",
@@ -8507,9 +8507,9 @@
       }
     },
     {
-      "id": "elabe-2025-04-04-h2",
-      "surveyID": "elabe-2025-04-04",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04-h2",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-04-02",
       "fieldworkEnd": "2025-04-04",
@@ -8534,9 +8534,9 @@
       }
     },
     {
-      "id": "elabe-2025-04-04-h1",
-      "surveyID": "elabe-2025-04-04",
-      "pollster": "Elabe",
+      "id": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04-h1",
+      "surveyID": "elabe-pour-bfm-tv-et-la-tribune-dimanche-2025-04-04",
+      "pollster": "Elabe pour BFM TV et La Tribune Dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-04-02",
       "fieldworkEnd": "2025-04-04",
@@ -8561,9 +8561,9 @@
       }
     },
     {
-      "id": "harris-2025-03-31-h2",
-      "surveyID": "harris-2025-03-31",
-      "pollster": "Harris",
+      "id": "harris-pour-rtl-2025-03-31-h2",
+      "surveyID": "harris-pour-rtl-2025-03-31",
+      "pollster": "Harris pour RTL",
       "sponsor": null,
       "fieldworkStart": "2025-03-31",
       "fieldworkEnd": "2025-03-31",
@@ -8587,9 +8587,9 @@
       }
     },
     {
-      "id": "harris-2025-03-31-h1",
-      "surveyID": "harris-2025-03-31",
-      "pollster": "Harris",
+      "id": "harris-pour-rtl-2025-03-31-h1",
+      "surveyID": "harris-pour-rtl-2025-03-31",
+      "pollster": "Harris pour RTL",
       "sponsor": null,
       "fieldworkStart": "2025-03-31",
       "fieldworkEnd": "2025-03-31",
@@ -8613,9 +8613,9 @@
       }
     },
     {
-      "id": "ifop-2025-03-26-h4",
-      "surveyID": "ifop-2025-03-26",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-journal-du-dimanche-2025-03-26-h4",
+      "surveyID": "ifop-pour-le-journal-du-dimanche-2025-03-26",
+      "pollster": "Ifop pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-03-21",
       "fieldworkEnd": "2025-03-26",
@@ -8639,9 +8639,9 @@
       }
     },
     {
-      "id": "ifop-2025-03-26-h3",
-      "surveyID": "ifop-2025-03-26",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-journal-du-dimanche-2025-03-26-h3",
+      "surveyID": "ifop-pour-le-journal-du-dimanche-2025-03-26",
+      "pollster": "Ifop pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-03-21",
       "fieldworkEnd": "2025-03-26",
@@ -8665,9 +8665,9 @@
       }
     },
     {
-      "id": "ifop-2025-03-26-h2",
-      "surveyID": "ifop-2025-03-26",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-journal-du-dimanche-2025-03-26-h2",
+      "surveyID": "ifop-pour-le-journal-du-dimanche-2025-03-26",
+      "pollster": "Ifop pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-03-21",
       "fieldworkEnd": "2025-03-26",
@@ -8691,9 +8691,9 @@
       }
     },
     {
-      "id": "ifop-2025-03-26-h1",
-      "surveyID": "ifop-2025-03-26",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-journal-du-dimanche-2025-03-26-h1",
+      "surveyID": "ifop-pour-le-journal-du-dimanche-2025-03-26",
+      "pollster": "Ifop pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2025-03-21",
       "fieldworkEnd": "2025-03-26",
@@ -8717,9 +8717,9 @@
       }
     },
     {
-      "id": "ifop-2024-12-09-h4",
-      "surveyID": "ifop-2024-12-09",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-12-09-h4",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-12-09",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-12-06",
       "fieldworkEnd": "2024-12-09",
@@ -8744,9 +8744,9 @@
       }
     },
     {
-      "id": "ifop-2024-12-09-h3",
-      "surveyID": "ifop-2024-12-09",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-12-09-h3",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-12-09",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-12-06",
       "fieldworkEnd": "2024-12-09",
@@ -8771,9 +8771,9 @@
       }
     },
     {
-      "id": "ifop-2024-12-09-h2",
-      "surveyID": "ifop-2024-12-09",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-12-09-h2",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-12-09",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-12-06",
       "fieldworkEnd": "2024-12-09",
@@ -8798,9 +8798,9 @@
       }
     },
     {
-      "id": "ifop-2024-12-09-h1",
-      "surveyID": "ifop-2024-12-09",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-12-09-h1",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-12-09",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-12-06",
       "fieldworkEnd": "2024-12-09",
@@ -8825,9 +8825,9 @@
       }
     },
     {
-      "id": "opinionway-2024-09-12-h6",
-      "surveyID": "opinionway-2024-09-12",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-pollitics-2024-09-12-h6",
+      "surveyID": "opinionway-pour-pollitics-2024-09-12",
+      "pollster": "OpinionWay pour POLLitics",
       "sponsor": null,
       "fieldworkStart": "2024-09-11",
       "fieldworkEnd": "2024-09-12",
@@ -8850,9 +8850,9 @@
       }
     },
     {
-      "id": "opinionway-2024-09-12-h5",
-      "surveyID": "opinionway-2024-09-12",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-pollitics-2024-09-12-h5",
+      "surveyID": "opinionway-pour-pollitics-2024-09-12",
+      "pollster": "OpinionWay pour POLLitics",
       "sponsor": null,
       "fieldworkStart": "2024-09-11",
       "fieldworkEnd": "2024-09-12",
@@ -8875,9 +8875,9 @@
       }
     },
     {
-      "id": "opinionway-2024-09-12-h4",
-      "surveyID": "opinionway-2024-09-12",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-pollitics-2024-09-12-h4",
+      "surveyID": "opinionway-pour-pollitics-2024-09-12",
+      "pollster": "OpinionWay pour POLLitics",
       "sponsor": null,
       "fieldworkStart": "2024-09-11",
       "fieldworkEnd": "2024-09-12",
@@ -8898,9 +8898,9 @@
       }
     },
     {
-      "id": "opinionway-2024-09-12-h3",
-      "surveyID": "opinionway-2024-09-12",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-pollitics-2024-09-12-h3",
+      "surveyID": "opinionway-pour-pollitics-2024-09-12",
+      "pollster": "OpinionWay pour POLLitics",
       "sponsor": null,
       "fieldworkStart": "2024-09-11",
       "fieldworkEnd": "2024-09-12",
@@ -8924,9 +8924,9 @@
       }
     },
     {
-      "id": "opinionway-2024-09-12-h2",
-      "surveyID": "opinionway-2024-09-12",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-pollitics-2024-09-12-h2",
+      "surveyID": "opinionway-pour-pollitics-2024-09-12",
+      "pollster": "OpinionWay pour POLLitics",
       "sponsor": null,
       "fieldworkStart": "2024-09-11",
       "fieldworkEnd": "2024-09-12",
@@ -8946,9 +8946,9 @@
       }
     },
     {
-      "id": "opinionway-2024-09-12-h1",
-      "surveyID": "opinionway-2024-09-12",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-pollitics-2024-09-12-h1",
+      "surveyID": "opinionway-pour-pollitics-2024-09-12",
+      "pollster": "OpinionWay pour POLLitics",
       "sponsor": null,
       "fieldworkStart": "2024-09-11",
       "fieldworkEnd": "2024-09-12",
@@ -8971,9 +8971,9 @@
       }
     },
     {
-      "id": "ifop-2024-09-09-h4",
-      "surveyID": "ifop-2024-09-09",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-magazine-2024-09-09-h4",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-magazine-2024-09-09",
+      "pollster": "Ifop pour Sud Radio et Le Figaro Magazine",
       "sponsor": null,
       "fieldworkStart": "2024-09-06",
       "fieldworkEnd": "2024-09-09",
@@ -8998,9 +8998,9 @@
       }
     },
     {
-      "id": "ifop-2024-09-09-h3",
-      "surveyID": "ifop-2024-09-09",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-magazine-2024-09-09-h3",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-magazine-2024-09-09",
+      "pollster": "Ifop pour Sud Radio et Le Figaro Magazine",
       "sponsor": null,
       "fieldworkStart": "2024-09-06",
       "fieldworkEnd": "2024-09-09",
@@ -9025,9 +9025,9 @@
       }
     },
     {
-      "id": "ifop-2024-09-09-h2",
-      "surveyID": "ifop-2024-09-09",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-magazine-2024-09-09-h2",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-magazine-2024-09-09",
+      "pollster": "Ifop pour Sud Radio et Le Figaro Magazine",
       "sponsor": null,
       "fieldworkStart": "2024-09-06",
       "fieldworkEnd": "2024-09-09",
@@ -9052,9 +9052,9 @@
       }
     },
     {
-      "id": "ifop-2024-09-09-h1",
-      "surveyID": "ifop-2024-09-09",
-      "pollster": "Ifop",
+      "id": "ifop-pour-sud-radio-et-le-figaro-magazine-2024-09-09-h1",
+      "surveyID": "ifop-pour-sud-radio-et-le-figaro-magazine-2024-09-09",
+      "pollster": "Ifop pour Sud Radio et Le Figaro Magazine",
       "sponsor": null,
       "fieldworkStart": "2024-09-06",
       "fieldworkEnd": "2024-09-09",
@@ -9079,9 +9079,9 @@
       }
     },
     {
-      "id": "harris-2024-07-08-h4",
-      "surveyID": "harris-2024-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-m6-et-rtl-2024-07-08-h4",
+      "surveyID": "harris-pour-challenges-m6-et-rtl-2024-07-08",
+      "pollster": "Harris pour Challenges, M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2024-07-07",
       "fieldworkEnd": "2024-07-08",
@@ -9105,9 +9105,9 @@
       }
     },
     {
-      "id": "harris-2024-07-08-h3",
-      "surveyID": "harris-2024-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-m6-et-rtl-2024-07-08-h3",
+      "surveyID": "harris-pour-challenges-m6-et-rtl-2024-07-08",
+      "pollster": "Harris pour Challenges, M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2024-07-07",
       "fieldworkEnd": "2024-07-08",
@@ -9131,9 +9131,9 @@
       }
     },
     {
-      "id": "harris-2024-07-08-h2",
-      "surveyID": "harris-2024-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-m6-et-rtl-2024-07-08-h2",
+      "surveyID": "harris-pour-challenges-m6-et-rtl-2024-07-08",
+      "pollster": "Harris pour Challenges, M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2024-07-07",
       "fieldworkEnd": "2024-07-08",
@@ -9157,9 +9157,9 @@
       }
     },
     {
-      "id": "harris-2024-07-08-h1",
-      "surveyID": "harris-2024-07-08",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-m6-et-rtl-2024-07-08-h1",
+      "surveyID": "harris-pour-challenges-m6-et-rtl-2024-07-08",
+      "pollster": "Harris pour Challenges, M6 et RTL",
       "sponsor": null,
       "fieldworkStart": "2024-07-07",
       "fieldworkEnd": "2024-07-08",
@@ -9183,9 +9183,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h9",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h9",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9210,9 +9210,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h8",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h8",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9237,9 +9237,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h7",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h7",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9264,9 +9264,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h6",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h6",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9290,9 +9290,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h5",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h5",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9317,9 +9317,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h4",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h4",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9344,9 +9344,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h3",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h3",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9371,9 +9371,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h2",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h2",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9398,9 +9398,9 @@
       }
     },
     {
-      "id": "ifop-2024-04-18-h1",
-      "surveyID": "ifop-2024-04-18",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18-h1",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2024-04-18",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2024-04-16",
       "fieldworkEnd": "2024-04-18",
@@ -9425,9 +9425,9 @@
       }
     },
     {
-      "id": "cluster-17-2024-04-05-h2",
-      "surveyID": "cluster-17-2024-04-05",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-picardie-debout-2024-04-05-h2",
+      "surveyID": "cluster17-pour-picardie-debout-2024-04-05",
+      "pollster": "Cluster17 pour Picardie Debout",
       "sponsor": null,
       "fieldworkStart": "2024-04-02",
       "fieldworkEnd": "2024-04-05",
@@ -9447,9 +9447,9 @@
       }
     },
     {
-      "id": "cluster-17-2024-04-05-h1",
-      "surveyID": "cluster-17-2024-04-05",
-      "pollster": "Cluster 17",
+      "id": "cluster17-pour-picardie-debout-2024-04-05-h1",
+      "surveyID": "cluster17-pour-picardie-debout-2024-04-05",
+      "pollster": "Cluster17 pour Picardie Debout",
       "sponsor": null,
       "fieldworkStart": "2024-04-02",
       "fieldworkEnd": "2024-04-05",
@@ -9469,9 +9469,9 @@
       }
     },
     {
-      "id": "ifop-2024-02-01-h2",
-      "surveyID": "ifop-2024-02-01",
-      "pollster": "Ifop",
+      "id": "ifop-pour-valeurs-actuelles-2024-02-01-h2",
+      "surveyID": "ifop-pour-valeurs-actuelles-2024-02-01",
+      "pollster": "Ifop pour Valeurs actuelles",
       "sponsor": null,
       "fieldworkStart": "2024-01-31",
       "fieldworkEnd": "2024-02-01",
@@ -9496,9 +9496,9 @@
       }
     },
     {
-      "id": "ifop-2024-02-01-h1",
-      "surveyID": "ifop-2024-02-01",
-      "pollster": "Ifop",
+      "id": "ifop-pour-valeurs-actuelles-2024-02-01-h1",
+      "surveyID": "ifop-pour-valeurs-actuelles-2024-02-01",
+      "pollster": "Ifop pour Valeurs actuelles",
       "sponsor": null,
       "fieldworkStart": "2024-01-31",
       "fieldworkEnd": "2024-02-01",
@@ -9523,9 +9523,9 @@
       }
     },
     {
-      "id": "ifop-2024-01-10-h4",
-      "surveyID": "ifop-2024-01-10",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-journal-du-dimanche-2024-01-10-h4",
+      "surveyID": "ifop-pour-le-journal-du-dimanche-2024-01-10",
+      "pollster": "Ifop pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2024-01-09",
       "fieldworkEnd": "2024-01-10",
@@ -9550,9 +9550,9 @@
       }
     },
     {
-      "id": "ifop-2024-01-10-h3",
-      "surveyID": "ifop-2024-01-10",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-journal-du-dimanche-2024-01-10-h3",
+      "surveyID": "ifop-pour-le-journal-du-dimanche-2024-01-10",
+      "pollster": "Ifop pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2024-01-09",
       "fieldworkEnd": "2024-01-10",
@@ -9577,9 +9577,9 @@
       }
     },
     {
-      "id": "ifop-2024-01-10-h2",
-      "surveyID": "ifop-2024-01-10",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-journal-du-dimanche-2024-01-10-h2",
+      "surveyID": "ifop-pour-le-journal-du-dimanche-2024-01-10",
+      "pollster": "Ifop pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2024-01-09",
       "fieldworkEnd": "2024-01-10",
@@ -9604,9 +9604,9 @@
       }
     },
     {
-      "id": "ifop-2024-01-10-h1",
-      "surveyID": "ifop-2024-01-10",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-journal-du-dimanche-2024-01-10-h1",
+      "surveyID": "ifop-pour-le-journal-du-dimanche-2024-01-10",
+      "pollster": "Ifop pour Le Journal du dimanche",
       "sponsor": null,
       "fieldworkStart": "2024-01-09",
       "fieldworkEnd": "2024-01-10",
@@ -9631,9 +9631,9 @@
       }
     },
     {
-      "id": "ifop-2023-10-25-h5",
-      "surveyID": "ifop-2023-10-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25-h5",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-10-24",
       "fieldworkEnd": "2023-10-25",
@@ -9658,9 +9658,9 @@
       }
     },
     {
-      "id": "ifop-2023-10-25-h4",
-      "surveyID": "ifop-2023-10-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25-h4",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-10-24",
       "fieldworkEnd": "2023-10-25",
@@ -9685,9 +9685,9 @@
       }
     },
     {
-      "id": "ifop-2023-10-25-h3",
-      "surveyID": "ifop-2023-10-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25-h3",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-10-24",
       "fieldworkEnd": "2023-10-25",
@@ -9712,9 +9712,9 @@
       }
     },
     {
-      "id": "ifop-2023-10-25-h2",
-      "surveyID": "ifop-2023-10-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25-h2",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-10-24",
       "fieldworkEnd": "2023-10-25",
@@ -9739,9 +9739,9 @@
       }
     },
     {
-      "id": "ifop-2023-10-25-h1",
-      "surveyID": "ifop-2023-10-25",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25-h1",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-10-25",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-10-24",
       "fieldworkEnd": "2023-10-25",
@@ -9766,9 +9766,9 @@
       }
     },
     {
-      "id": "harris-2023-09-04-h8",
-      "surveyID": "harris-2023-09-04",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-09-04-h8",
+      "surveyID": "harris-pour-challenges-2023-09-04",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-09-01",
       "fieldworkEnd": "2023-09-04",
@@ -9792,9 +9792,9 @@
       }
     },
     {
-      "id": "harris-2023-09-04-h7",
-      "surveyID": "harris-2023-09-04",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-09-04-h7",
+      "surveyID": "harris-pour-challenges-2023-09-04",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-09-01",
       "fieldworkEnd": "2023-09-04",
@@ -9818,9 +9818,9 @@
       }
     },
     {
-      "id": "harris-2023-09-04-h6",
-      "surveyID": "harris-2023-09-04",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-09-04-h6",
+      "surveyID": "harris-pour-challenges-2023-09-04",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-09-01",
       "fieldworkEnd": "2023-09-04",
@@ -9844,9 +9844,9 @@
       }
     },
     {
-      "id": "harris-2023-09-04-h5",
-      "surveyID": "harris-2023-09-04",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-09-04-h5",
+      "surveyID": "harris-pour-challenges-2023-09-04",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-09-01",
       "fieldworkEnd": "2023-09-04",
@@ -9870,9 +9870,9 @@
       }
     },
     {
-      "id": "harris-2023-09-04-h4",
-      "surveyID": "harris-2023-09-04",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-09-04-h4",
+      "surveyID": "harris-pour-challenges-2023-09-04",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-09-01",
       "fieldworkEnd": "2023-09-04",
@@ -9896,9 +9896,9 @@
       }
     },
     {
-      "id": "harris-2023-09-04-h3",
-      "surveyID": "harris-2023-09-04",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-09-04-h3",
+      "surveyID": "harris-pour-challenges-2023-09-04",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-09-01",
       "fieldworkEnd": "2023-09-04",
@@ -9922,9 +9922,9 @@
       }
     },
     {
-      "id": "harris-2023-09-04-h2",
-      "surveyID": "harris-2023-09-04",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-09-04-h2",
+      "surveyID": "harris-pour-challenges-2023-09-04",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-09-01",
       "fieldworkEnd": "2023-09-04",
@@ -9948,9 +9948,9 @@
       }
     },
     {
-      "id": "harris-2023-09-04-h1",
-      "surveyID": "harris-2023-09-04",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-09-04-h1",
+      "surveyID": "harris-pour-challenges-2023-09-04",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-09-01",
       "fieldworkEnd": "2023-09-04",
@@ -9974,9 +9974,9 @@
       }
     },
     {
-      "id": "opinionway-2023-04-13-h1",
-      "surveyID": "opinionway-2023-04-13",
-      "pollster": "OpinionWay",
+      "id": "opinionway-pour-pollitics-2023-04-13-h1",
+      "surveyID": "opinionway-pour-pollitics-2023-04-13",
+      "pollster": "OpinionWay pour POLLitics",
       "sponsor": null,
       "fieldworkStart": "2023-04-12",
       "fieldworkEnd": "2023-04-13",
@@ -9998,9 +9998,9 @@
       }
     },
     {
-      "id": "harris-2023-04-07-h4",
-      "surveyID": "harris-2023-04-07",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-04-07-h4",
+      "surveyID": "harris-pour-challenges-2023-04-07",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-04-06",
       "fieldworkEnd": "2023-04-07",
@@ -10024,9 +10024,9 @@
       }
     },
     {
-      "id": "harris-2023-04-07-h3",
-      "surveyID": "harris-2023-04-07",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-04-07-h3",
+      "surveyID": "harris-pour-challenges-2023-04-07",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-04-06",
       "fieldworkEnd": "2023-04-07",
@@ -10050,9 +10050,9 @@
       }
     },
     {
-      "id": "harris-2023-04-07-h2",
-      "surveyID": "harris-2023-04-07",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-04-07-h2",
+      "surveyID": "harris-pour-challenges-2023-04-07",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-04-06",
       "fieldworkEnd": "2023-04-07",
@@ -10076,9 +10076,9 @@
       }
     },
     {
-      "id": "harris-2023-04-07-h1",
-      "surveyID": "harris-2023-04-07",
-      "pollster": "Harris",
+      "id": "harris-pour-challenges-2023-04-07-h1",
+      "surveyID": "harris-pour-challenges-2023-04-07",
+      "pollster": "Harris pour Challenges",
       "sponsor": null,
       "fieldworkStart": "2023-04-06",
       "fieldworkEnd": "2023-04-07",
@@ -10102,9 +10102,9 @@
       }
     },
     {
-      "id": "ifop-2023-03-31-h5",
-      "surveyID": "ifop-2023-03-31",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31-h5",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-03-30",
       "fieldworkEnd": "2023-03-31",
@@ -10129,9 +10129,9 @@
       }
     },
     {
-      "id": "ifop-2023-03-31-h4",
-      "surveyID": "ifop-2023-03-31",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31-h4",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-03-30",
       "fieldworkEnd": "2023-03-31",
@@ -10156,9 +10156,9 @@
       }
     },
     {
-      "id": "ifop-2023-03-31-h3",
-      "surveyID": "ifop-2023-03-31",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31-h3",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-03-30",
       "fieldworkEnd": "2023-03-31",
@@ -10183,9 +10183,9 @@
       }
     },
     {
-      "id": "ifop-2023-03-31-h2",
-      "surveyID": "ifop-2023-03-31",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31-h2",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-03-30",
       "fieldworkEnd": "2023-03-31",
@@ -10207,9 +10207,9 @@
       }
     },
     {
-      "id": "ifop-2023-03-31-h1",
-      "surveyID": "ifop-2023-03-31",
-      "pollster": "Ifop",
+      "id": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31-h1",
+      "surveyID": "ifop-pour-le-figaro-magazine-et-sud-radio-2023-03-31",
+      "pollster": "Ifop pour Le Figaro Magazine et Sud Radio",
       "sponsor": null,
       "fieldworkStart": "2023-03-30",
       "fieldworkEnd": "2023-03-31",
@@ -10289,7 +10289,7 @@
     },
     {
       "date": "2026-03-31",
-      "text": "David Lisnard, quitte Les Républicains (LR) et se déclare candidat pour Nouvelle Énergie (NE)."
+      "text": "David Lisnard quitte Les Républicains (LR) et se déclare candidat pour Nouvelle Énergie (NE)."
     },
     {
       "date": "2025-10-22",
