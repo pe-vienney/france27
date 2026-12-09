@@ -147,12 +147,12 @@ struct TrendChart: View {
 
 extension View {
     /// Axes shared by the trend charts, kept out of the way of the lines: faint horizontal lines
-    /// every 10 points, labelled on the left, and month names along the bottom with no vertical
+    /// every `yStride` points (10 by default), labelled on the left, and month names along the bottom with no vertical
     /// lines. A month that starts too close to the right edge for its name to fit is left
     /// unlabelled rather than cut off.
-    func quietChartAxes(dates: [Date]) -> some View {
+    func quietChartAxes(dates: [Date], yStride: Double = 10) -> some View {
         chartYAxis {
-            AxisMarks(position: .leading, values: .stride(by: 10)) { value in
+            AxisMarks(position: .leading, values: .stride(by: yStride)) { value in
                 AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
                     .foregroundStyle(.quaternary)
                 AxisValueLabel {

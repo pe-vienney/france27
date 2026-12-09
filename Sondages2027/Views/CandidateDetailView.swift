@@ -92,7 +92,35 @@ struct CandidateDetailView: View {
                 .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
             }
         }
-        .quietChartAxes(dates: averageLine.map(\.date))
+        .chartYScale(domain: yDomain)
+        .quietChartAxes(dates: averageLine.map(\.date), yStride: yStride)
+    }
+
+    /// The candidate's own range rather than 0–40 %, so their trend fills the chart: everything
+    /// drawn (the line, and the band and poll dots when shown), widened to whole steps of 5 points
+    /// and at least 10 points tall; below 10 %, steps of 1 point and at least 4 points tall.
+    private var yDomain: ClosedRange<Double> {
+        var values = averageLine.map(\.value)
+        if filters.showMarginOfError {
+            values += averageLine.flatMap { point in
+                let margin = TrendChart.marginOfError(at: point.value, sampleSize: medianSampleSize)
+                return [point.value - margin, point.value + margin]
+            }
+        }
+        if filters.showIndividualPolls {
+            values += chartPolls.map(\.value)
+        }
+        guard let low = values.min(), let high = values.max() else { return 0...40 }
+        let (step, minimumSpan): (Double, Double) = high < 10 ? (1, 4) : (5, 10)
+        let lower = max(0, (low / step).rounded(.down) * step)
+        let upper = max((high / step).rounded(.up) * step, lower + minimumSpan)
+        return lower...upper
+    }
+
+    /// Gridlines every 1, 5 or 10 points, so there are always a few.
+    private var yStride: Double {
+        let span = yDomain.upperBound - yDomain.lowerBound
+        return span <= 5 ? 1 : span <= 20 ? 5 : 10
     }
 
     private var standing: Standing? { store.standing(for: candidate.id) }

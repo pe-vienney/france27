@@ -381,11 +381,11 @@ struct CardPage<Content: View>: View {
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var sidebarInset: CGFloat = 0
-    @State private var width: CGFloat = 0
+    @State private var size: CGSize = .zero
 
     /// Same rule as the home page: regular width (unfolded Duo, iPad) or wider than 700 pt
     /// (landscape), so margins, titles and cards line up across pages in every mode.
-    private var isWide: Bool { horizontalSizeClass == .regular || width >= 700 }
+    private var isWide: Bool { horizontalSizeClass == .regular || size.width >= 700 }
 
     var body: some View {
         ScrollView {
@@ -394,7 +394,7 @@ struct CardPage<Content: View>: View {
                 content
             }
             .padding(.vertical)
-            .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
+            .padding(.horizontal, AppLayout.horizontalMargin(isWide: isWide, size: size))
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
         }
@@ -405,7 +405,7 @@ struct CardPage<Content: View>: View {
         // Outside the scroll view, so the scroll area (and its refresh wheel) is centred too.
         .balancingSidebar(sidebarInset, enabled: isWide)
         .measuringSidebarInset { sidebarInset = $0 }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
         .background { if !isSheet { AppBackground() } }
         .modifier(PageTitleModifier(title: title))
     }

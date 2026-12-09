@@ -144,6 +144,14 @@ struct AppBackground: View {
 enum AppLayout {
     static let compactMargin: CGFloat = 16
     static let wideMargin: CGFloat = 80
+
+    /// Left and right margin of a page of `size`. Wide but held upright (the unfolded iPhone Duo
+    /// in portrait) gets a third of the wide margin: that screen is narrower than it is tall, so
+    /// 80 pt a side would squeeze the cards.
+    static func horizontalMargin(isWide: Bool, size: CGSize) -> CGFloat {
+        guard isWide else { return compactMargin }
+        return size.height > size.width ? (wideMargin / 3).rounded() : wideMargin
+    }
     /// Space between cards (and the title and footer around them) on every page.
     static let cardSpacing: CGFloat = 8
 }

@@ -40,6 +40,8 @@ struct HomeView: View {
     @State private var availableWidth: CGFloat = 0
     @State private var availableHeight: CGFloat = 0
     @State private var sidebarInset: CGFloat = 0
+    /// Width of the ranking card's contents, for its number of columns.
+    @State private var rankingWidth: CGFloat = 0
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
@@ -56,7 +58,6 @@ struct HomeView: View {
             Group {
                 if isWide {
                     VStack(spacing: AppLayout.cardSpacing) {
-                        pageTitle
                         notices
                         chartCard(height: 420)
                         pollsCard
@@ -66,7 +67,6 @@ struct HomeView: View {
                     .frame(maxWidth: 1100)
                 } else {
                     VStack(spacing: AppLayout.cardSpacing) {
-                        pageTitle
                         notices
                         chartCard(height: 300)
                         pollsCard
@@ -76,7 +76,10 @@ struct HomeView: View {
                 }
             }
             .padding(.vertical)
-            .padding(.horizontal, isWide ? AppLayout.wideMargin : AppLayout.compactMargin)
+            .padding(.horizontal, AppLayout.horizontalMargin(
+                isWide: isWide,
+                size: CGSize(width: availableWidth, height: availableHeight)
+            ))
             .frame(maxWidth: .infinity)
             .refreshWheelBehindContent()
         }
@@ -117,9 +120,6 @@ struct HomeView: View {
     }
 
     // MARK: - Sections
-
-    /// See `PageTitle`: lines up with the cards' contents, folded and unfolded.
-    private var pageTitle: some View { PageTitle("Présidentielle 2027") }
 
     @ViewBuilder
     private var notices: some View {
@@ -162,30 +162,53 @@ struct HomeView: View {
 
     private var rankingCard: some View {
         CardSection("Moyenne au \(store.asOfDate.formatted(.dateTime.day().month(.wide).locale(.app)))") {
-            if isWide {
-                // Unfolded: as many columns as fit (2 on iPhone Duo, 3 on a wide iPad).
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 250), spacing: 24)], alignment: .leading, spacing: 0) {
-                    ForEach(store.standings) { standing in
-                        rankingRow(standing)
-                            .overlay(alignment: .top) { Divider() }
-                    }
-                }
-                // Hides the first row's dividers (the top edge of the grid): with the title outside
-                // the card, they would be stray lines.
-                .mask { Rectangle().padding(.top, 1) }
-                .padding(.vertical, -rankingRowPadding)
-            } else {
-                VStack(spacing: 0) {
-                    ForEach(Array(store.standings.enumerated()), id: \.element.id) { index, standing in
-                        if index > 0 { Divider() }
-                        rankingRow(standing)
-                    }
-                }
-                // The first and last rows' own padding would add to the card's: the card's
-                // padding alone starts and ends it, like on the sides.
-                .padding(.vertical, -rankingRowPadding)
+            // Rows of candidates: one per row when narrow; unfolded, as many columns as fit (2 on
+            // iPhone Duo, 3 on a wide iPad). Dividers run edge to edge between rows.
+            let columns = rankingColumns
+            let rows = stride(from: 0, to: store.standings.count, by: columns).map {
+                Array(store.standings[$0..<min($0 + columns, store.standings.count)])
             }
+            VStack(spacing: 0) {
+                ForEach(rows.indices, id: \.self) { index in
+                    if index > 0 {
+                        Divider()
+                            .padding(.horizontal, -Card<EmptyView>.padding)
+                    }
+                    // Half the column gap on each side of the vertical dividers between columns.
+                    HStack(alignment: .top, spacing: rankingColumnSpacing / 2) {
+                        ForEach(0..<columns, id: \.self) { column in
+                            if column > 0 {
+                                // Full height, and through the card's padding at its top and
+                                // bottom, so it meets the row dividers and the card's edges.
+                                let overhang = Card<EmptyView>.padding - rankingRowPadding
+                                Divider()
+                                    .padding(.top, index == 0 ? -overhang : 0)
+                                    .padding(.bottom, index == rows.count - 1 ? -overhang : 0)
+                            }
+                            if column < rows[index].count {
+                                rankingRow(rows[index][column])
+                                    .frame(maxWidth: .infinity)
+                            } else {
+                                // Keeps the last row's cells as wide as the others.
+                                Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
+                            }
+                        }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)  // dividers as tall as the row
+                }
+            }
+            // The first and last rows' own padding would add to the card's: the card's padding
+            // alone starts and ends it, like on the sides.
+            .padding(.vertical, -rankingRowPadding)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { rankingWidth = $0 }
         }
+    }
+
+    private let rankingColumnSpacing: CGFloat = 24
+
+    private var rankingColumns: Int {
+        guard isWide else { return 1 }
+        return max(1, Int((rankingWidth + rankingColumnSpacing) / (250 + rankingColumnSpacing)))
     }
 
     private let rankingRowPadding: CGFloat = 10
