@@ -84,7 +84,7 @@ struct ChangeLabel: View {
     private var rounded: Double { (change * 10).rounded() / 10 }
 
     var body: some View {
-        // Just the signed number ("+0.7 pt", "-1.5 pt"), coloured; no arrow.
+        // Just the signed number ("+0,7 pt", "-1,5 pt"), coloured; no arrow.
         Text(rounded == 0 ? "=" : rounded.signedPointsText)
             .font(.caption.monospacedDigit())
             .foregroundStyle(color)
@@ -207,19 +207,24 @@ private struct RevealStack: Layout {
 private struct PulseRing: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// One pulse: grow and fade out, then start again from the dot.
+    private static let period: TimeInterval = 1.6
+
     var body: some View {
         if !reduceMotion {
-            Circle()
-                .fill(.tint)
-                .phaseAnimator([false, true]) { ring, expanded in
-                    ring
-                        .scaleEffect(expanded ? 3 : 1)
-                        .opacity(expanded ? 0 : 0.5)
-                } animation: { expanded in
-                    // Grow and fade out slowly, then snap back instantly for the next pulse.
-                    expanded ? .easeOut(duration: 1.6) : nil
-                }
-                .allowsHitTesting(false)
+            // Computed from the clock rather than animated: an animation would also catch the
+            // dot's own moves (a page settling into its layout as it opens) and slide the ring
+            // across the screen after it.
+            TimelineView(.animation) { context in
+                let elapsed = context.date.timeIntervalSinceReferenceDate
+                let progress = elapsed.truncatingRemainder(dividingBy: Self.period) / Self.period
+                let eased = 1 - (1 - progress) * (1 - progress)  // ease out
+                Circle()
+                    .fill(.tint)
+                    .scaleEffect(1 + 2 * eased)
+                    .opacity(0.5 * (1 - eased))
+            }
+            .allowsHitTesting(false)
         }
     }
 }
@@ -437,6 +442,57 @@ struct PageHeader<Content: View>: View {
     }
 }
 
+/// A section's title above its card rather than inside it, lined up with the card's contents,
+/// with an optional control on the right (the chart's period menu). The space above it groups it
+/// with its own card rather than the one before.
+struct SectionHeader<Trailing: View>: View {
+    let title: String
+    @ViewBuilder var trailing: Trailing
+
+    init(_ title: String, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) {
+        self.title = title
+        self.trailing = trailing()
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title)
+                .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 8)
+            trailing
+        }
+        .padding(.horizontal, Card<EmptyView>.padding)
+        .padding(.top, 16)
+        .padding(.bottom, 4)
+    }
+}
+
+/// A card with its title above it (see `SectionHeader`), as on the home, candidate and poll list
+/// pages.
+struct CardSection<Trailing: View, Content: View>: View {
+    let title: String
+    @ViewBuilder var trailing: Trailing
+    @ViewBuilder var content: Content
+
+    init(
+        _ title: String,
+        @ViewBuilder trailing: () -> Trailing = { EmptyView() },
+        @ViewBuilder content: () -> Content
+    ) {
+        self.title = title
+        self.trailing = trailing()
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppLayout.cardSpacing) {
+            SectionHeader(title) { trailing }
+            Card { content }
+        }
+    }
+}
+
 /// Pages with an in-content title get a title-less bar (see `hidingNavigationTitle`).
 private struct PageTitleModifier: ViewModifier {
     let title: String?
@@ -477,23 +533,68 @@ struct RowStack<Content: View>: View {
     }
 }
 
+/// A row that opens a web page: label, optional value and an outward arrow, in the text colour
+/// rather than the tint.
+struct LinkRow: View {
+    let label: String
+    let value: String?
+    let url: URL
+
+    init(_ label: String, value: String? = nil, url: URL) {
+        self.label = label
+        self.value = value
+        self.url = url
+    }
+
+    var body: some View {
+        Link(destination: url) {
+            HStack {
+                if let value {
+                    DetailRow(label, value: value)
+                } else {
+                    Text(label)
+                    Spacer(minLength: 0)
+                }
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+        }
+        .foregroundStyle(.primary)
+    }
+}
+
 /// "Label ······ value" row.
 struct DetailRow: View {
     let label: String
     let value: String
+    /// Value on its own line under the label, using the full width: for long values.
+    let stacked: Bool
 
-    init(_ label: String, value: String) {
+    init(_ label: String, value: String, stacked: Bool = false) {
         self.label = label
         self.value = value
+        self.stacked = stacked
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 16) {
-            Text(label)
-            Spacer(minLength: 0)
-            Text(value)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.trailing)
+        Group {
+            if stacked {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label)
+                    Text(value)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 16) {
+                    Text(label)
+                    Spacer(minLength: 0)
+                    Text(value)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.trailing)
+                }
+            }
         }
         .accessibilityElement(children: .combine)
     }

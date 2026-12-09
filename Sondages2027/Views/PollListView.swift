@@ -8,7 +8,7 @@ struct PollListView: View {
     var body: some View {
         CardPage(title: "Sondages") {
             ForEach(groupedByMonth, id: \.month) { group in
-                Card(title: group.month.formatted(.dateTime.month(.wide).year()).localizedCapitalized) {
+                CardSection(group.month.formatted(.dateTime.month(.wide).year().locale(.app)).localizedCapitalized) {
                     LinkedTimeline(
                         items: group.polls,
                         highlightsFirst: group.month == groupedByMonth.first?.month && pollster == nil,
@@ -82,7 +82,7 @@ struct PollRow: View {
     private func topLine(_ count: Int) -> Text {
         let entries = poll.sortedResults.prefix(count).enumerated().map { index, entry -> Text in
             let name = store.candidate(withID: entry.candidateID)?.shortName ?? entry.candidateID
-            let text = Text("\(name) \(entry.value.formatted(.number.precision(.fractionLength(0...1))))")
+            let text = Text("\(name) \(entry.value.scoreText)")
             return index < 2 ? text.bold() : text.foregroundStyle(.secondary)
         }
         return entries.dropFirst().reduce(entries.first ?? Text("")) { line, entry in
@@ -112,7 +112,7 @@ struct PollDetailView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(poll.pollster).font(.title2.weight(.bold))
                             .accessibilityAddTraits(.isHeader)
-                        Text((poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year()))
+                        Text((poll.fieldworkStart..<poll.fieldworkEnd).formatted(.interval.day().month().year().locale(.app)).removingAbbreviationPeriods)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -123,19 +123,19 @@ struct PollDetailView: View {
             if scenarios.count > 1 {
                 scenarioCarousel
             } else {
-                resultsCard(for: poll, title: "Résultats")
+                resultsCard(for: poll)  // one line-up: no title needed
             }
 
-            Card(title: "Méthodologie") {
+            Card {
                 // Institute, dates and line-up are in the page header.
-                RowStack(endsCard: true) {
+                RowStack(endsCard: true, startsCard: true) {
                     if let sponsor = poll.sponsor {
-                        DetailRow("Commanditaire", value: sponsor)
+                        DetailRow("Commanditaire", value: sponsor, stacked: true)
                     }
-                    DetailRow("Échantillon", value: "\(poll.sampleSize.formatted()) personnes")
-                    DetailRow("Marge d'erreur (≈)", value: "± \(poll.marginOfError.formatted(.number.precision(.fractionLength(1)))) pt")
+                    DetailRow("Échantillon", value: "\(poll.sampleSize.countText) personnes")
+                    DetailRow("Marge d'erreur (≈)", value: "± \(poll.marginOfError.oneDecimalText) pt")
                     if let url = poll.trustedSourceURL {
-                        Link("Notice officielle", destination: url)
+                        LinkRow("Notice officielle", url: url)
                     }
                 }
             }
@@ -147,9 +147,11 @@ struct PollDetailView: View {
     /// cards snap into place, all take the height of the tallest, and the neighbours peek in at the
     /// edges. Dots below show the position; `selectedScenarioID` follows the visible card.
     private var scenarioCarousel: some View {
-        VStack(spacing: 10) {
+        // The same gap above the dots as the page leaves below them (before the next card), so
+        // they sit centred between the two cards.
+        VStack(spacing: AppLayout.cardSpacing) {
             ScrollView(.horizontal) {
-                HStack(alignment: .top, spacing: 12) {
+                HStack(alignment: .top, spacing: AppLayout.cardSpacing) {
                     ForEach(scenarios) { scenario in
                         resultsCard(for: scenario, title: scenario.scenario ?? "Hypothèse", fillsHeight: true)
                             .containerRelativeFrame(.horizontal)
@@ -179,7 +181,7 @@ struct PollDetailView: View {
         }
     }
 
-    private func resultsCard(for scenario: Poll, title: String, fillsHeight: Bool = false) -> some View {
+    private func resultsCard(for scenario: Poll, title: String? = nil, fillsHeight: Bool = false) -> some View {
         Card(title: title, fillsHeight: fillsHeight) {
             // A grid rather than a Swift Charts bar chart: names, bars and values stay aligned
             // in their own columns whatever the name length or screen width.
@@ -213,7 +215,7 @@ struct PollDetailView: View {
                 Spacer(minLength: 0)
                 Divider()
                     .padding(.horizontal, -Card<EmptyView>.padding)
-                Text("Cette hypothèse (la plus large) est celle retenue dans la moyenne.")
+                Text("Cette hypothèse est celle retenue dans la moyenne.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

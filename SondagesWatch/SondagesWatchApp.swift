@@ -10,6 +10,8 @@ struct SondagesWatchApp: App {
         WindowGroup {
             WatchHomeView()
                 .environment(store)
+                .environment(\.locale, .app)
+                .tint(.primary)  // no accent color, as on the iPhone
         }
         .onChange(of: scenePhase) { _, phase in
             // Checks the published feed when the app opens (at most every 10 minutes).

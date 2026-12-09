@@ -120,7 +120,7 @@ struct WatchPollView: View {
                     }
                 }
             } header: {
-                Text("\(poll.fieldworkEnd.formatted(.dateTime.day().month().year())) · \(poll.sampleSize.formatted()) pers.")
+                Text("\(poll.fieldworkEnd.formatted(.dateTime.day().month().year().locale(.app))) · \(poll.sampleSize.countText) pers.")
             } footer: {
                 let count = store.scenarios(of: poll).count
                 if count > 1 {

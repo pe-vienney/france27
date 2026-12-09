@@ -15,6 +15,7 @@ struct StandingsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: StandingsProvider()) { entry in
             StandingsWidgetEntryView(entry: entry)
+                .environment(\.locale, .app)
                 .containerBackground(for: .widget) { Color(.systemBackground) }
         }
         .configurationDisplayName("Moyenne des sondages")

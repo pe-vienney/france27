@@ -14,13 +14,12 @@ struct CandidateDetailView: View {
             // A plain page header, not a card, lined up with the cards' contents.
             PageHeader { header }
 
-            Card {
-                ChartHeader(title: "Évolution", range: $range)
+            CardSection("Évolution") { PeriodMenu(range: $range) } content: {
                 chart
                     .frame(height: 240)
             }
 
-            Card(title: "Sondages · \(candidatePolls.count)") {
+            CardSection("Sondages · \(candidatePolls.count)") {
                 LinkedTimeline(
                     items: candidatePolls.map(\.poll),
                     highlightsFirst: true,
@@ -61,13 +60,15 @@ struct CandidateDetailView: View {
 
     private var chart: some View {
         Chart {
-            ForEach(chartPolls, id: \.poll.id) { entry in
-                PointMark(
-                    x: .value("Date", entry.poll.midpoint),
-                    y: .value("Intentions de vote", entry.value)
-                )
-                .foregroundStyle(candidate.color.opacity(0.35))
-                .symbolSize(20)
+            if filters.showIndividualPolls {
+                ForEach(chartPolls, id: \.poll.id) { entry in
+                    PointMark(
+                        x: .value("Date", entry.poll.midpoint),
+                        y: .value("Intentions de vote", entry.value)
+                    )
+                    .foregroundStyle(candidate.color.opacity(0.35))
+                    .symbolSize(10)
+                }
             }
             if filters.showMarginOfError {
                 ForEach(averageLine) { point in
@@ -88,19 +89,10 @@ struct CandidateDetailView: View {
                 )
                 .foregroundStyle(candidate.color)
                 .interpolationMethod(.monotone)
-                .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
+                .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
             }
         }
-        .chartYAxis {
-            AxisMarks(position: .leading) { value in
-                AxisGridLine()
-                AxisValueLabel {
-                    if let percent = value.as(Double.self) {
-                        Text("\(Int(percent)) %")
-                    }
-                }
-            }
-        }
+        .quietChartAxes(dates: averageLine.map(\.date))
     }
 
     private var standing: Standing? { store.standing(for: candidate.id) }

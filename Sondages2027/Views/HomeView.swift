@@ -139,9 +139,8 @@ struct HomeView: View {
     }
 
     private func chartCard(height: CGFloat) -> some View {
-        Card {
-            ChartHeader(title: "Évolution", range: $range)
-
+        // Titles above the cards, not in them; the period menu goes with the chart's.
+        CardSection("Évolution") { PeriodMenu(range: $range) } content: {
             if shownCandidates.isEmpty {
                 ContentUnavailableView {
                     Label("Aucun candidat sélectionné", systemImage: "person.crop.circle.badge.questionmark")
@@ -162,7 +161,7 @@ struct HomeView: View {
     }
 
     private var rankingCard: some View {
-        Card(title: "Moyenne au \(store.asOfDate.formatted(.dateTime.day().month(.wide)))") {
+        CardSection("Moyenne au \(store.asOfDate.formatted(.dateTime.day().month(.wide).locale(.app)))") {
             if isWide {
                 // Unfolded: as many columns as fit (2 on iPhone Duo, 3 on a wide iPad).
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 250), spacing: 24)], alignment: .leading, spacing: 0) {
@@ -171,7 +170,10 @@ struct HomeView: View {
                             .overlay(alignment: .top) { Divider() }
                     }
                 }
-                .padding(.bottom, -rankingRowPadding)
+                // Hides the first row's dividers (the top edge of the grid): with the title outside
+                // the card, they would be stray lines.
+                .mask { Rectangle().padding(.top, 1) }
+                .padding(.vertical, -rankingRowPadding)
             } else {
                 VStack(spacing: 0) {
                     ForEach(Array(store.standings.enumerated()), id: \.element.id) { index, standing in
@@ -179,9 +181,9 @@ struct HomeView: View {
                         rankingRow(standing)
                     }
                 }
-                // The last row's own padding would add to the card's: the card's padding alone
-                // ends it, like on the sides.
-                .padding(.bottom, -rankingRowPadding)
+                // The first and last rows' own padding would add to the card's: the card's
+                // padding alone starts and ends it, like on the sides.
+                .padding(.vertical, -rankingRowPadding)
             }
         }
     }
@@ -204,7 +206,7 @@ struct HomeView: View {
 
     /// The 3 latest polls on a timeline (each opens its page), then a row to the full list.
     private var pollsCard: some View {
-        Card(title: "Derniers sondages") {
+        CardSection("Derniers sondages") {
             LinkedTimeline(
                 items: Array(store.polls.prefix(3)),
                 highlightsFirst: true,
@@ -234,7 +236,7 @@ struct HomeView: View {
     @ViewBuilder
     private var eventsCard: some View {
         if !store.events.isEmpty {
-            Card(title: "Campagne") {
+            CardSection("Campagne") {
                 // Collapsed: the latest events in the chart's period. Expanded: every event.
                 CampaignTimeline(events: store.events, collapsedCount: max(recentEvents.count, 1))
             }

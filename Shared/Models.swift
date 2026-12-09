@@ -125,12 +125,18 @@ extension Color {
     }
 }
 
+extension Locale {
+    /// Every number and date in the apps: a French election, so French formats ("30,5 %",
+    /// "1 032", "3 déc") whatever the phone's region.
+    static let app = Locale(identifier: "fr_FR")
+}
+
 extension Date {
     /// "30 nov" — day and short month, without the abbreviation's full stop.
-    var shortDayMonthText: String { shortDayMonthText(locale: .autoupdatingCurrent) }
+    var shortDayMonthText: String { shortDayMonthText(locale: .app) }
 
     /// "30 nov 2026" — day, short month and year, without the abbreviation's full stop.
-    var shortDayMonthYearText: String { shortDayMonthYearText(locale: .autoupdatingCurrent) }
+    var shortDayMonthYearText: String { shortDayMonthYearText(locale: .app) }
 
     func shortDayMonthText(locale: Locale) -> String {
         formatted(Date.FormatStyle(locale: locale).day().month(.abbreviated)).removingAbbreviationPeriods
@@ -141,7 +147,7 @@ extension Date {
     }
 }
 
-private extension String {
+extension String {
     /// "30 nov. 2026" → "30 nov 2026". Only removes a full stop that follows a letter,
     /// so numeric dates ("30.11.2026") are left alone.
     var removingAbbreviationPeriods: String {
@@ -150,18 +156,40 @@ private extension String {
 }
 
 extension Double {
-    /// `32.5` → "32,5 %" (localized).
+    /// `32.5` → "32,5 %".
     var percentText: String {
-        (self / 100).formatted(.percent.precision(.fractionLength(1)))
+        (self / 100).formatted(.percent.precision(.fractionLength(1)).locale(.app))
     }
 
-    /// `32.4` → "32 %" (localized), for tight spaces like widgets.
+    /// `32.4` → "32 %", for tight spaces like widgets.
     var roundedPercentText: String {
-        (self / 100).formatted(.percent.precision(.fractionLength(0)))
+        (self / 100).formatted(.percent.precision(.fractionLength(0)).locale(.app))
     }
 
-    /// `1.25` → "+1,3 pt" (localized).
+    /// `1.25` → "+1,3 pt".
     var signedPointsText: String {
-        formatted(.number.precision(.fractionLength(1)).sign(strategy: .always(includingZero: false))) + " pt"
+        signedText + " pt"
+    }
+
+    /// `1.25` → "+1,3".
+    var signedText: String {
+        formatted(.number.precision(.fractionLength(1)).sign(strategy: .always(includingZero: false)).locale(.app))
+    }
+
+    /// `17.5` → "17,5", `17` → "17": a poll score without its unit.
+    var scoreText: String {
+        formatted(.number.precision(.fractionLength(0...1)).locale(.app))
+    }
+
+    /// `3.1` → "3,1".
+    var oneDecimalText: String {
+        formatted(.number.precision(.fractionLength(1)).locale(.app))
+    }
+}
+
+extension Int {
+    /// `1032` → "1 032".
+    var countText: String {
+        formatted(.number.locale(.app))
     }
 }

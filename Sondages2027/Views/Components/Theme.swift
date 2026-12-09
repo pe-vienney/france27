@@ -1,30 +1,28 @@
 import SwiftUI
 import UIKit
 
-/// App-wide colors. In dark mode the background is a very dark grey rather than pure black, and each
-/// card's shadow draws a thin white outline around it. The dark greys lean slightly towards the
-/// accent blue (the hue of the background glow), so the whole palette feels of a piece.
+/// App-wide colors: neutral greys, so the candidates' colors are the only color on screen. In dark
+/// mode the background is a very dark grey rather than pure black, and each card's shadow draws a
+/// thin white outline around it.
 extension Color {
     /// Behind every screen.
     static let appBackground = Color(UIColor { traits in
         traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.075, green: 0.082, blue: 0.098, alpha: 1)  // #13151A, darker, tinted blue
+            ? UIColor(red: 0.043, green: 0.043, blue: 0.047, alpha: 1)  // #0B0B0C, near black
             : .systemGroupedBackground
     })
 
-    /// Cards, a step lighter than the background and slightly see-through, so the background's
-    /// blue glow tints the cards it sits behind.
+    /// Cards: opaque, a step lighter than the background.
     static let cardBackground = Color(UIColor { traits in
         traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.133, green: 0.145, blue: 0.169, alpha: 0.78)  // #22252B, tinted blue
-            : UIColor.white.withAlphaComponent(0.8)
+            ? UIColor(red: 0.086, green: 0.086, blue: 0.090, alpha: 1)  // #161617
+            : .white
     })
 
-    /// Shadow color at one opacity in light mode and another in dark mode. A very dark blue-grey
-    /// rather than pure black, so shadows read as softer shade instead of grey smudges.
+    /// Shadow color at one opacity in light mode and another in dark mode.
     static func shadow(light: CGFloat, dark: CGFloat) -> Color {
         Color(UIColor { traits in
-            UIColor(red: 0.04, green: 0.05, blue: 0.09, alpha: traits.userInterfaceStyle == .dark ? dark : light)
+            UIColor(red: 0.05, green: 0.05, blue: 0.06, alpha: traits.userInterfaceStyle == .dark ? dark : light)
         })
     }
 }
@@ -64,10 +62,10 @@ enum CardShadow {
     /// Offset and blur double at each step (SwiftUI's blur radius is about half a CSS blur).
     /// Dark mode needs stronger layers to show against a dark background.
     static let depth: [ShadowLayer] = [
-        ShadowLayer(color: .shadow(light: 0.045, dark: 0.14), blur: 1, y: 1),
-        ShadowLayer(color: .shadow(light: 0.04, dark: 0.12), blur: 2, y: 2),
-        ShadowLayer(color: .shadow(light: 0.035, dark: 0.10), blur: 4, y: 4),
-        ShadowLayer(color: .shadow(light: 0.03, dark: 0.08), blur: 8, y: 8),
+        ShadowLayer(color: .shadow(light: 0.025, dark: 0.08), blur: 1, y: 1),
+        ShadowLayer(color: .shadow(light: 0.02, dark: 0.07), blur: 2, y: 2),
+        ShadowLayer(color: .shadow(light: 0.018, dark: 0.06), blur: 4, y: 4),
+        ShadowLayer(color: .shadow(light: 0.015, dark: 0.05), blur: 8, y: 8),
     ]
 }
 
@@ -90,14 +88,7 @@ extension View {
                             .offset(y: layer.y)
                     }
                 }
-                // The card is see-through, so cut its own shape out of the shadow layers: only
-                // what falls outside the card shows, and the card's middle shows the background.
-                .mask {
-                    Rectangle()
-                        .padding(-40)
-                        .overlay { shape.blendMode(.destinationOut) }
-                        .compositingGroup()
-                }
+                // Opaque, so it covers the shadow layers' middle: only their edges show.
                 shape.fill(Color.cardBackground)
             }
         }
@@ -141,22 +132,10 @@ enum Appearance: String, CaseIterable, Identifiable {
     }
 }
 
-/// Background of every screen: the app background with a very faint blue glow from the top-left
-/// corner. It stays put while the content scrolls.
+/// Background of every screen. It stays put while the content scrolls.
 struct AppBackground: View {
-    @Environment(\.colorScheme) private var colorScheme
-
     var body: some View {
-        Color.appBackground
-            .overlay {
-                RadialGradient(
-                    colors: [Color.accentColor.opacity(colorScheme == .dark ? 0.08 : 0.04), .clear],  // same blue as the accent
-                    center: .topLeading,
-                    startRadius: 0,
-                    endRadius: 520
-                )
-            }
-            .ignoresSafeArea()
+        Color.appBackground.ignoresSafeArea()
     }
 }
 
@@ -166,7 +145,7 @@ enum AppLayout {
     static let compactMargin: CGFloat = 16
     static let wideMargin: CGFloat = 80
     /// Space between cards (and the title and footer around them) on every page.
-    static let cardSpacing: CGFloat = 12
+    static let cardSpacing: CGFloat = 8
 }
 
 extension View {

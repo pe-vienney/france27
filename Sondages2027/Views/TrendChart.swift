@@ -54,7 +54,7 @@ struct TrendChart: View {
                             y: .value("Intentions de vote", value)
                         )
                         .foregroundStyle(by: .value("Candidat", candidate.shortName))
-                        .symbolSize(14)
+                        .symbolSize(6)
                         .opacity(0.3)
                     }
                 }
@@ -80,7 +80,7 @@ struct TrendChart: View {
                     )
                     .foregroundStyle(by: .value("Candidat", candidate.shortName))
                     .interpolationMethod(.monotone)
-                    .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                    .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
                 }
             }
 
@@ -101,16 +101,7 @@ struct TrendChart: View {
         }
         .chartForegroundStyleScale(domain: candidates.map(\.shortName), range: candidates.map(\.color))
         .chartYScale(domain: 0...yUpperBound)
-        .chartYAxis {
-            AxisMarks(position: .leading) { value in
-                AxisGridLine()
-                AxisValueLabel {
-                    if let percent = value.as(Double.self) {
-                        Text("\(Int(percent)) %")
-                    }
-                }
-            }
-        }
+        .quietChartAxes(dates: drawnSeries.values.flatMap { $0 }.map(\.date))
         .chartLegend(.hidden)
         .chartXSelection(value: $selectedDate)
     }
@@ -154,6 +145,49 @@ struct TrendChart: View {
     }
 }
 
+extension View {
+    /// Axes shared by the trend charts, kept out of the way of the lines: faint horizontal lines
+    /// every 10 points, labelled on the left, and month names along the bottom with no vertical
+    /// lines. A month that starts too close to the right edge for its name to fit is left
+    /// unlabelled rather than cut off.
+    func quietChartAxes(dates: [Date]) -> some View {
+        chartYAxis {
+            AxisMarks(position: .leading, values: .stride(by: 10)) { value in
+                AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
+                    .foregroundStyle(.quaternary)
+                AxisValueLabel {
+                    if let percent = value.as(Double.self) {
+                        Text(percent.roundedPercentText)
+                    }
+                }
+            }
+        }
+        .chartXAxis {
+            AxisMarks(values: Self.monthStarts(in: dates)) { value in
+                AxisValueLabel(collisionResolution: .greedy) {
+                    if let date = value.as(Date.self) {
+                        Text(date.formatted(.dateTime.month(.abbreviated).locale(.app)).removingAbbreviationPeriods)
+                    }
+                }
+            }
+        }
+    }
+
+    /// First day of each month inside the dates' span, except one in the last 8 % of it.
+    private static func monthStarts(in dates: [Date]) -> [Date] {
+        guard let first = dates.min(), let last = dates.max(), last > first else { return [] }
+        let calendar = Calendar.current
+        let cutoff = last.addingTimeInterval(-last.timeIntervalSince(first) * 0.08)
+        var starts: [Date] = []
+        var month = calendar.dateInterval(of: .month, for: first)?.end ?? first
+        while month <= cutoff {
+            starts.append(month)
+            month = calendar.date(byAdding: .month, value: 1, to: month) ?? last
+        }
+        return starts
+    }
+}
+
 /// Values of every candidate on the chart on one date, highest first, in two columns: the key
 /// (latest date) or the readout for the date selected on the chart.
 private struct SnapshotReadout: View {
@@ -191,28 +225,23 @@ private struct SnapshotReadout: View {
     }
 }
 
-/// A chart card's title with the period dropdown on the right ("3 mois ⌃⌄").
-struct ChartHeader: View {
-    let title: String
+/// The chart's period dropdown ("3 mois ⌃⌄").
+struct PeriodMenu: View {
     @Binding var range: TimeRange
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title).font(.headline)
-            Spacer()
-            Menu {
-                Picker("Période", selection: $range) {
-                    ForEach(TimeRange.allCases) { Text($0.title).tag($0) }
-                }
-            } label: {
-                HStack(spacing: 4) {
-                    Text(range.title)
-                    Image(systemName: "chevron.up.chevron.down")
-                        .imageScale(.small)
-                }
-                .font(.subheadline.weight(.medium))
+        Menu {
+            Picker("Période", selection: $range) {
+                ForEach(TimeRange.allCases) { Text($0.title).tag($0) }
             }
-            .accessibilityLabel("Période : \(range.title)")
+        } label: {
+            HStack(spacing: 4) {
+                Text(range.title)
+                Image(systemName: "chevron.up.chevron.down")
+                    .imageScale(.small)
+            }
+            .font(.subheadline.weight(.medium))
         }
+        .accessibilityLabel("Période : \(range.title)")
     }
 }

@@ -6,7 +6,9 @@ struct ChartFilters: Equatable, RawRepresentable {
     var pollsters: Set<String> = []
     /// Candidates drawn on the chart. `nil` = automatic (the top of the current ranking).
     var candidateIDs: Set<Candidate.ID>?
-    var showIndividualPolls = true
+    /// Off by default: every poll as a dot is detail. The margin band stays, since it says how
+    /// far apart two lines must be to mean anything.
+    var showIndividualPolls = false
     var showMarginOfError = true
 
     static let automaticCandidateCount = 7
@@ -26,11 +28,14 @@ struct ChartFilters: Equatable, RawRepresentable {
 
     // Stored as JSON in a String so it works with @AppStorage. (A separate Codable struct avoids
     // the infinite recursion you get when a RawRepresentable type is also Codable.)
+    // The display switches are saved as `pollDots` and `marginBand`: older versions saved them
+    // under other names, which are ignored, so everyone starts from the current defaults once
+    // while keeping their institutes and candidates.
     private struct Stored: Codable {
         var pollsters: [String]
         var candidateIDs: [String]?
-        var showIndividualPolls: Bool
-        var showMarginOfError: Bool?
+        var pollDots: Bool?
+        var marginBand: Bool?
     }
 
     init?(rawValue: String) {
@@ -38,16 +43,16 @@ struct ChartFilters: Equatable, RawRepresentable {
               let stored = try? JSONDecoder().decode(Stored.self, from: data) else { return nil }
         pollsters = Set(stored.pollsters)
         candidateIDs = stored.candidateIDs.map(Set.init)
-        showIndividualPolls = stored.showIndividualPolls
-        showMarginOfError = stored.showMarginOfError ?? true
+        showIndividualPolls = stored.pollDots ?? false
+        showMarginOfError = stored.marginBand ?? true
     }
 
     var rawValue: String {
         let stored = Stored(
             pollsters: pollsters.sorted(),
             candidateIDs: candidateIDs?.sorted(),
-            showIndividualPolls: showIndividualPolls,
-            showMarginOfError: showMarginOfError
+            pollDots: showIndividualPolls,
+            marginBand: showMarginOfError
         )
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
@@ -67,7 +72,9 @@ struct ChartFilterView: View {
             Card(raised: false) {
                 RowStack(endsCard: true, startsCard: true) {
                     Toggle("Afficher chaque sondage", isOn: $filters.showIndividualPolls)
+                        .tint(nil)  // the system's own "on" color, not the app's text-color tint
                     Toggle("Afficher la marge d'erreur", isOn: $filters.showMarginOfError)
+                        .tint(nil)
                 }
             }
 
