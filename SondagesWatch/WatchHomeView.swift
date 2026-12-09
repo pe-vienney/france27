@@ -87,7 +87,7 @@ struct WatchPollRow: View {
     private var topLine: String {
         poll.sortedResults.prefix(3).map { entry in
             let name = store.candidate(withID: entry.candidateID)?.shortName ?? entry.candidateID
-            return "\(name) \(entry.value.formatted(.number.precision(.fractionLength(0...1))))"
+            return "\(name) \(entry.value.scoreText)"
         }
         .joined(separator: " · ")
     }

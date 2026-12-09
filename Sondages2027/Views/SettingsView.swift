@@ -14,6 +14,7 @@ struct SettingsView: View {
             Card(title: "Alertes") {
                 RowStack(endsCard: true) {
                     Toggle("Nouveaux sondages", isOn: notificationsBinding)
+                        .tint(nil)  // the system's own "on" color, not the app's text-color tint
                 }
             }
 
@@ -31,15 +32,7 @@ struct SettingsView: View {
                 RowStack {
                     if let source = store.dataset.source {
                         if let url = source.trustedURL {
-                            Link(destination: url) {
-                                HStack {
-                                    DetailRow("Source", value: source.name)
-                                    Image(systemName: "arrow.up.right")
-                                        .font(.footnote.weight(.semibold))
-                                        .foregroundStyle(.tertiary)
-                                }
-                            }
-                            .foregroundStyle(.primary)
+                            LinkRow("Source", value: source.name, url: url)
                         } else {
                             DetailRow("Source", value: source.name)
                         }

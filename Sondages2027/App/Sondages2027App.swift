@@ -28,6 +28,10 @@ struct Sondages2027App: App {
         WindowGroup {
             RootView()
                 .environment(store)
+                .environment(\.locale, .app)  // French dates and numbers in charts and pickers too
+                // No accent color: buttons, links and highlights use the text color, so the
+                // candidates' colors are the only color on screen.
+                .tint(.primary)
                 .preferredColorScheme(appearance.colorScheme)
         }
         .onChange(of: scenePhase) { _, phase in

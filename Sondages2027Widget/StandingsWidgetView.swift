@@ -97,7 +97,6 @@ struct StandingsWidgetView: View {
         HStack(alignment: .firstTextBaseline) {
             Text(compact ? "France 27" : "France 27 · Présidentielle, 1er tour")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.tint)
                 .lineLimit(1)
                 .widgetAccentable()
             Spacer(minLength: 4)
@@ -205,7 +204,7 @@ private struct ChangeText: View {
     var body: some View {
         if let change {
             let rounded = (change * 10).rounded() / 10
-            Text(rounded == 0 ? "=" : rounded.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always())))
+            Text(rounded == 0 ? "=" : rounded.signedText)
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(rounded > 0 ? .green : rounded < 0 ? .red : .secondary)
         } else {

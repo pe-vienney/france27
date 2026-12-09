@@ -7,7 +7,7 @@ struct ChartFilterTests {
         var filters = ChartFilters()
         filters.pollsters = ["Ifop", "Elabe"]
         filters.candidateIDs = ["marine-le-pen", "david-lisnard"]
-        filters.showIndividualPolls = false
+        filters.showIndividualPolls = true  // off by default
 
         let restored = try #require(ChartFilters(rawValue: filters.rawValue))
         #expect(restored == filters)
