@@ -142,24 +142,6 @@ struct HomeView: View {
         Card {
             ChartHeader(title: "Évolution", range: $range)
 
-            if filters.isFiltered {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(filterSummary)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                    Spacer()
-                    Button("Réinitialiser") {
-                        // Clears institutes and candidates; keeps the display switches.
-                        let (showPolls, showMargin) = (filters.showIndividualPolls, filters.showMarginOfError)
-                        filters = ChartFilters()
-                        filters.showIndividualPolls = showPolls
-                        filters.showMarginOfError = showMargin
-                    }
-                    .font(.caption.weight(.medium))
-                }
-            }
-
             if shownCandidates.isEmpty {
                 ContentUnavailableView {
                     Label("Aucun candidat sélectionné", systemImage: "person.crop.circle.badge.questionmark")
@@ -297,19 +279,6 @@ struct HomeView: View {
         store.polls.filter { poll in
             poll.midpoint >= lowerBound && (filters.pollsters.isEmpty || filters.pollsters.contains(poll.pollster))
         }
-    }
-
-    /// "Ifop, Elabe · 5 candidats"
-    private var filterSummary: String {
-        var parts: [String] = []
-        if !filters.pollsters.isEmpty {
-            parts.append(filters.pollsters.sorted().joined(separator: ", "))
-        }
-        if filters.candidateIDs != nil {
-            let count = shownCandidates.count
-            parts.append(count == 1 ? "1 candidat" : "\(count) candidats")
-        }
-        return parts.joined(separator: " · ")
     }
 }
 
