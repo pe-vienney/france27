@@ -51,11 +51,16 @@ private struct CardBackground: ViewModifier {
 struct StandingRow: View {
     let standing: Standing
 
+    /// Half the name's cap height: lifts the dot from the baseline to the middle of the name.
+    @ScaledMetric(relativeTo: .body) private var dotLift: CGFloat = 6
+
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
             Circle()
                 .fill(standing.candidate.color)
                 .frame(width: 6, height: 6)  // same size as the timeline dots
+                // Centred on the name's line rather than on the name and party together.
+                .alignmentGuide(.firstTextBaseline) { $0.height / 2 + dotLift }
             VStack(alignment: .leading, spacing: 2) {
                 Text(standing.candidate.name)
                     .font(.body.weight(.medium))
@@ -109,11 +114,16 @@ struct CampaignTimeline: View {
 
     private var canExpand: Bool { events.count > collapsedCount }
 
+    /// A timing curve rather than a spring: it lands exactly on its end value. A spring stops
+    /// short and snaps the rest, which over the hidden rows' height (over 1,000 pt) showed as a
+    /// jump at the end of the collapse. Fast at first, then a long, gentle landing.
+    private static let revealAnimation = Animation.timingCurve(0.2, 0, 0, 1, duration: 0.5)
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // Every event is always laid out; `RevealStack` only shows the first rows' height when
             // collapsed. Expanding reveals the rest from the top down and collapsing hides it
-            // again, with nothing fading.
+            // again, behind a soft edge while it moves.
             RevealStack(visibleCount: canExpand ? collapsedCount : events.count, progress: isExpanded ? 1 : 0) {
                 ForEach(Array(events.enumerated()), id: \.element.id) { index, event in
                     TimelineRow(marker: .dot(highlighted: index == 0), next: nextMarker(after: index)) {
@@ -129,17 +139,11 @@ struct CampaignTimeline: View {
                     .accessibilityHidden(canExpand && !isExpanded && index >= collapsedCount)
                 }
             }
-            // Hides the collapsed rows below the bottom edge only: the sides and top are left open
-            // so the newest dot's pulse isn't cut off.
-            .mask {
-                Rectangle()
-                    .padding(.horizontal, -Card<EmptyView>.padding)
-                    .padding(.top, -Card<EmptyView>.padding)
-            }
+            .modifier(RevealEdge(progress: isExpanded ? 1 : 0))
 
             if canExpand {
                 Button {
-                    withAnimation(.snappy) { isExpanded.toggle() }
+                    withAnimation(Self.revealAnimation) { isExpanded.toggle() }
                 } label: {
                     TimelineRow(marker: .toggle(expanded: isExpanded), next: nil) {
                         Text(isExpanded ? "Réduire" : "Tout afficher · \(events.count)")
@@ -198,6 +202,38 @@ private struct RevealStack: Layout {
             subview.place(at: CGPoint(x: bounds.minX, y: y), anchor: .topLeading,
                           proposal: ProposedViewSize(width: bounds.width, height: height))
             y += height
+        }
+    }
+}
+
+/// Clips the `RevealStack` at its bottom edge only (the sides and top stay open so the newest dot's
+/// pulse isn't cut off). While the stack expands or collapses, that edge fades the rows out over
+/// its last few points instead of cutting them sharply; at rest it is a plain edge, so the last
+/// row shown isn't faded.
+private struct RevealEdge: ViewModifier, @MainActor Animatable {
+    var progress: CGFloat
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    private static let fadeHeight: CGFloat = 48
+
+    func body(content: Content) -> some View {
+        // 0 at rest, full strength once a tenth of the way in either direction.
+        let strength = min(1, 10 * min(progress, 1 - progress))
+        content.mask {
+            VStack(spacing: 0) {
+                Rectangle()
+                LinearGradient(
+                    colors: [.black, .black.opacity(1 - strength)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .frame(height: Self.fadeHeight)
+            }
+            .padding(.horizontal, -Card<EmptyView>.padding)
+            .padding(.top, -Card<EmptyView>.padding)
         }
     }
 }

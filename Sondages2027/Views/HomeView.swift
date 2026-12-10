@@ -163,28 +163,18 @@ struct HomeView: View {
     private var rankingCard: some View {
         CardSection("Moyenne au \(store.asOfDate.formatted(.dateTime.day().month(.wide).locale(.app)))") {
             // Rows of candidates: one per row when narrow; unfolded, as many columns as fit (2 on
-            // iPhone Duo, 3 on a wide iPad). Dividers run edge to edge between rows.
+            // iPhone Duo, 3 on a wide iPad). Each tile has the card's padding on every side, and
+            // the dividers between rows and columns run edge to edge.
             let columns = rankingColumns
             let rows = stride(from: 0, to: store.standings.count, by: columns).map {
                 Array(store.standings[$0..<min($0 + columns, store.standings.count)])
             }
             VStack(spacing: 0) {
                 ForEach(rows.indices, id: \.self) { index in
-                    if index > 0 {
-                        Divider()
-                            .padding(.horizontal, -Card<EmptyView>.padding)
-                    }
-                    // Half the column gap on each side of the vertical dividers between columns.
-                    HStack(alignment: .top, spacing: rankingColumnSpacing / 2) {
+                    if index > 0 { Divider() }
+                    HStack(alignment: .top, spacing: 0) {
                         ForEach(0..<columns, id: \.self) { column in
-                            if column > 0 {
-                                // Full height, and through the card's padding at its top and
-                                // bottom, so it meets the row dividers and the card's edges.
-                                let overhang = Card<EmptyView>.padding - rankingRowPadding
-                                Divider()
-                                    .padding(.top, index == 0 ? -overhang : 0)
-                                    .padding(.bottom, index == rows.count - 1 ? -overhang : 0)
-                            }
+                            if column > 0 { Divider() }  // full height of the row
                             if column < rows[index].count {
                                 rankingRow(rows[index][column])
                                     .frame(maxWidth: .infinity)
@@ -197,31 +187,30 @@ struct HomeView: View {
                     .fixedSize(horizontal: false, vertical: true)  // dividers as tall as the row
                 }
             }
-            // The first and last rows' own padding would add to the card's: the card's padding
-            // alone starts and ends it, like on the sides.
-            .padding(.vertical, -rankingRowPadding)
+            // The tiles bring their own padding, so the card's own is taken back out: the grid
+            // fills the card, edge to edge.
+            .padding(-Card<EmptyView>.padding)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { rankingWidth = $0 }
         }
     }
 
-    private let rankingColumnSpacing: CGFloat = 24
-
     private var rankingColumns: Int {
         guard isWide else { return 1 }
-        return max(1, Int((rankingWidth + rankingColumnSpacing) / (250 + rankingColumnSpacing)))
+        return max(1, Int(rankingWidth / 280))
     }
-
-    private let rankingRowPadding: CGFloat = 10
 
     private func rankingRow(_ standing: Standing) -> some View {
         NavigationLink(value: Route.candidate(standing.candidate.id)) {
             HStack(spacing: 8) {
                 StandingRow(standing: standing)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                // Unfolded, the tiles read as tappable on their own; the room goes to the names.
+                if rankingColumns == 1 {
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
             }
-            .padding(.vertical, rankingRowPadding)
+            .padding(Card<EmptyView>.padding)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
