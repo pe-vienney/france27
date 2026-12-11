@@ -5,9 +5,9 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242115201
+    "revisionID": 242162891
   },
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-11",
   "candidates": [
     {
       "id": "nathalie-arthaud",
@@ -45,11 +45,32 @@
       "colorHex": "#E91E8C"
     },
     {
+      "id": "gabriel-attal",
+      "name": "Gabriel Attal",
+      "shortName": "Attal",
+      "party": "RE",
+      "colorHex": "#F2A900"
+    },
+    {
       "id": "edouard-philippe",
       "name": "Édouard Philippe",
       "shortName": "Philippe",
       "party": "HOR",
       "colorHex": "#2FA4E7"
+    },
+    {
+      "id": "dominique-de-villepin",
+      "name": "Dominique de Villepin",
+      "shortName": "Villepin",
+      "party": "LFH",
+      "colorHex": "#78909C"
+    },
+    {
+      "id": "bruno-retailleau",
+      "name": "Bruno Retailleau",
+      "shortName": "Retailleau",
+      "party": "LR",
+      "colorHex": "#7E57C2"
     },
     {
       "id": "david-lisnard",
@@ -85,27 +106,6 @@
       "shortName": "Riner",
       "party": "Divers",
       "colorHex": "#26A69A"
-    },
-    {
-      "id": "gabriel-attal",
-      "name": "Gabriel Attal",
-      "shortName": "Attal",
-      "party": "RE",
-      "colorHex": "#F2A900"
-    },
-    {
-      "id": "dominique-de-villepin",
-      "name": "Dominique de Villepin",
-      "shortName": "Villepin",
-      "party": "LFH",
-      "colorHex": "#78909C"
-    },
-    {
-      "id": "bruno-retailleau",
-      "name": "Bruno Retailleau",
-      "shortName": "Retailleau",
-      "party": "LR",
-      "colorHex": "#7E57C2"
     },
     {
       "id": "natacha-polony",
@@ -341,6 +341,217 @@
     }
   ],
   "polls": [
+    {
+      "id": "opinionway-2026-12-09-h3",
+      "surveyID": "opinionway-2026-12-09",
+      "pollster": "OpinionWay",
+      "sponsor": "Les Échos et Radio Classique",
+      "fieldworkStart": "2026-12-08",
+      "fieldworkEnd": "2026-12-09",
+      "sampleSize": 945,
+      "scenario": "Hypothèse 3",
+      "scenarioIndex": 2,
+      "isPrimaryScenario": false,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 2.0,
+        "raphael-glucksmann": 12.0,
+        "edouard-philippe": 8.0,
+        "dominique-de-villepin": 2.0,
+        "david-lisnard": 18.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 35.0,
+        "eric-zemmour": 3.0,
+        "teddy-riner": 0.5
+      }
+    },
+    {
+      "id": "opinionway-2026-12-09-h2",
+      "surveyID": "opinionway-2026-12-09",
+      "pollster": "OpinionWay",
+      "sponsor": "Les Échos et Radio Classique",
+      "fieldworkStart": "2026-12-08",
+      "fieldworkEnd": "2026-12-09",
+      "sampleSize": 945,
+      "scenario": "Hypothèse 2",
+      "scenarioIndex": 1,
+      "isPrimaryScenario": false,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 17.0,
+        "fabien-roussel": 1.0,
+        "marine-tondelier": 1.0,
+        "raphael-glucksmann": 12.0,
+        "edouard-philippe": 9.0,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 3.0,
+        "david-lisnard": 16.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 34.0,
+        "eric-zemmour": 3.0,
+        "teddy-riner": 1.0
+      }
+    },
+    {
+      "id": "opinionway-2026-12-09-h1",
+      "surveyID": "opinionway-2026-12-09",
+      "pollster": "OpinionWay",
+      "sponsor": "Les Échos et Radio Classique",
+      "fieldworkStart": "2026-12-08",
+      "fieldworkEnd": "2026-12-09",
+      "sampleSize": 945,
+      "scenario": "Hypothèse 1",
+      "scenarioIndex": 0,
+      "isPrimaryScenario": true,
+      "sourceURL": null,
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 1.0,
+        "marine-tondelier": 1.0,
+        "raphael-glucksmann": 12.0,
+        "gabriel-attal": 2.0,
+        "edouard-philippe": 7.0,
+        "dominique-de-villepin": 1.0,
+        "bruno-retailleau": 3.0,
+        "david-lisnard": 16.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 34.0,
+        "eric-zemmour": 3.0,
+        "teddy-riner": 0.5
+      }
+    },
+    {
+      "id": "ifop-2026-12-09-h5",
+      "surveyID": "ifop-2026-12-09",
+      "pollster": "Ifop",
+      "sponsor": "LCI et Sud Radio",
+      "fieldworkStart": "2026-12-07",
+      "fieldworkEnd": "2026-12-09",
+      "sampleSize": 1884,
+      "scenario": "Hypothèse 5",
+      "scenarioIndex": 4,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 21.0,
+        "fabien-roussel": 3.0,
+        "raphael-glucksmann": 15.0,
+        "david-lisnard": 23.0,
+        "nicolas-dupont-aignan": 2.0,
+        "marine-le-pen": 32.0,
+        "eric-zemmour": 3.5
+      }
+    },
+    {
+      "id": "ifop-2026-12-09-h4",
+      "surveyID": "ifop-2026-12-09",
+      "pollster": "Ifop",
+      "sponsor": "LCI et Sud Radio",
+      "fieldworkStart": "2026-12-07",
+      "fieldworkEnd": "2026-12-09",
+      "sampleSize": 1884,
+      "scenario": "Hypothèse 4",
+      "scenarioIndex": 3,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 20.0,
+        "fabien-roussel": 3.5,
+        "raphael-glucksmann": 15.5,
+        "edouard-philippe": 17.0,
+        "nicolas-dupont-aignan": 3.0,
+        "marine-le-pen": 35.0,
+        "eric-zemmour": 5.0
+      }
+    },
+    {
+      "id": "ifop-2026-12-09-h3",
+      "surveyID": "ifop-2026-12-09",
+      "pollster": "Ifop",
+      "sponsor": "LCI et Sud Radio",
+      "fieldworkStart": "2026-12-07",
+      "fieldworkEnd": "2026-12-09",
+      "sampleSize": 1884,
+      "scenario": "Hypothèse 3",
+      "scenarioIndex": 2,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 18.5,
+        "fabien-roussel": 2.0,
+        "raphael-glucksmann": 12.0,
+        "edouard-philippe": 9.0,
+        "dominique-de-villepin": 3.0,
+        "david-lisnard": 19.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 32.0,
+        "eric-zemmour": 3.0
+      }
+    },
+    {
+      "id": "ifop-2026-12-09-h2",
+      "surveyID": "ifop-2026-12-09",
+      "pollster": "Ifop",
+      "sponsor": "LCI et Sud Radio",
+      "fieldworkStart": "2026-12-07",
+      "fieldworkEnd": "2026-12-09",
+      "sampleSize": 1884,
+      "scenario": "Hypothèse 2",
+      "scenarioIndex": 1,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "results": {
+        "nathalie-arthaud": 0.5,
+        "jean-luc-melenchon": 18.5,
+        "fabien-roussel": 2.0,
+        "raphael-glucksmann": 11.0,
+        "gabriel-attal": 3.0,
+        "edouard-philippe": 7.0,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 2.0,
+        "david-lisnard": 18.0,
+        "nicolas-dupont-aignan": 1.0,
+        "marine-le-pen": 32.0,
+        "eric-zemmour": 3.0
+      }
+    },
+    {
+      "id": "ifop-2026-12-09-h1",
+      "surveyID": "ifop-2026-12-09",
+      "pollster": "Ifop",
+      "sponsor": "LCI et Sud Radio",
+      "fieldworkStart": "2026-12-07",
+      "fieldworkEnd": "2026-12-09",
+      "sampleSize": 1884,
+      "scenario": "Hypothèse 1",
+      "scenarioIndex": 0,
+      "isPrimaryScenario": true,
+      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "results": {
+        "nathalie-arthaud": 0.0,
+        "jean-luc-melenchon": 18.0,
+        "fabien-roussel": 2.0,
+        "marine-tondelier": 1.5,
+        "raphael-glucksmann": 10.0,
+        "gabriel-attal": 3.0,
+        "edouard-philippe": 7.0,
+        "dominique-de-villepin": 1.5,
+        "bruno-retailleau": 2.0,
+        "david-lisnard": 17.0,
+        "nicolas-dupont-aignan": 1.5,
+        "marine-le-pen": 31.0,
+        "eric-zemmour": 3.0,
+        "natacha-polony": 1.0,
+        "teddy-riner": 1.5
+      }
+    },
     {
       "id": "odoxa-2026-12-03-h3",
       "surveyID": "odoxa-2026-12-03",
