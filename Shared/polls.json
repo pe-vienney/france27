@@ -5,9 +5,9 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242214842
+    "revisionID": 242227225
   },
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "candidates": [
     {
       "id": "nathalie-arthaud",
@@ -101,6 +101,13 @@
       "colorHex": "#6D4C41"
     },
     {
+      "id": "natacha-polony",
+      "name": "Natacha Polony",
+      "shortName": "Polony",
+      "party": "Divers",
+      "colorHex": "#BDBDBD"
+    },
+    {
       "id": "teddy-riner",
       "name": "Teddy Riner",
       "shortName": "Riner",
@@ -108,18 +115,18 @@
       "colorHex": "#26A69A"
     },
     {
-      "id": "natacha-polony",
-      "name": "Natacha Polony",
-      "shortName": "Polony",
-      "party": "Divers",
-      "colorHex": "#8D6E63"
+      "id": "francois-hollande",
+      "name": "François Hollande",
+      "shortName": "Hollande",
+      "party": "PS",
+      "colorHex": "#F06292"
     },
     {
       "id": "karim-bouamrane",
       "name": "Karim Bouamrane",
       "shortName": "Bouamrane",
       "party": "PS",
-      "colorHex": "#5C6BC0",
+      "colorHex": "#AB47BC",
       "withdrawn": true
     },
     {
@@ -127,7 +134,7 @@
       "name": "François Asselineau",
       "shortName": "Asselineau",
       "party": "UPR",
-      "colorHex": "#AB47BC"
+      "colorHex": "#29B6F6"
     },
     {
       "id": "francois-ruffin",
@@ -141,14 +148,7 @@
       "name": "Christine Lagarde",
       "shortName": "Lagarde",
       "party": "Divers",
-      "colorHex": "#9CCC65"
-    },
-    {
-      "id": "francois-hollande",
-      "name": "François Hollande",
-      "shortName": "Hollande",
-      "party": "PS",
-      "colorHex": "#F06292"
+      "colorHex": "#FF7043"
     },
     {
       "id": "olivier-faure",
@@ -341,6 +341,130 @@
     }
   ],
   "polls": [
+    {
+      "id": "elabe-2026-12-11-h5",
+      "surveyID": "elabe-2026-12-11",
+      "pollster": "Elabe",
+      "sponsor": "BFM TV et La Tribune Dimanche",
+      "fieldworkStart": "2026-12-10",
+      "fieldworkEnd": "2026-12-11",
+      "sampleSize": 1420,
+      "scenario": "Hypothèse 5",
+      "scenarioIndex": 4,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 19.0,
+        "fabien-roussel": 3.0,
+        "raphael-glucksmann": 15.5,
+        "edouard-philippe": 15.5,
+        "nicolas-dupont-aignan": 3.5,
+        "marine-le-pen": 38.5,
+        "eric-zemmour": 4.0
+      }
+    },
+    {
+      "id": "elabe-2026-12-11-h4",
+      "surveyID": "elabe-2026-12-11",
+      "pollster": "Elabe",
+      "sponsor": "BFM TV et La Tribune Dimanche",
+      "fieldworkStart": "2026-12-10",
+      "fieldworkEnd": "2026-12-11",
+      "sampleSize": 1420,
+      "scenario": "Hypothèse 4",
+      "scenarioIndex": 3,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 19.0,
+        "fabien-roussel": 2.5,
+        "raphael-glucksmann": 17.0,
+        "david-lisnard": 21.0,
+        "nicolas-dupont-aignan": 3.5,
+        "marine-le-pen": 33.0,
+        "eric-zemmour": 3.0
+      }
+    },
+    {
+      "id": "elabe-2026-12-11-h3",
+      "surveyID": "elabe-2026-12-11",
+      "pollster": "Elabe",
+      "sponsor": "BFM TV et La Tribune Dimanche",
+      "fieldworkStart": "2026-12-10",
+      "fieldworkEnd": "2026-12-11",
+      "sampleSize": 1420,
+      "scenario": "Hypothèse 3",
+      "scenarioIndex": 2,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 20.0,
+        "fabien-roussel": 3.0,
+        "francois-hollande": 8.0,
+        "edouard-philippe": 10.5,
+        "david-lisnard": 19.5,
+        "nicolas-dupont-aignan": 3.0,
+        "marine-le-pen": 32.0,
+        "eric-zemmour": 3.0
+      }
+    },
+    {
+      "id": "elabe-2026-12-11-h2",
+      "surveyID": "elabe-2026-12-11",
+      "pollster": "Elabe",
+      "sponsor": "BFM TV et La Tribune Dimanche",
+      "fieldworkStart": "2026-12-10",
+      "fieldworkEnd": "2026-12-11",
+      "sampleSize": 1420,
+      "scenario": "Hypothèse 2",
+      "scenarioIndex": 1,
+      "isPrimaryScenario": false,
+      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "results": {
+        "nathalie-arthaud": 1.5,
+        "jean-luc-melenchon": 18.5,
+        "fabien-roussel": 2.0,
+        "raphael-glucksmann": 13.0,
+        "edouard-philippe": 9.5,
+        "david-lisnard": 18.0,
+        "nicolas-dupont-aignan": 3.0,
+        "marine-le-pen": 31.0,
+        "eric-zemmour": 3.5
+      }
+    },
+    {
+      "id": "elabe-2026-12-11-h1",
+      "surveyID": "elabe-2026-12-11",
+      "pollster": "Elabe",
+      "sponsor": "BFM TV et La Tribune Dimanche",
+      "fieldworkStart": "2026-12-10",
+      "fieldworkEnd": "2026-12-11",
+      "sampleSize": 1420,
+      "scenario": "Hypothèse 1",
+      "scenarioIndex": 0,
+      "isPrimaryScenario": true,
+      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "results": {
+        "nathalie-arthaud": 1.0,
+        "jean-luc-melenchon": 17.0,
+        "fabien-roussel": 1.5,
+        "marine-tondelier": 1.5,
+        "raphael-glucksmann": 11.5,
+        "gabriel-attal": 3.0,
+        "edouard-philippe": 6.5,
+        "dominique-de-villepin": 2.0,
+        "bruno-retailleau": 2.5,
+        "david-lisnard": 14.5,
+        "nicolas-dupont-aignan": 3.0,
+        "marine-le-pen": 30.0,
+        "eric-zemmour": 3.0,
+        "natacha-polony": 1.5,
+        "teddy-riner": 1.5
+      }
+    },
     {
       "id": "opinionway-2026-12-09-h3",
       "surveyID": "opinionway-2026-12-09",
