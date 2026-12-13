@@ -5,7 +5,7 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242227225
+    "revisionID": 242272994
   },
   "updatedAt": "2026-12-13",
   "candidates": [
@@ -352,7 +352,7 @@
       "scenario": "Hypothèse 5",
       "scenarioIndex": 4,
       "isPrimaryScenario": false,
-      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 19.0,
@@ -375,7 +375,7 @@
       "scenario": "Hypothèse 4",
       "scenarioIndex": 3,
       "isPrimaryScenario": false,
-      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 19.0,
@@ -398,7 +398,7 @@
       "scenario": "Hypothèse 3",
       "scenarioIndex": 2,
       "isPrimaryScenario": false,
-      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 20.0,
@@ -422,7 +422,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.5,
         "jean-luc-melenchon": 18.5,
@@ -446,7 +446,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 17.0,
@@ -476,7 +476,7 @@
       "scenario": "Hypothèse 3",
       "scenarioIndex": 2,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 18.0,
@@ -502,7 +502,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 17.0,
@@ -530,7 +530,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 18.0,
@@ -559,7 +559,7 @@
       "scenario": "Hypothèse 5",
       "scenarioIndex": 4,
       "isPrimaryScenario": false,
-      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.5,
         "jean-luc-melenchon": 21.0,
@@ -582,7 +582,7 @@
       "scenario": "Hypothèse 4",
       "scenarioIndex": 3,
       "isPrimaryScenario": false,
-      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 20.0,
@@ -605,7 +605,7 @@
       "scenario": "Hypothèse 3",
       "scenarioIndex": 2,
       "isPrimaryScenario": false,
-      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.5,
         "jean-luc-melenchon": 18.5,
@@ -630,7 +630,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.5,
         "jean-luc-melenchon": 18.5,
@@ -657,7 +657,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.0,
         "jean-luc-melenchon": 18.0,
@@ -10570,6 +10570,10 @@
     }
   ],
   "events": [
+    {
+      "date": "2026-12-13",
+      "text": "Marine Tondelier, secrétaire nationale des Écologistes (LE), retire sa candidature et se rallie à Jean-Luc Mélenchon, à la suite de l'approbation de l'accord avec la France insoumise (LFI) par les militants écologistes."
+    },
     {
       "date": "2026-11-21",
       "text": "François Ruffin, président de Debout ! (D!), retire sa candidature."
