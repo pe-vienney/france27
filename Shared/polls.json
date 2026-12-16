@@ -5,7 +5,7 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242342296
+    "revisionID": 242364538
   },
   "updatedAt": "2026-12-16",
   "candidates": [
@@ -97,7 +97,7 @@
       "id": "teddy-riner",
       "name": "Teddy Riner",
       "shortName": "Riner",
-      "party": "Divers",
+      "party": "SE",
       "colorHex": "#26A69A"
     },
     {
@@ -352,7 +352,7 @@
       "scenario": null,
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.5,
         "jean-luc-melenchon": 19.0,
@@ -489,8 +489,8 @@
         "nicolas-dupont-aignan": 3.0,
         "marine-le-pen": 30.0,
         "eric-zemmour": 3.0,
-        "natacha-polony": 1.5,
-        "teddy-riner": 1.5
+        "teddy-riner": 1.5,
+        "natacha-polony": 1.5
       }
     },
     {
@@ -700,8 +700,8 @@
         "nicolas-dupont-aignan": 1.5,
         "marine-le-pen": 31.0,
         "eric-zemmour": 3.0,
-        "natacha-polony": 1.0,
-        "teddy-riner": 1.5
+        "teddy-riner": 1.5,
+        "natacha-polony": 1.0
       }
     },
     {
@@ -914,8 +914,8 @@
         "nicolas-dupont-aignan": 2.0,
         "marine-le-pen": 29.5,
         "eric-zemmour": 3.0,
-        "natacha-polony": 1.0,
-        "teddy-riner": 1.5
+        "teddy-riner": 1.5,
+        "natacha-polony": 1.0
       }
     },
     {
@@ -1257,9 +1257,9 @@
         "nicolas-dupont-aignan": 1.5,
         "marine-le-pen": 34.0,
         "eric-zemmour": 2.0,
+        "teddy-riner": 1.5,
         "karim-bouamrane": 0.0,
-        "natacha-polony": 1.0,
-        "teddy-riner": 1.5
+        "natacha-polony": 1.0
       }
     },
     {
@@ -1317,8 +1317,8 @@
         "nicolas-dupont-aignan": 2.0,
         "marine-le-pen": 33.0,
         "eric-zemmour": 3.0,
-        "karim-bouamrane": 0.5,
-        "teddy-riner": 2.0
+        "teddy-riner": 2.0,
+        "karim-bouamrane": 0.5
       }
     },
     {
@@ -1347,9 +1347,9 @@
         "nicolas-dupont-aignan": 2.0,
         "marine-le-pen": 28.5,
         "eric-zemmour": 2.0,
+        "teddy-riner": 2.0,
         "francois-asselineau": 1.5,
-        "natacha-polony": 2.0,
-        "teddy-riner": 2.0
+        "natacha-polony": 2.0
       }
     },
     {
@@ -1824,8 +1824,8 @@
         "nicolas-dupont-aignan": 1.5,
         "marine-le-pen": 32.0,
         "eric-zemmour": 3.0,
-        "natacha-polony": 1.0,
         "teddy-riner": 4.0,
+        "natacha-polony": 1.0,
         "francois-ruffin": 2.0
       }
     },
@@ -1854,8 +1854,8 @@
         "nicolas-dupont-aignan": 2.0,
         "marine-le-pen": 31.0,
         "eric-zemmour": 3.0,
-        "natacha-polony": 1.5,
-        "teddy-riner": 4.5
+        "teddy-riner": 4.5,
+        "natacha-polony": 1.5
       }
     },
     {
@@ -2040,8 +2040,8 @@
         "nicolas-dupont-aignan": 2.0,
         "marine-le-pen": 31.0,
         "eric-zemmour": 3.0,
-        "karim-bouamrane": 0.5,
-        "teddy-riner": 4.0
+        "teddy-riner": 4.0,
+        "karim-bouamrane": 0.5
       }
     },
     {
@@ -2149,10 +2149,10 @@
         "nicolas-dupont-aignan": 2.0,
         "marine-le-pen": 27.0,
         "eric-zemmour": 2.0,
+        "teddy-riner": 2.0,
         "francois-asselineau": 1.0,
         "christine-lagarde": 8.0,
         "natacha-polony": 2.5,
-        "teddy-riner": 2.0,
         "francois-ruffin": 1.5
       }
     },
