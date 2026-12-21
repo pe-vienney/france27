@@ -5,9 +5,9 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242513967
+    "revisionID": 242557558
   },
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "candidates": [
     {
       "id": "nathalie-arthaud",
@@ -352,7 +352,7 @@
       "scenario": "Hypothèse 3",
       "scenarioIndex": 2,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 18.0,
@@ -379,7 +379,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 19.0,
@@ -406,7 +406,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 19.0,
@@ -434,7 +434,7 @@
       "scenario": "Hypothèse 4",
       "scenarioIndex": 3,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.0,
         "jean-luc-melenchon": 21.5,
@@ -457,7 +457,7 @@
       "scenario": "Hypothèse 3",
       "scenarioIndex": 2,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.5,
         "jean-luc-melenchon": 21.5,
@@ -480,7 +480,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.0,
         "jean-luc-melenchon": 20.0,
@@ -505,7 +505,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
       "results": {
         "nathalie-arthaud": 0.5,
         "jean-luc-melenchon": 19.0,
@@ -534,7 +534,7 @@
       "scenario": "Hypothèse 6",
       "scenarioIndex": 5,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "results": {
         "nathalie-arthaud": 2.0,
         "jean-luc-melenchon": 15.0,
@@ -562,7 +562,7 @@
       "scenario": "Hypothèse 5",
       "scenarioIndex": 4,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 15.0,
@@ -588,7 +588,7 @@
       "scenario": "Hypothèse 4",
       "scenarioIndex": 3,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "results": {
         "nathalie-arthaud": 2.0,
         "jean-luc-melenchon": 16.0,
@@ -612,7 +612,7 @@
       "scenario": "Hypothèse 3",
       "scenarioIndex": 2,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 16.0,
@@ -636,7 +636,7 @@
       "scenario": "Hypothèse 2",
       "scenarioIndex": 1,
       "isPrimaryScenario": false,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "results": {
         "nathalie-arthaud": 2.0,
         "jean-luc-melenchon": 14.0,
@@ -662,7 +662,7 @@
       "scenario": "Hypothèse 1",
       "scenarioIndex": 0,
       "isPrimaryScenario": true,
-      "sourceURL": null,
+      "sourceURL": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "results": {
         "nathalie-arthaud": 1.0,
         "jean-luc-melenchon": 13.0,
