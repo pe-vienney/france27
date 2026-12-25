@@ -5,9 +5,9 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242557558
+    "revisionID": 242684719
   },
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-25",
   "candidates": [
     {
       "id": "nathalie-arthaud",
@@ -104,7 +104,7 @@
       "id": "natacha-polony",
       "name": "Natacha Polony",
       "shortName": "Polony",
-      "party": "Divers",
+      "party": "SE",
       "colorHex": "#BDBDBD"
     },
     {
@@ -301,7 +301,7 @@
       "id": "bernard-cazeneuve",
       "name": "Bernard Cazeneuve",
       "shortName": "Cazeneuve",
-      "party": "PS/DVG",
+      "party": "PS / DVG",
       "colorHex": "#BDBDBD"
     },
     {
@@ -336,7 +336,7 @@
       "id": "carole-delga",
       "name": "Carole Delga",
       "shortName": "Delga",
-      "party": "PS/DVG",
+      "party": "PS / DVG",
       "colorHex": "#9CCC65"
     }
   ],
@@ -10939,6 +10939,10 @@
   ],
   "events": [
     {
+      "date": "2026-12-23",
+      "text": "L’élection présidentielle est avancée d’une semaine. Le premier tour se fera le 11 avril 2027."
+    },
+    {
       "date": "2026-12-13",
       "text": "Marine Tondelier, secrétaire nationale des Écologistes (LE), retire sa candidature en faveur de Jean-Luc Mélenchon, suite à l'accord avec La France insoumise (LFI), approuvé par les militants écologistes."
     },
@@ -10948,11 +10952,11 @@
     },
     {
       "date": "2026-11-20",
-      "text": "Dominique de Villepin, président de La France humaniste, officialise sa candidature."
+      "text": "Dominique de Villepin, président de La France humaniste (LFH), officialise sa candidature."
     },
     {
-      "date": "2026-11-16",
-      "text": "Débat présidentiel rassemblant 5 candidats : Attal, Glucksmann, Le Pen, Mélenchon, Retailleau."
+      "date": "2026-11-09",
+      "text": "Teddy Riner annonce sa candidature."
     },
     {
       "date": "2026-10-11",
@@ -11017,14 +11021,6 @@
     {
       "date": "2025-09-08",
       "text": "Le gouvernement Bayrou tombe après la non-confiance de l'Assemblée Nationale."
-    },
-    {
-      "date": "2025-06-06",
-      "text": "Olivier Faure est réélu premier secrétaire du Parti socialiste."
-    },
-    {
-      "date": "2025-05-18",
-      "text": "Bruno Retailleau est élu président des Républicains."
     },
     {
       "date": "2025-04-10",
