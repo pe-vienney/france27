@@ -5,9 +5,9 @@
     "name": "Wikipédia",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
     "license": "CC BY-SA 4.0",
-    "revisionID": 242684719
+    "revisionID": 242685876
   },
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "candidates": [
     {
       "id": "nathalie-arthaud",
@@ -104,7 +104,7 @@
       "id": "natacha-polony",
       "name": "Natacha Polony",
       "shortName": "Polony",
-      "party": "SE",
+      "party": "Divers",
       "colorHex": "#BDBDBD"
     },
     {
@@ -10938,10 +10938,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2026-12-23",
-      "text": "L’élection présidentielle est avancée d’une semaine. Le premier tour se fera le 11 avril 2027."
-    },
     {
       "date": "2026-12-13",
       "text": "Marine Tondelier, secrétaire nationale des Écologistes (LE), retire sa candidature en faveur de Jean-Luc Mélenchon, suite à l'accord avec La France insoumise (LFI), approuvé par les militants écologistes."
